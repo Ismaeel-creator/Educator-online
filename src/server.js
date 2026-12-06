@@ -285,8 +285,8 @@ const server = http.createServer(async (req, res) => {
           try { await notifyBookingDecision(updated); }
           catch (error) { console.error('Booking decision email failed:', error.message); }
         }
-        audit('BOOKING_STATUS_UPDATED', 'administrator', updated.id, { status: updated.status });
-        if (!databasePool) await persist();
+        if (databasePool) await databasePool.query('INSERT INTO audit_events(action,entity_type,entity_id,details) VALUES($1,$2,$3,$4)', ['BOOKING_STATUS_UPDATED','BOOKING',updated.id,JSON.stringify({status:updated.status})]);
+        else { audit('BOOKING_STATUS_UPDATED', 'administrator', updated.id, { status: updated.status }); await persist(); }
         return send(res, 200, { booking: updated });
       }
       if (req.method === 'GET' && url.pathname === '/v1/admin/tutor-applications') return send(res, 200, { items: store.applications });
