@@ -229,7 +229,7 @@ function form(sel,fn){
 const ok=(m,t)=>{m.innerHTML=`<p class="msg ok" role="status">${esc(t)}</p>`};
 function setNav(){
   const adm=location.hash==='#admin';
-  nav.innerHTML=adm?(adminToken?`<button class="btn ghost sm" id="lock">Lock administrator</button>`:''):user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="#join" data-go="join">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><button class="btn ghost sm" data-open="login">Login</button><button class="btn sm" data-open="register">Book a Tutor →</button>`;
+  nav.innerHTML=adm?(adminToken?`<button class="btn ghost sm" id="lock">Lock administrator</button>`:''):user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><button class="btn ghost sm" data-open="login">Login</button><a class="btn sm" href="/booking.html">Book a Tutor →</a>`;
   const o=$('#out');if(o)o.onclick=signOut;const l=$('#lock');if(l)l.onclick=()=>{adminToken='';renderAdmin()};
 }
 function clearSession(){token='';user=null;sessionStorage.removeItem('et_token')}
