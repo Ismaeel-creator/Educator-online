@@ -13,7 +13,7 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'local-development-only-change-me
 const SESSION_HOURS = Number(process.env.SESSION_HOURS || 12);
 const ON_VERCEL = Boolean(process.env.VERCEL);
 if (ON_VERCEL && !process.env.DATABASE_URL) throw new Error('DATABASE_URL is required on Vercel (the JSON store needs a writable disk)');
-if (ON_VERCEL && ADMIN_TOKEN === 'local-development-only-change-me') throw new Error('Set ADMIN_TOKEN in Vercel environment variables');
+if (ON_VERCEL && ADMIN_TOKEN === 'local-development-only-change-me' && !(process.env.ADMIN_EMAIL && process.env.ADMIN_INITIAL_PASSWORD)) throw new Error('Configure the administrator account environment variables in Vercel.');
 const databasePool = process.env.DATABASE_URL ? await createPool() : null;
 if (databasePool && process.env.ADMIN_EMAIL && process.env.ADMIN_INITIAL_PASSWORD) {
   const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
