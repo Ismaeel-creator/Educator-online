@@ -18,7 +18,7 @@ const databasePool = process.env.DATABASE_URL ? await createPool() : null;
 if (databasePool && process.env.ADMIN_EMAIL && process.env.ADMIN_INITIAL_PASSWORD) {
   const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
   const password = process.env.ADMIN_INITIAL_PASSWORD;
-  if (email !== 'doclangy@gmail.com' || !/^\\S+@\\S+\\.\\S+$/.test(email) || password.length < 14 || password.length > 128) throw new Error('ADMIN_EMAIL must be doclangy@gmail.com and ADMIN_INITIAL_PASSWORD must be 14–128 characters');
+  if (email !== 'doclangy@gmail.com' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 14 || password.length > 128) throw new Error('ADMIN_EMAIL must be doclangy@gmail.com and ADMIN_INITIAL_PASSWORD must be 14–128 characters');
   const existing = await databasePool.query('SELECT id, role FROM users WHERE email=$1', [email]);
   if (!existing.rowCount) {
     const passwordHash = await encodePassword(password);
