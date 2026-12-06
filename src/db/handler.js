@@ -7,7 +7,7 @@ const subjects = ['MATHEMATICS', 'LIFE_SCIENCES', 'PHYSICAL_SCIENCES'];
 const statuses = ['APPROVED', 'REJECTED', 'INFORMATION_REQUIRED'];
 const publicUser = u => ({ id: u.id, email: u.email, displayName: u.display_name, role: u.role, status: u.status, createdAt: u.created_at });
 const adminOK = (req, token) => token && safeEqual(req.headers.authorization || '', `Bearer ${token}`);
-export async function handleDatabaseRequest({ pool, req, res, url, send, body, adminToken, sessionHours = 12 }) {
+export async function handleDatabaseRequest({ pool, req, res, url, send, body, adminToken, sessionHours = 12, notifyBookingDecision }) {
   const path = url.pathname;
   if (req.method === 'GET' && path === '/ready') {
     try { await pool.query('SELECT 1'); return send(res, 200, { status: 'ready', storage: 'postgresql' }); }
@@ -95,7 +95,27 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     } catch(e) { await client.query('ROLLBACK'); if(e.code==='23505') return send(res,409,{error:'SCOPE_ALREADY_SUBMITTED'}); throw e; } finally {client.release();}
   }
   if (path.startsWith('/v1/admin/')) {
-    if (!adminOK(req,adminToken)) return send(res,401,{error:'UNAUTHENTICATED'});
+    const adminBearer = (req.headers.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{40,})$/);
+    let adminId = null;
+    if (adminBearer) {
+      const result = await pool.query("SELECT u.id,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.revoked_at IS NULL AND s.expires_at>now() AND u.status='ACTIVE'", [hashToken(adminBearer[1])]);
+      if (result.rows[0]?.role === 'ADMIN') adminId = result.rows[0].id;
+    }
+    if (!adminId && !adminOK(req,adminToken)) return send(res,401,{error:'UNAUTHENTICATED'});
+    if (req.method==='GET' && path==='/v1/admin/bookings') {
+      const r=await pool.query('SELECT * FROM bookings ORDER BY preferred_date ASC,preferred_time ASC,created_at DESC LIMIT 300');
+      return send(res,200,{items:r.rows});
+    }
+    const bookingMatch=path.match(/^\/v1\/admin\/bookings\/([\w-]+)\/status$/);
+    if (req.method==='PATCH' && bookingMatch) {
+      const input=await body(req);
+      if(!['APPROVED','REJECTED','CANCELLED'].includes(input.status)||(input.note!==undefined&&(typeof input.note!=='string'||input.note.length>1000))) return send(res,400,{error:'VALIDATION_ERROR'});
+      const updated=await pool.query('UPDATE bookings SET status=$1,admin_note=$2,updated_at=now() WHERE id=$3 RETURNING *',[input.status,input.note?.trim()||null,bookingMatch[1]]);
+      if(!updated.rowCount) return send(res,404,{error:'NOT_FOUND'});
+      try { await notifyBookingDecision?.(updated.rows[0]); } catch(error) { console.error('Booking decision email failed:',error.message); }
+      await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,'BOOKING_STATUS_UPDATED','BOOKING',bookingMatch[1],JSON.stringify({status:input.status})]);
+      return send(res,200,{booking:updated.rows[0]});
+    }
     if (req.method==='GET' && path==='/v1/admin/tutor-applications') { const r=await pool.query(`SELECT a.id,a.status,a.submitted_at,u.display_name,u.email,COALESCE(json_agg(json_build_object('curriculum',s.curriculum,'grade',s.grade,'subject',s.subject,'status',s.status)) FILTER (WHERE s.id IS NOT NULL),'[]') AS requested_scopes FROM tutor_applications a JOIN tutor_profiles t ON t.user_id=a.tutor_id JOIN users u ON u.id=t.user_id LEFT JOIN tutor_scope_approvals s ON s.application_id=a.id GROUP BY a.id,u.display_name,u.email ORDER BY a.submitted_at DESC`); return send(res,200,{items:r.rows}); }
     if (req.method==='GET' && path==='/v1/admin/audit') { const r=await pool.query('SELECT id,actor_id,action,entity_type,entity_id,details,created_at FROM audit_events ORDER BY created_at DESC LIMIT 500'); return send(res,200,{items:r.rows}); }
     if (req.method==='GET' && path==='/v1/admin/users') { const r=await pool.query('SELECT id,email,display_name,role,status,created_at FROM users ORDER BY created_at DESC LIMIT 500'); return send(res,200,{items:r.rows.map(publicUser)}); }

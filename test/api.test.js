@@ -103,3 +103,59 @@ test('administrator account cannot be self-registered', async () => {
   const r = await fetch(`${base}/v1/auth/register`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ displayName: 'Intruder', email: 'admin@example.test', password: 'Correct-Horse-42!', role: 'ADMIN' }) });
   assert.equal(r.status, 400);
 });
+
+
+test('booking requests are saved as pending and only administrators can review them', async () => {
+  const preferredDate = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const submitted = await fetch(`${base}/v1/bookings`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      learnerName: 'Booking Learner',
+      learnerEmail: 'booking@example.test',
+      learnerPhone: '+27821234567',
+      curriculum: 'CAPS',
+      grade: '11',
+      subject: 'MATHEMATICS',
+      preferredDate,
+      preferredTime: '14:30',
+      message: 'Algebra revision'
+    })
+  });
+  assert.equal(submitted.status, 201);
+  const created = await submitted.json();
+  assert.equal(created.booking.status, 'PENDING');
+  assert.equal(created.emailStatus, 'UNCONFIGURED');
+  assert.equal((await fetch(`${base}/v1/admin/bookings`)).status, 401);
+
+  const queue = await fetch(`${base}/v1/admin/bookings`, { headers: { authorization: `Bearer ${token}` } });
+  assert.equal(queue.status, 200);
+  assert.ok((await queue.json()).items.some(item => item.id === created.booking.id));
+
+  const decision = await fetch(`${base}/v1/admin/bookings/${created.booking.id}/status`, {
+    method: 'PATCH',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ status: 'APPROVED', note: 'Confirmed by educator.' })
+  });
+  assert.equal(decision.status, 200);
+  assert.equal((await decision.json()).booking.status, 'APPROVED');
+});
+
+test('booking endpoint rejects impossible calendar dates', async () => {
+  const response = await fetch(`${base}/v1/bookings`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      learnerName: 'Invalid Date',
+      learnerEmail: 'invalid-date@example.test',
+      learnerPhone: '+27821234567',
+      curriculum: 'IEB',
+      grade: 12,
+      subject: 'PHYSICAL_SCIENCES',
+      preferredDate: '2027-02-31',
+      preferredTime: '10:00',
+      message: ''
+    })
+  });
+  assert.equal(response.status, 400);
+});

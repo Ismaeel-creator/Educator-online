@@ -179,8 +179,10 @@ body{background:var(--bg);color:#17243b;font-family:Inter,"Segoe UI",system-ui,s
  .hero-visual{justify-self:center;max-width:560px;min-height:350px}
  .visual-photo{height:430px;max-height:none}
 }
+#nav a.admin-link{display:inline-flex;align-items:center;background:#eab13d;color:#17243b;padding:8px 14px;border-radius:999px;font-weight:800;white-space:nowrap}
+#nav a.admin-link:hover{background:#f4c65d;color:#17243b}
 @media(max-width:640px){
- .bar{padding:10px 17px}#nav{gap:8px}#nav a{display:none}
+ .bar{padding:10px 17px}#nav{gap:8px;flex-wrap:wrap}#nav a{display:none}#nav a.admin-link{display:inline-flex}
  .hero-in{padding:54px 20px 66px;min-height:0}
  .hero h1{font-size:clamp(2.5rem,11vw,3.5rem)}
  .hero-visual{min-height:300px}
@@ -196,7 +198,7 @@ body{background:var(--bg);color:#17243b;font-family:Inter,"Segoe UI",system-ui,s
 <body>
 <header class="top"><div class="bar"><a class="brand" href="#" aria-label="AfterSchool 365 home">AfterSchool <span>365</span></a><nav id="nav" aria-label="Main"></nav></div></header>
 <main id="view"></main>
-<footer class="foot"><div class="foot-in small">Pilot build. Please do not enter real learner data until the security, POPIA and guardian-consent reviews are complete. <a href="#admin">Administrator</a></div></footer>
+<footer class="foot"><div class="foot-in small">Pilot build. Please do not enter real learner data until the security, POPIA and guardian-consent reviews are complete. <a href="/admin.html">Administrator login</a></div></footer>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -229,14 +231,18 @@ function form(sel,fn){
 const ok=(m,t)=>{m.innerHTML=`<p class="msg ok" role="status">${esc(t)}</p>`};
 function setNav(){
   const adm=location.hash==='#admin';
-  nav.innerHTML=adm?(adminToken?`<button class="btn ghost sm" id="lock">Lock administrator</button>`:''):user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="#join" data-go="join">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><button class="btn ghost sm" data-open="login">Login</button><button class="btn sm" data-open="register">Book a Tutor →</button>`;
+  const adminLink='<a class="btn sm admin-link" href="/admin.html">Admin Login</a>';
+  const links=adm?(adminToken?`<button class="btn ghost sm" id="lock">Lock administrator</button>`:''):user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><button class="btn ghost sm" data-open="login">Login</button><a class="btn sm" href="/booking.html">Book a Tutor →</a>`;
+  nav.innerHTML=links+adminLink;
   const o=$('#out');if(o)o.onclick=signOut;const l=$('#lock');if(l)l.onclick=()=>{adminToken='';renderAdmin()};
 }
 function clearSession(){token='';user=null;sessionStorage.removeItem('et_token')}
 async function signOut(){try{await api('/v1/auth/logout',{method:'POST'})}catch{}clearSession();if(location.hash)location.hash='';else route()}
 async function doLogin(email,password){
   const r=await api('/v1/auth/login',{method:'POST',body:{email,password}});
-  token=r.token;user=r.user;sessionStorage.setItem('et_token',token);await route();
+  token=r.token;user=r.user;sessionStorage.setItem('et_token',token);
+  if(user.role==='LEARNER'){window.location.assign('/booking.html');return}
+  await route();
 }
 
 /* ---------- Landing, sign in, register, apply ---------- */
@@ -319,7 +325,7 @@ async function renderDash(){
 const opts=(a,sel,label=x=>x)=>a.map(x=>`<option value="${x}" ${String(sel)===String(x)?'selected':''}>${label(x)}</option>`).join('');
 async function learnerView(){
   const[p,g]=await Promise.all([api('/v1/learner/profile'),api('/v1/learner/guardians')]);const pr=p.profile||{};
-  $('#role').innerHTML=`<h2>Your pathway</h2><form id="pf"><label for="g">Grade</label><select id="g" name="grade"><option value="">Choose a grade</option>${opts(GR,pr.grade)}</select><label for="c">Curriculum</label><select id="c" name="curriculum"><option value="">Choose a curriculum</option>${opts(CUR,pr.curriculum)}</select><div class="slot"></div><p><button class="btn" type="submit">Save pathway</button></p></form>
+  $('#role').innerHTML=`<div class="step" style="margin:22px 0 30px;border-color:#e4d5ad;background:linear-gradient(135deg,#fffaf0,#fff);"><h3>Ready to book a tutoring session?</h3><p>Choose your subject and preferred lesson time. Your request will be sent to the educator for approval.</p><a class="btn" href="/booking.html" style="display:inline-block;text-decoration:none;margin-top:10px;">Book a tutor →</a></div><h2>Your pathway</h2><form id="pf"><label for="g">Grade</label><select id="g" name="grade"><option value="">Choose a grade</option>${opts(GR,pr.grade)}</select><label for="c">Curriculum</label><select id="c" name="curriculum"><option value="">Choose a curriculum</option>${opts(CUR,pr.curriculum)}</select><div class="slot"></div><p><button class="btn" type="submit">Save pathway</button></p></form>
   <h2>Linked guardians</h2>${list(g.items,x=>`<div class="row"><span>${esc(x.guardian_name)}, ${esc(x.relationship)}</span>${chip(x.status)}</div>`,'No guardian has requested a link yet.')}`;
   form('#pf',async(d,f,m)=>{const body={};if(d.grade)body.grade=Number(d.grade);if(d.curriculum)body.curriculum=d.curriculum;
     if(!Object.keys(body).length)throw new Error('Choose a grade or a curriculum first.');
@@ -347,18 +353,19 @@ async function renderAdmin(){
     form('#af',async d=>{adminToken=d.t.trim();try{await api('/v1/admin/tutor-applications',{admin:true})}catch(e){adminToken='';throw e.status===401?new Error('That administrator token was not accepted.'):e}renderAdmin()});
     return;
   }
-  let a,l;try{[a,l]=await Promise.all([api('/v1/admin/tutor-applications',{admin:true}),api('/v1/admin/guardian-links',{admin:true})])}catch(e){adminToken='';return renderAdmin()}
+  let a,l,b;try{[a,l,b]=await Promise.all([api('/v1/admin/tutor-applications',{admin:true}),api('/v1/admin/guardian-links',{admin:true}),api('/v1/admin/bookings',{admin:true})])}catch(e){adminToken='';return renderAdmin()}
   view.innerHTML=`<section><h1>Review queue</h1><h2>Tutor applications</h2>${list(a.items,x=>`<div class="row"><div><strong>${esc(x.display_name)}</strong> <span class="small">${esc(x.email)}, ${date(x.submitted_at)}</span><br><span class="small">${(x.requested_scopes||[]).map(scopeText).join('; ')}</span></div>${chip(x.status)}</div>
   <form class="dec" data-id="${esc(x.id)}"><div><label for="s${esc(x.id)}">Decision</label><select id="s${esc(x.id)}" name="status"><option value="APPROVED">Approve all requested subjects</option><option value="INFORMATION_REQUIRED">Ask for information</option><option value="REJECTED">Reject</option></select></div><div><label for="r${esc(x.id)}">Reason (shown in the audit log)</label><input id="r${esc(x.id)}" name="reason" required minlength="5"></div><button class="btn sm" type="submit">Record decision</button><div class="slot"></div></form>`,'No applications yet.')}
-  <h2>Guardian link requests</h2><div id="gl">${list(l.items,x=>`<div class="row"><div>${esc(x.guardian_name)} (${esc(x.guardian_email)}) for ${esc(x.learner_name)} (${esc(x.learner_email)}), ${esc(x.relationship)}</div><div>${chip(x.status)} ${x.status!=='ACTIVE'?`<button class="btn sm" data-l="${esc(x.id)}" data-s="ACTIVE">Verify</button>`:''} ${x.status!=='REVOKED'?`<button class="btn ghost sm" data-l="${esc(x.id)}" data-s="REVOKED">Revoke</button>`:''}</div></div>`,'No link requests yet.')}</div><div id="ge"></div></section>`;
+  <h2>Guardian link requests</h2><div id="gl">${list(l.items,x=>`<div class="row"><div>${esc(x.guardian_name)} (${esc(x.guardian_email)}) for ${esc(x.learner_name)} (${esc(x.learner_email)}), ${esc(x.relationship)}</div><div>${chip(x.status)} ${x.status!=='ACTIVE'?`<button class="btn sm" data-l="${esc(x.id)}" data-s="ACTIVE">Verify</button>`:''} ${x.status!=='REVOKED'?`<button class="btn ghost sm" data-l="${esc(x.id)}" data-s="REVOKED">Revoke</button>`:''}</div></div>`,'No link requests yet.')}</div><div id="ge"></div><h2>Booking requests</h2><p class="small">Requests remain pending until you approve or decline them. Learners receive an email when you record a decision.</p><div id="booking-queue">${list(b.items,x=>`<div class="row"><div><strong>${esc(x.learner_name)}</strong> <span class="small">${esc(x.learner_email)} · ${esc(x.learner_phone)}</span><br><span class="small">${esc(x.curriculum)} · Grade ${esc(x.grade)} · ${esc(x.subject).replaceAll('_',' ')}</span><br><span class="small">Requested: ${esc(x.preferred_date)} at ${esc(String(x.preferred_time).slice(0,5))}</span><br><span class="small">${esc(x.message||'No additional message')}</span></div>${chip(x.status)}</div><form class="booking-decision" data-id="${esc(x.id)}"><label>Decision</label><select name="status"><option value="APPROVED">Approve</option><option value="REJECTED">Decline</option><option value="CANCELLED">Cancel</option></select><label>Note for learner (optional)</label><input name="note" maxlength="1000" placeholder="Add a short note"><button class="btn sm" type="submit">Save booking decision</button><div class="slot"></div></form>`,'No booking requests yet.')}</div></section>`;
   view.querySelectorAll('.dec').forEach(f=>form(f,async d=>{await api(`/v1/admin/tutor-applications/${f.dataset.id}/decision`,{method:'POST',admin:true,body:{status:d.status,reason:d.reason.trim()}});renderAdmin()}));
+  view.querySelectorAll('.booking-decision').forEach(f=>form(f,async d=>{await api(`/v1/admin/bookings/${f.dataset.id}/status`,{method:'PATCH',admin:true,body:{status:d.status,note:d.note.trim()}});renderAdmin()}));
   view.querySelectorAll('[data-l]').forEach(b=>b.onclick=async()=>{try{await api(`/v1/admin/guardian-links/${b.dataset.l}/verify`,{method:'POST',admin:true,body:{status:b.dataset.s}});renderAdmin()}catch(e){$('#ge').innerHTML=`<p class="msg err" role="alert">${esc(e.message)}</p>`}});
 }
 
 /* ---------- Router ---------- */
 async function route(){
-  if(location.hash==='#admin')return renderAdmin();
-  if(token){try{user=(await api('/v1/auth/me')).user;return await renderDash()}catch(e){if(e.status===401||e.status===403){clearSession()}else{view.innerHTML=`<p class="msg err" role="alert">${esc(e.message)}</p>`;return}}}
+  if(location.hash==='#admin'){window.location.replace('/admin.html');return}
+  if(token){try{user=(await api('/v1/auth/me')).user;if(user.role==='LEARNER'){window.location.replace('/booking.html');return}return await renderDash()}catch(e){if(e.status===401||e.status===403){clearSession()}else{view.innerHTML=`<p class="msg err" role="alert">${esc(e.message)}</p>`;return}}}
   renderAuth();
 }
 document.addEventListener('click',e=>{

@@ -14,6 +14,7 @@ enum Subject { MATHEMATICS LIFE_SCIENCES PHYSICAL_SCIENCES }
 enum ApplicationStatus { SUBMITTED UNDER_REVIEW APPROVED REJECTED INFORMATION_REQUIRED }
 enum ScopeStatus { PENDING APPROVED REJECTED SUSPENDED }
 enum GuardianLinkStatus { PENDING_VERIFICATION ACTIVE REVOKED }
+enum BookingStatus { PENDING APPROVED REJECTED CANCELLED @@map("booking_status") }
 
 model User {
   id              String        @id @default(uuid()) @db.Uuid
@@ -132,4 +133,27 @@ model AuditEvent {
   @@index([entityType, entityId, createdAt])
   @@index([actorId, createdAt])
   @@map("audit_events")
+}
+
+
+model Booking {
+  id                 String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  learnerName        String        @map("learner_name") @db.VarChar(100)
+  learnerEmail       String        @map("learner_email") @db.VarChar(254)
+  learnerPhone       String        @map("learner_phone") @db.VarChar(40)
+  curriculum         Curriculum
+  grade              Int           @db.SmallInt
+  subject            Subject
+  preferredDate      DateTime      @map("preferred_date") @db.Date
+  preferredTime      DateTime      @map("preferred_time") @db.Time(6)
+  message            String?       @db.VarChar(1500)
+  status             BookingStatus @default(PENDING)
+  adminNote          String?       @map("admin_note") @db.VarChar(1000)
+  notificationStatus String        @default("PENDING") @map("notification_status") @db.VarChar(30)
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime      @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@index([status, preferredDate, preferredTime])
+  @@index([createdAt(sort: Desc)])
+  @@map("bookings")
 }
