@@ -236,7 +236,9 @@ function clearSession(){token='';user=null;sessionStorage.removeItem('et_token')
 async function signOut(){try{await api('/v1/auth/logout',{method:'POST'})}catch{}clearSession();if(location.hash)location.hash='';else route()}
 async function doLogin(email,password){
   const r=await api('/v1/auth/login',{method:'POST',body:{email,password}});
-  token=r.token;user=r.user;sessionStorage.setItem('et_token',token);await route();
+  token=r.token;user=r.user;sessionStorage.setItem('et_token',token);
+  if(user.role==='LEARNER'){window.location.assign('/booking.html');return}
+  await route();
 }
 
 /* ---------- Landing, sign in, register, apply ---------- */
