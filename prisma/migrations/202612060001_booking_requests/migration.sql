@@ -15,8 +15,7 @@ CREATE TABLE bookings (
   admin_note VARCHAR(1000),
   notification_status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  CHECK (preferred_date >= CURRENT_DATE)
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE INDEX bookings_status_date_idx ON bookings(status, preferred_date, preferred_time);
