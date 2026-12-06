@@ -15,11 +15,11 @@ test('session tokens are represented by a fixed SHA-256 digest', () => {
   assert.notEqual(hashToken('one'), hashToken('two'));
 });
 test('migration runner applies once and records migration transactionally', async () => {
-  const calls=[]; let migrationExists=false;
-  const client={query:async(sql,params)=>{calls.push({sql,params}); if(sql.startsWith('SELECT name')) return {rowCount:migrationExists?1:0,rows:[]}; if(sql.startsWith('INSERT INTO schema_migrations')) migrationExists=true; return {rowCount:0,rows:[]};},release:()=>calls.push({sql:'RELEASE'})};
+  const calls=[]; const appliedMigrations=new Set();
+  const client={query:async(sql,params)=>{calls.push({sql,params}); if(sql.startsWith('SELECT name')) return {rowCount:appliedMigrations.has(params[0])?1:0,rows:[]}; if(sql.startsWith('INSERT INTO schema_migrations')) appliedMigrations.add(params[0]); return {rowCount:0,rows:[]};},release:()=>calls.push({sql:'RELEASE'})};
   const pool={connect:async()=>client};
   const first=await migrate(pool); const second=await migrate(pool);
-  assert.deepEqual(first.applied,['202612050001_initial']);
+  assert.deepEqual(first.applied,['202612050001_initial','202612060001_booking_requests']);
   assert.deepEqual(second.applied,[]);
   assert.equal(calls.filter(c=>c.sql==='BEGIN').length,2);
   assert.equal(calls.filter(c=>c.sql==='COMMIT').length,2);
