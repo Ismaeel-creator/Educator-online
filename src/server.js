@@ -3,7 +3,7 @@ import { randomUUID, randomBytes, createHash, scrypt as scryptCallback, timingSa
 import { promisify } from 'node:util';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { createPool, encodePassword } from './db/pool.js';
+import { createPool, encodePassword, verifyPassword } from './db/pool.js';
 import { handleDatabaseRequest } from './db/handler.js';
 
 const scrypt = promisify(scryptCallback);
@@ -19,15 +19,16 @@ if (databasePool && process.env.ADMIN_EMAIL && process.env.ADMIN_INITIAL_PASSWOR
   const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
   const password = process.env.ADMIN_INITIAL_PASSWORD;
   if (email !== 'doclangy@gmail.com' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 14 || password.length > 128) throw new Error('ADMIN_EMAIL must be doclangy@gmail.com and ADMIN_INITIAL_PASSWORD must be 14–128 characters');
-  const existing = await databasePool.query('SELECT id, role FROM users WHERE email=$1', [email]);
-  const passwordHash = await encodePassword(password);
+  const existing = await databasePool.query('SELECT id, role, password_hash FROM users WHERE email=$1', [email]);
   if (!existing.rowCount) {
+    const passwordHash = await encodePassword(password);
     await databasePool.query("INSERT INTO users(email,display_name,role,status,password_hash) VALUES($1,$2,'ADMIN','ACTIVE',$3)", [email, 'AfterSchool 365 Administrator', passwordHash]);
     console.log('Bootstrapped administrator account:', email);
-  } else {
+  } else if (existing.rows[0].role !== 'ADMIN' || !(await verifyPassword(password, existing.rows[0].password_hash))) {
+    const passwordHash = await encodePassword(password);
     await databasePool.query("UPDATE users SET display_name=$2,role='ADMIN',status='ACTIVE',password_hash=$3,updated_at=now() WHERE id=$1", [existing.rows[0].id, 'AfterSchool 365 Administrator', passwordHash]);
     await databasePool.query('UPDATE sessions SET revoked_at=now() WHERE user_id=$1 AND revoked_at IS NULL', [existing.rows[0].id]);
-    console.log('Ensured configured administrator account is active:', email);
+    console.log('Created or repaired configured administrator account:', email);
   }
 }
 const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:3000').split(',').map(s => s.trim());
