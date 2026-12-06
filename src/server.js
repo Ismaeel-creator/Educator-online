@@ -92,7 +92,7 @@ async function notifyNewBooking(booking) {
   const adminHtml = `<h2>New tutoring booking request</h2><p><strong>Learner:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Contact:</strong> ${phone}</p><p><strong>Curriculum:</strong> ${curriculum}</p><p><strong>Grade:</strong> ${grade}</p><p><strong>Subject:</strong> ${subject}</p><p><strong>Preferred date:</strong> ${date}</p><p><strong>Preferred time:</strong> ${time}</p><p><strong>Message:</strong> ${message}</p><p>Status: Pending educator approval.</p>`;
   const learnerHtml = `<h2>Your tutoring request has been received</h2><p>Hello ${name},</p><p>Your request for ${subject}, Grade ${grade}, on ${date} at ${time} has been received.</p><p>This is a request only. Your lesson is not confirmed until the educator approves it.</p>`;
   const results = await Promise.allSettled([
-    sendBookingEmail('doclangy@gmail.com', 'New AfterSchool 365 tutoring booking request', adminHtml),
+    sendBookingEmail('razlangeveldt@gmail.com', 'New AfterSchool 365 tutoring booking request', adminHtml),
     sendBookingEmail(booking.learner_email || booking.learnerEmail, 'We received your tutoring booking request', learnerHtml)
   ]);
   return results.every(x => x.status === 'fulfilled' && x.value.sent) ? 'SENT' : 'FAILED';
