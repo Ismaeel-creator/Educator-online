@@ -202,7 +202,9 @@ const server = http.createServer(async (req, res) => {
       const preferredTime = input.preferredTime;
       const message = typeof input.message === 'string' ? input.message.trim() : '';
       const allowedSubjects = ['MATHEMATICS', 'LIFE_SCIENCES', 'PHYSICAL_SCIENCES'];
-      const dateValid = typeof preferredDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(preferredDate) && !Number.isNaN(Date.parse(`${preferredDate}T00:00:00Z`)) && preferredDate >= new Date().toISOString().slice(0, 10);
+      const parsedDate = typeof preferredDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(preferredDate) ? new Date(`${preferredDate}T00:00:00.000Z`) : null;
+      const southAfricanToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      const dateValid = Boolean(parsedDate && !Number.isNaN(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === preferredDate && preferredDate >= southAfricanToday);
       if (learnerName.length < 2 || learnerName.length > 100 || !/^\S+@\S+\.\S+$/.test(learnerEmail) || learnerEmail.length > 254 || learnerPhone.length < 7 || learnerPhone.length > 40 || !curricula.includes(curriculum) || !grades.includes(grade) || !allowedSubjects.includes(subject) || !dateValid || !/^([01]\d|2[0-3]):[0-5]\d$/.test(preferredTime || '') || message.length > 1500) {
         return send(res, 400, { error: 'VALIDATION_ERROR', message: 'Check your contact details, curriculum, grade, subject, date and preferred time.' });
       }
@@ -281,10 +283,8 @@ const server = http.createServer(async (req, res) => {
           if (updated) { updated.status = input.status; updated.admin_note = input.note?.trim() || null; updated.updated_at = new Date().toISOString(); await persist(); }
         }
         if (!updated) return send(res, 404, { error: 'NOT_FOUND' });
-        if (input.status !== 'CANCELLED') {
-          try { await notifyBookingDecision(updated); }
-          catch (error) { console.error('Booking decision email failed:', error.message); }
-        }
+        try { await notifyBookingDecision(updated); }
+        catch (error) { console.error('Booking decision email failed:', error.message); }
         if (databasePool) await databasePool.query('INSERT INTO audit_events(action,entity_type,entity_id,details) VALUES($1,$2,$3,$4)', ['BOOKING_STATUS_UPDATED','BOOKING',updated.id,JSON.stringify({status:updated.status})]);
         else { audit('BOOKING_STATUS_UPDATED', 'administrator', updated.id, { status: updated.status }); await persist(); }
         return send(res, 200, { booking: updated });
