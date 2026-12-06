@@ -361,7 +361,7 @@ async function renderAdmin(){
 /* ---------- Router ---------- */
 async function route(){
   if(location.hash==='#admin')return renderAdmin();
-  if(token){try{user=(await api('/v1/auth/me')).user;return await renderDash()}catch(e){if(e.status===401||e.status===403){clearSession()}else{view.innerHTML=`<p class="msg err" role="alert">${esc(e.message)}</p>`;return}}}
+  if(token){try{user=(await api('/v1/auth/me')).user;if(user.role==='LEARNER'){window.location.replace('/booking.html');return}return await renderDash()}catch(e){if(e.status===401||e.status===403){clearSession()}else{view.innerHTML=`<p class="msg err" role="alert">${esc(e.message)}</p>`;return}}}
   renderAuth();
 }
 document.addEventListener('click',e=>{
