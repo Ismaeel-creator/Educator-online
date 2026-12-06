@@ -24,7 +24,7 @@ Run this with `DATABASE_URL` set to your Supabase direct connection (port 5432) 
    - `BOOKING_FROM_EMAIL`: a sender on the verified domain, for example `AfterSchool 365 <bookings@yourdomain.co.za>`.
 4. Redeploy the Vercel project.
 
-New booking notifications are addressed to `doclangy@gmail.com`; a receipt is sent to the learner, and approval, decline and cancellation updates are sent to the learner. Resend's unverified test sender is not suitable for delivering to arbitrary recipients. Verify the sender domain before testing delivery to the requested inbox.
+New booking notifications are addressed to `razlangeveldt@gmail.com`; a receipt is sent to the learner, and approval, decline and cancellation updates are sent to the learner. Resend's unverified test sender is not suitable for delivering to arbitrary recipients. Verify the sender domain before testing delivery to the requested inbox.
 
 ## Test
 1. Open `/booking.html` on the deployed site.
