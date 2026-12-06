@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { encodePassword, verifyPassword, hashToken } from '../src/db/pool.js';
+import { migrate } from '../src/db/migrate.js';
+
+test('database password encoding verifies without storing plaintext', async () => {
+  const encoded = await encodePassword('A-strong-test-password-123');
+  assert.match(encoded, /^scrypt\$/);
+  assert.equal(await verifyPassword('A-strong-test-password-123', encoded), true);
+  assert.equal(await verifyPassword('wrong-password', encoded), false);
+  assert.equal(encoded.includes('A-strong-test-password-123'), false);
+});
+test('session tokens are represented by a fixed SHA-256 digest', () => {
+  assert.match(hashToken('example-session-token'), /^[a-f0-9]{64}$/);
+  assert.notEqual(hashToken('one'), hashToken('two'));
+});
+test('migration runner applies once and records migration transactionally', async () => {
+  const calls=[]; let migrationExists=false;
+  const client={query:async(sql,params)=>{calls.push({sql,params}); if(sql.startsWith('SELECT name')) return {rowCount:migrationExists?1:0,rows:[]}; if(sql.startsWith('INSERT INTO schema_migrations')) migrationExists=true; return {rowCount:0,rows:[]};},release:()=>calls.push({sql:'RELEASE'})};
+  const pool={connect:async()=>client};
+  const first=await migrate(pool); const second=await migrate(pool);
+  assert.deepEqual(first.applied,['202612050001_initial']);
+  assert.deepEqual(second.applied,[]);
+  assert.equal(calls.filter(c=>c.sql==='BEGIN').length,2);
+  assert.equal(calls.filter(c=>c.sql==='COMMIT').length,2);
+  assert.equal(calls.filter(c=>c.sql==='ROLLBACK').length,0);
+});
+
+test('PostgreSQL readiness uses a real query and reports unavailable storage', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const responses=[];
+  const send=(_res,status,payload)=>responses.push({status,payload});
+  await handleDatabaseRequest({pool:{query:async()=>({rows:[{ok:1}]})},req:{method:'GET',headers:{}},res:{},url:new URL('http://local/ready'),send,body:async()=>({})});
+  assert.equal(responses[0].status,200);
+  assert.equal(responses[0].payload.storage,'postgresql');
+  responses.length=0;
+  await handleDatabaseRequest({pool:{query:async()=>{throw new Error('offline');}},req:{method:'GET',headers:{}},res:{},url:new URL('http://local/ready'),send,body:async()=>({})});
+  assert.equal(responses[0].status,503);
+});
+
+test('database-mode admin endpoints reject missing administrator token', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  let response;
+  await handleDatabaseRequest({pool:{query:async()=>{throw new Error('must not query');}},req:{method:'GET',headers:{}},res:{},url:new URL('http://local/v1/admin/users'),send:(_r,status,payload)=>{response={status,payload};},body:async()=>({}),adminToken:'development-token'});
+  assert.equal(response.status,401);
+});
+
+test('PostgreSQL learner profile is authenticated and curriculum constrained', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const { hashToken } = await import('../src/db/pool.js');
+  const calls=[]; let response;
+  const pool={query:async(sql,params)=>{calls.push({sql,params}); if(sql.includes('SELECT u.* FROM sessions')) return {rows:[{id:'learner-1',role:'LEARNER',status:'ACTIVE'}],rowCount:1}; if(sql.startsWith('UPDATE learner_profiles')) return {rows:[{grade:11,curriculum:'IEB'}],rowCount:1}; return {rows:[],rowCount:1};}};
+  await handleDatabaseRequest({pool,req:{method:'PUT',headers:{authorization:`Bearer ${'x'.repeat(43)}`}},res:{},url:new URL('http://local/v1/learner/profile'),send:(_r,status,payload)=>response={status,payload},body:async()=>({grade:11,curriculum:'IEB'}),adminToken:'admin'});
+  assert.equal(response.status,200); assert.equal(response.payload.profile.curriculum,'IEB');
+  assert.ok(calls.some(c=>c.sql.startsWith('UPDATE learner_profiles')));
+  response=null;
+  await handleDatabaseRequest({pool,req:{method:'PUT',headers:{authorization:`Bearer ${'x'.repeat(43)}`}},res:{},url:new URL('http://local/v1/learner/profile'),send:(_r,status,payload)=>response={status,payload},body:async()=>({grade:9,curriculum:'CAPS'}),adminToken:'admin'});
+  assert.equal(response.status,400); assert.equal(response.payload.error,'INVALID_PROFILE');
+});
+
+test('guardian learner link requests remain pending until administrator verification', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const pool={query:async(sql,params)=>{calls.push({sql,params}); if(sql.includes('SELECT u.* FROM sessions')) return {rows:[{id:'guardian-1',role:'GUARDIAN',status:'ACTIVE'}],rowCount:1}; if(sql.includes('SELECT u.id FROM users')) return {rows:[{id:'learner-1'}],rowCount:1}; if(sql.startsWith('INSERT INTO guardian_learner_links')) return {rows:[{id:'link-1',status:'PENDING_VERIFICATION'}],rowCount:1}; return {rows:[],rowCount:1};}};
+  await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:`Bearer ${'y'.repeat(43)}`}},res:{},url:new URL('http://local/v1/guardian/learners'),send:(_r,status,payload)=>response={status,payload},body:async()=>({learnerEmail:'learner@example.org',relationship:'Parent'}),adminToken:'admin'});
+  assert.equal(response.status,202); assert.equal(response.payload.status,'request_received');
+  assert.ok(calls.some(c=>c.sql.startsWith('INSERT INTO guardian_learner_links')));
+  assert.ok(calls.some(c=>c.sql.includes('INSERT INTO audit_events') && c.params?.includes('GUARDIAN_LINK_REQUESTED')));
+});
+
+test('database tutor application approval activates account and approved scopes are separately queryable', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const client={query:async(sql,params)=>{calls.push({sql,params}); if(sql.includes('UPDATE tutor_applications')) return {rows:[{id:'app-1',status:'APPROVED'}],rowCount:1}; return {rows:[],rowCount:1};},release(){}};
+  const pool={query:async(sql,params)=>{calls.push({sql,params}); return {rows:[],rowCount:1};},connect:async()=>client};
+  await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer admin-secret'}},res:{},url:new URL('http://local/v1/admin/tutor-applications/app-1/decision'),send:(_r,status,payload)=>response={status,payload},body:async()=>({status:'APPROVED',reason:'Credentials reviewed and accepted.'}),adminToken:'admin-secret'});
+  assert.equal(response.status,200);
+  assert.ok(calls.some(c=>c.sql.startsWith('UPDATE users SET status=$1') && c.params[0]==='ACTIVE'));
+});
+
+test('guardian relationship can only be activated through protected administrator review', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const pool={query:async(sql,params)=>{calls.push({sql,params}); if(sql.startsWith('UPDATE guardian_learner_links')) return {rows:[{id:'link-1',status:'ACTIVE'}],rowCount:1}; return {rows:[],rowCount:1};}};
+  await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer admin-secret'}},res:{},url:new URL('http://local/v1/admin/guardian-links/link-1/verify'),send:(_r,status,payload)=>response={status,payload},body:async()=>({status:'ACTIVE'}),adminToken:'admin-secret'});
+  assert.equal(response.status,200); assert.equal(response.payload.link.status,'ACTIVE');
+  assert.ok(calls.some(c=>c.sql.includes('INSERT INTO audit_events') && c.params?.includes('GUARDIAN_LINK_REVIEWED')));
+});

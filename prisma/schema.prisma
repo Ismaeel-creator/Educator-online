@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole { LEARNER GUARDIAN TUTOR ADMIN }
+enum AccountStatus { ACTIVE PENDING SUSPENDED CLOSED }
+enum Curriculum { CAPS IEB }
+enum Subject { MATHEMATICS LIFE_SCIENCES PHYSICAL_SCIENCES }
+enum ApplicationStatus { SUBMITTED UNDER_REVIEW APPROVED REJECTED INFORMATION_REQUIRED }
+enum ScopeStatus { PENDING APPROVED REJECTED SUSPENDED }
+enum GuardianLinkStatus { PENDING_VERIFICATION ACTIVE REVOKED }
+
+model User {
+  id              String        @id @default(uuid()) @db.Uuid
+  email           String        @unique @db.VarChar(254)
+  displayName     String        @map("display_name") @db.VarChar(100)
+  role            UserRole
+  status          AccountStatus @default(ACTIVE)
+  passwordHash    String        @map("password_hash") @db.VarChar(255)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  sessions        Session[]
+  learnerProfile  LearnerProfile?
+  guardianProfile GuardianProfile?
+  tutorProfile    TutorProfile?
+  auditEvents     AuditEvent[]  @relation("AuditActor")
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash") @db.Char(64)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, expiresAt])
+  @@map("sessions")
+}
+
+model LearnerProfile {
+  userId    String     @id @map("user_id") @db.Uuid
+  grade     Int?      @db.SmallInt
+  curriculum Curriculum?
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guardianLinks GuardianLearnerLink[]
+  @@map("learner_profiles")
+}
+
+model GuardianProfile {
+  userId    String   @id @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  learnerLinks GuardianLearnerLink[]
+  @@map("guardian_profiles")
+}
+
+model GuardianLearnerLink {
+  id          String             @id @default(uuid()) @db.Uuid
+  guardianId  String             @map("guardian_id") @db.Uuid
+  learnerId   String             @map("learner_id") @db.Uuid
+  status      GuardianLinkStatus @default(PENDING_VERIFICATION)
+  relationship String            @db.VarChar(60)
+  verifiedAt  DateTime?          @map("verified_at") @db.Timestamptz(6)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  guardian    GuardianProfile    @relation(fields: [guardianId], references: [userId], onDelete: Cascade)
+  learner     LearnerProfile     @relation(fields: [learnerId], references: [userId], onDelete: Cascade)
+  @@unique([guardianId, learnerId])
+  @@index([learnerId, status])
+  @@map("guardian_learner_links")
+}
+
+model TutorProfile {
+  userId       String   @id @map("user_id") @db.Uuid
+  biography    String?  @db.VarChar(2000)
+  qualificationsSubmitted Boolean @default(false) @map("qualifications_submitted")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications TutorApplication[]
+  scopes       TutorScopeApproval[]
+  @@map("tutor_profiles")
+}
+
+model TutorApplication {
+  id          String            @id @default(uuid()) @db.Uuid
+  tutorId     String            @map("tutor_id") @db.Uuid
+  status      ApplicationStatus @default(SUBMITTED)
+  submittedAt DateTime          @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  decidedAt   DateTime?         @map("decided_at") @db.Timestamptz(6)
+  decisionReason String?        @map("decision_reason") @db.VarChar(1000)
+  tutor       TutorProfile      @relation(fields: [tutorId], references: [userId], onDelete: Cascade)
+  scopes      TutorScopeApproval[]
+  @@index([status, submittedAt])
+  @@map("tutor_applications")
+}
+
+model TutorScopeApproval {
+  id            String      @id @default(uuid()) @db.Uuid
+  tutorId       String      @map("tutor_id") @db.Uuid
+  applicationId String?     @map("application_id") @db.Uuid
+  curriculum    Curriculum
+  grade         Int         @db.SmallInt
+  subject       Subject
+  status        ScopeStatus @default(PENDING)
+  decidedAt     DateTime?   @map("decided_at") @db.Timestamptz(6)
+  decisionReason String?    @map("decision_reason") @db.VarChar(1000)
+  tutor         TutorProfile @relation(fields: [tutorId], references: [userId], onDelete: Cascade)
+  application   TutorApplication? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  @@unique([tutorId, curriculum, grade, subject])
+  @@index([curriculum, grade, subject, status])
+  @@map("tutor_scope_approvals")
+}
+
+model AuditEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String   @db.VarChar(100)
+  entityType String   @map("entity_type") @db.VarChar(100)
+  entityId   String?  @map("entity_id") @db.VarChar(100)
+  details    Json     @default("{}") @db.JsonB
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+  @@map("audit_events")
+}
