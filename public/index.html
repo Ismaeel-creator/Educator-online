@@ -179,8 +179,10 @@ body{background:var(--bg);color:#17243b;font-family:Inter,"Segoe UI",system-ui,s
  .hero-visual{justify-self:center;max-width:560px;min-height:350px}
  .visual-photo{height:430px;max-height:none}
 }
+#nav a.admin-link{display:inline-flex;align-items:center;background:#eab13d;color:#17243b;padding:8px 14px;border-radius:999px;font-weight:800;white-space:nowrap}
+#nav a.admin-link:hover{background:#f4c65d;color:#17243b}
 @media(max-width:640px){
- .bar{padding:10px 17px}#nav{gap:8px}#nav a{display:none}
+ .bar{padding:10px 17px}#nav{gap:8px;flex-wrap:wrap}#nav a{display:none}#nav a.admin-link{display:inline-flex}
  .hero-in{padding:54px 20px 66px;min-height:0}
  .hero h1{font-size:clamp(2.5rem,11vw,3.5rem)}
  .hero-visual{min-height:300px}
@@ -196,7 +198,7 @@ body{background:var(--bg);color:#17243b;font-family:Inter,"Segoe UI",system-ui,s
 <body>
 <header class="top"><div class="bar"><a class="brand" href="#" aria-label="AfterSchool 365 home">AfterSchool <span>365</span></a><nav id="nav" aria-label="Main"></nav></div></header>
 <main id="view"></main>
-<footer class="foot"><div class="foot-in small">Pilot build. Please do not enter real learner data until the security, POPIA and guardian-consent reviews are complete. <a href="#admin">Administrator</a></div></footer>
+<footer class="foot"><div class="foot-in small">Pilot build. Please do not enter real learner data until the security, POPIA and guardian-consent reviews are complete. <a href="/admin.html">Administrator login</a></div></footer>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -229,7 +231,9 @@ function form(sel,fn){
 const ok=(m,t)=>{m.innerHTML=`<p class="msg ok" role="status">${esc(t)}</p>`};
 function setNav(){
   const adm=location.hash==='#admin';
-  nav.innerHTML=adm?(adminToken?`<button class="btn ghost sm" id="lock">Lock administrator</button>`:''):user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><button class="btn ghost sm" data-open="login">Login</button><a class="btn sm" href="/booking.html">Book a Tutor →</a>`;
+  const adminLink='<a class="btn sm admin-link" href="/admin.html">Admin Login</a>';
+  const links=adm?(adminToken?`<button class="btn ghost sm" id="lock">Lock administrator</button>`:''):user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><button class="btn ghost sm" data-open="login">Login</button><a class="btn sm" href="/booking.html">Book a Tutor →</a>`;
+  nav.innerHTML=links+adminLink;
   const o=$('#out');if(o)o.onclick=signOut;const l=$('#lock');if(l)l.onclick=()=>{adminToken='';renderAdmin()};
 }
 function clearSession(){token='';user=null;sessionStorage.removeItem('et_token')}
@@ -360,7 +364,7 @@ async function renderAdmin(){
 
 /* ---------- Router ---------- */
 async function route(){
-  if(location.hash==='#admin')return renderAdmin();
+  if(location.hash==='#admin'){window.location.replace('/admin.html');return}
   if(token){try{user=(await api('/v1/auth/me')).user;if(user.role==='LEARNER'){window.location.replace('/booking.html');return}return await renderDash()}catch(e){if(e.status===401||e.status===403){clearSession()}else{view.innerHTML=`<p class="msg err" role="alert">${esc(e.message)}</p>`;return}}}
   renderAuth();
 }
