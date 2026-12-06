@@ -11,9 +11,9 @@ assert.match(sql, /CHECK \(grade BETWEEN 10 AND 12\)/, 'Pilot grades must be con
 assert.match(sql, /token_hash CHAR\(64\) NOT NULL UNIQUE/, 'Only hashed session tokens should be stored');
 console.log('Database schema package checks passed.');
 
-assert.match(bookingSql, /CREATE TABLE bookings\\s*\\(/, 'Missing bookings table migration');
-assert.match(bookingSql, /ALTER TABLE bookings ENABLE ROW LEVEL SECURITY/, 'Booking records must have RLS enabled');
-assert.match(bookingSql, /TO anon, authenticated/, 'Browser roles must not access booking records');
-assert.match(bookingSql, /CREATE TYPE booking_status AS ENUM/, 'Booking status enum is required');
-assert.match(schema, /enum BookingStatus[\\s\\S]*?@@map\\("booking_status"\\)/, 'Prisma booking status enum must map to SQL enum');
+assert.ok(bookingSql.includes('CREATE TABLE bookings'), 'Missing bookings table migration');
+assert.ok(bookingSql.includes('ALTER TABLE bookings ENABLE ROW LEVEL SECURITY'), 'Booking records must have RLS enabled');
+assert.ok(bookingSql.includes('TO anon, authenticated'), 'Browser roles must not access booking records');
+assert.ok(bookingSql.includes('CREATE TYPE booking_status AS ENUM'), 'Booking status enum is required');
+assert.ok(schema.includes('enum BookingStatus') && schema.includes('@@map("booking_status")'), 'Prisma booking status enum must map to SQL enum');
 console.log('Booking schema checks passed.');
