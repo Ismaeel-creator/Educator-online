@@ -202,8 +202,8 @@ const server = http.createServer(async (req, res) => {
       const preferredTime = input.preferredTime;
       const message = typeof input.message === 'string' ? input.message.trim() : '';
       const allowedSubjects = ['MATHEMATICS', 'LIFE_SCIENCES', 'PHYSICAL_SCIENCES'];
-      const dateValid = typeof preferredDate === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(preferredDate) && !Number.isNaN(Date.parse(`${preferredDate}T00:00:00Z`)) && preferredDate >= new Date().toISOString().slice(0, 10);
-      if (learnerName.length < 2 || learnerName.length > 100 || !/^\\S+@\\S+\\.\\S+$/.test(learnerEmail) || learnerEmail.length > 254 || learnerPhone.length < 7 || learnerPhone.length > 40 || !curricula.includes(curriculum) || !grades.includes(grade) || !allowedSubjects.includes(subject) || !dateValid || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(preferredTime || '') || message.length > 1500) {
+      const dateValid = typeof preferredDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(preferredDate) && !Number.isNaN(Date.parse(`${preferredDate}T00:00:00Z`)) && preferredDate >= new Date().toISOString().slice(0, 10);
+      if (learnerName.length < 2 || learnerName.length > 100 || !/^\S+@\S+\.\S+$/.test(learnerEmail) || learnerEmail.length > 254 || learnerPhone.length < 7 || learnerPhone.length > 40 || !curricula.includes(curriculum) || !grades.includes(grade) || !allowedSubjects.includes(subject) || !dateValid || !/^([01]\d|2[0-3]):[0-5]\d$/.test(preferredTime || '') || message.length > 1500) {
         return send(res, 400, { error: 'VALIDATION_ERROR', message: 'Check your contact details, curriculum, grade, subject, date and preferred time.' });
       }
       const booking = { id: randomUUID(), learner_name: learnerName, learner_email: learnerEmail, learner_phone: learnerPhone, curriculum, grade, subject, preferred_date: preferredDate, preferred_time: preferredTime, message, status: 'PENDING', admin_note: null, created_at: new Date().toISOString() };
@@ -268,7 +268,7 @@ const server = http.createServer(async (req, res) => {
         }
         return send(res, 200, { items: [...store.bookings].sort((a,b) => String(a.preferred_date).localeCompare(String(b.preferred_date))) });
       }
-      const bookingDecision = url.pathname.match(/^\\/v1\\/admin\\/bookings\\/([\\w-]+)\\/status$/);
+      const bookingDecision = url.pathname.match(/^\/v1\/admin\/bookings\/([\w-]+)\/status$/);
       if (req.method === 'PATCH' && bookingDecision) {
         const input = await body(req);
         if (!['APPROVED', 'REJECTED', 'CANCELLED'].includes(input.status) || (input.note !== undefined && (typeof input.note !== 'string' || input.note.length > 1000))) return send(res, 400, { error: 'VALIDATION_ERROR' });
