@@ -3,7 +3,7 @@ import { randomUUID, randomBytes, createHash, scrypt as scryptCallback, timingSa
 import { promisify } from 'node:util';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { createPool } from './db/pool.js';
+import { createPool, encodePassword } from './db/pool.js';
 import { handleDatabaseRequest } from './db/handler.js';
 
 const scrypt = promisify(scryptCallback);
@@ -15,6 +15,18 @@ const ON_VERCEL = Boolean(process.env.VERCEL);
 if (ON_VERCEL && !process.env.DATABASE_URL) throw new Error('DATABASE_URL is required on Vercel (the JSON store needs a writable disk)');
 if (ON_VERCEL && ADMIN_TOKEN === 'local-development-only-change-me') throw new Error('Set ADMIN_TOKEN in Vercel environment variables');
 const databasePool = process.env.DATABASE_URL ? await createPool() : null;
+if (databasePool && process.env.ADMIN_EMAIL && process.env.ADMIN_INITIAL_PASSWORD) {
+  const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
+  const password = process.env.ADMIN_INITIAL_PASSWORD;
+  if (email !== 'doclangy@gmail.com' || !/^\\S+@\\S+\\.\\S+$/.test(email) || password.length < 14 || password.length > 128) throw new Error('ADMIN_EMAIL must be doclangy@gmail.com and ADMIN_INITIAL_PASSWORD must be 14–128 characters');
+  const existing = await databasePool.query('SELECT id, role FROM users WHERE email=$1', [email]);
+  if (existing.rowCount && existing.rows[0].role !== 'ADMIN') throw new Error('Configured administrator email already belongs to a non-admin account.');
+  if (!existing.rowCount) {
+    const passwordHash = await encodePassword(password);
+    await databasePool.query("INSERT INTO users(email,display_name,role,status,password_hash) VALUES($1,$2,'ADMIN','ACTIVE',$3)", [email, 'AfterSchool 365 Administrator', passwordHash]);
+    console.log('Bootstrapped administrator account:', email);
+  }
+}
 const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:3000').split(',').map(s => s.trim());
 const curricula = ['CAPS', 'IEB'];
 const grades = [10, 11, 12];
@@ -134,7 +146,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   try {
     if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { status: 'ok', service: 'edututor-pilot-api', version: '7.02.0' });
-    if (databasePool) { const handled = await handleDatabaseRequest({ pool: databasePool, req, res, url, send, body, adminToken: ADMIN_TOKEN, sessionHours: SESSION_HOURS }); if (handled !== null) return; }
+    if (databasePool) { const handled = await handleDatabaseRequest({ pool: databasePool, req, res, url, send, body, adminToken: ADMIN_TOKEN, sessionHours: SESSION_HOURS, notifyBookingDecision }); if (handled !== null) return; }
     if (req.method === 'GET' && url.pathname === '/ready') return send(res, 200, { status: 'ready', storage: 'json-development-store' });
     if (req.method === 'GET' && url.pathname === '/v1/curricula') return send(res, 200, { items: curricula });
     if (req.method === 'GET' && url.pathname === '/v1/subjects') return send(res, 200, { items: subjects });
@@ -261,7 +273,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname.startsWith('/v1/admin/')) {
-      if (!admin(req)) return send(res, 401, { error: 'UNAUTHENTICATED', message: 'Administrator authentication required.' });
+      const adminSession = await authenticate(req);
+      if (!adminSession || adminSession.user.role !== 'ADMIN') return send(res, 401, { error: 'UNAUTHENTICATED', message: 'Administrator sign-in required.' });
 
       if (req.method === 'GET' && url.pathname === '/v1/admin/bookings') {
         if (databasePool) {
