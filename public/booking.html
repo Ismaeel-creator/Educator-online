@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2b">
+<title>Request a tutoring session | AfterSchool 365</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--panel:#132235;--line:#29415b;--text:#f4f7fb;--muted:#a9b9ca;--accent:#56d6c5;--blue:#6aa9ff;--danger:#ff8e9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18344b 0,transparent 42%),linear-gradient(145deg,#09121d,#101d2d 65%,#0a1723);font:16px/1.55 Inter,system-ui,sans-serif;color:var(--text);min-height:100vh}a{color:var(--accent);text-decoration:none}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}.top{padding:24px 0;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:.02em}.brand span{color:var(--accent)}.hero{padding:54px 0 28px;max-width:760px}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.76rem}.hero h1{font-size:clamp(2.5rem,7vw,4.7rem);line-height:1.02;letter-spacing:-.055em;margin:14px 0}.hero p{color:var(--muted);font-size:1.08rem;max-width:650px}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.7fr);gap:22px;padding-bottom:70px}.panel,.side{border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,43,64,.96),rgba(14,29,45,.96));border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 70px #0005}.panel h2{margin:0 0 22px;font-size:1.45rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:7px}.wide{grid-column:1/-1}label{font-size:.88rem;font-weight:750;color:#dce8f4}input,select,textarea{width:100%;border:1px solid #35516d;background:#0b1928;color:var(--text);border-radius:12px;padding:13px 14px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #56d6c522}textarea{min-height:112px;resize:vertical}.hint{font-size:.78rem;color:var(--muted)}.submit{width:100%;margin-top:22px;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,#56d6c5,#70aaff);color:#071723;font-weight:900;font-size:1rem;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:18px;padding:14px;border-radius:12px}.message.ok{display:block;background:#123c38;border:1px solid #267d70}.message.error{display:block;background:#451f2b;border:1px solid #9c4657}.side h3{margin:0 0 12px}.side p,.side li{color:var(--muted);font-size:.92rem}.side ul{padding-left:20px}.side li{margin:10px 0}.pill{display:inline-block;padding:6px 10px;border:1px solid #3c657a;border-radius:30px;color:var(--accent);font-size:.78rem;font-weight:800;margin-bottom:14px}.foot{color:#8194a8;text-align:center;padding:0 0 30px;font-size:.8rem}@media(max-width:760px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.hero{padding-top:32px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="/">AFTERSCHOOL <span>365</span></a><a href="/">← Back to website</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Personalised academic support</div><h1>Request your tutoring session.</h1><p>Tell us what you need help with and when you are available. Your request is sent to our educator for review. Your session is only confirmed once it has been approved.</p></section>
+<div class="layout">
+<section class="panel"><h2>Booking request</h2>
+<form id="booking-form">
+<div class="fields">
+<div class="field"><label for="name">Learner full name</label><input id="name" name="learnerName" autocomplete="name" minlength="2" maxlength="100" required></div>
+<div class="field"><label for="email">Email address</label><input id="email" name="learnerEmail" type="email" autocomplete="email" maxlength="254" required></div>
+<div class="field"><label for="phone">Contact number</label><input id="phone" name="learnerPhone" type="tel" autocomplete="tel" minlength="7" maxlength="40" required></div>
+<div class="field"><label for="curriculum">Curriculum</label><select id="curriculum" name="curriculum" required><option value="">Select curriculum</option><option value="CAPS">CAPS</option><option value="IEB">IEB</option></select></div>
+<div class="field"><label for="grade">Grade</label><select id="grade" name="grade" required><option value="">Select grade</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></div>
+<div class="field"><label for="subject">Subject</label><select id="subject" name="subject" required><option value="">Select subject</option><option value="MATHEMATICS">Mathematics</option><option value="LIFE_SCIENCES">Life Sciences</option><option value="PHYSICAL_SCIENCES">Physical Sciences</option></select></div>
+<div class="field"><label for="date">Preferred date</label><input id="date" name="preferredDate" type="date" required></div>
+<div class="field"><label for="time">Preferred time</label><input id="time" name="preferredTime" type="time" required></div>
+<div class="field wide"><label for="message">What would you like help with? <span class="hint">(optional)</span></label><textarea id="message" name="message" maxlength="1500" placeholder="Tell us about the topics or areas you want to focus on."></textarea></div>
+</div>
+<button class="submit" id="submit" type="submit">Send booking request →</button>
+<div class="message" id="feedback" role="status" aria-live="polite"></div>
+</form>
+</section>
+<aside class="side"><span class="pill">HOW IT WORKS</span><h3>Your request, reviewed personally.</h3><ul><li>Submit your preferred date and time.</li><li>The educator receives your booking details by email.</li><li>The educator reviews availability and approves or declines.</li><li>You receive an email update when a decision is made.</li></ul><p><strong>Important:</strong> This form submits a request, not a confirmed lesson. Please wait for the educator's confirmation.</p><p>Booking notifications are sent to <a href="mailto:doclangy@gmail.com">doclangy@gmail.com</a>.</p></aside>
+</div>
+</main><footer class="wrap foot">AfterSchool 365 · Learning with direction</footer>
+<script>
+const form=document.querySelector('#booking-form'),button=document.querySelector('#submit'),feedback=document.querySelector('#feedback'),dateInput=document.querySelector('#date');
+const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+form.addEventListener('submit',async event=>{event.preventDefault();button.disabled=true;button.textContent='Sending request…';feedback.className='message';feedback.textContent='';
+try{const values=Object.fromEntries(new FormData(form));const response=await fetch('/v1/bookings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(values)});const result=await response.json();if(!response.ok)throw new Error(result.message||'Unable to submit your booking. Please try again.');form.reset();dateInput.min=new Date().toISOString().slice(0,10);feedback.className='message ok';feedback.textContent='Your booking request has been received. The educator will review your preferred time and contact you by email. Your lesson is not confirmed until approved.'}
+catch(error){feedback.className='message error';feedback.textContent=error.message}
+finally{button.disabled=false;button.textContent='Send booking request →'}});
+</script>
+</body></html>
