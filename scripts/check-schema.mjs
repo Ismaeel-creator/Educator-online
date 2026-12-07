@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 const schema = await readFile(new URL('../prisma/schema.prisma', import.meta.url), 'utf8');
 const sql = await readFile(new URL('../prisma/migrations/202612050001_initial/migration.sql', import.meta.url), 'utf8');
 const bookingSql = await readFile(new URL('../prisma/migrations/202612060001_booking_requests/migration.sql', import.meta.url), 'utf8');
-for (const model of ['User','Session','LearnerProfile','GuardianProfile','GuardianLearnerLink','TutorProfile','TutorApplication','TutorScopeApproval','AuditEvent','Booking']) assert.match(schema, new RegExp(`model ${model}\\s*\\{`), `Missing Prisma model ${model}`);
+const tutorSql = await readFile(new URL('../prisma/migrations/202612070002_tutor_dashboard/migration.sql', import.meta.url), 'utf8');
+for (const model of ['User','Session','LearnerProfile','GuardianProfile','GuardianLearnerLink','TutorProfile','TutorApplication','TutorScopeApproval','AuditEvent','Booking','TutorLearnerAssignment','TutoringSession','TutorSessionLearner']) assert.match(schema, new RegExp(`model ${model}\\s*\\{`), `Missing Prisma model ${model}`);
 for (const table of ['users','sessions','learner_profiles','guardian_profiles','guardian_learner_links','tutor_profiles','tutor_applications','tutor_scope_approvals','audit_events']) assert.match(sql, new RegExp(`CREATE TABLE ${table}\\s*\\(`), `Missing SQL table ${table}`);
 assert.match(sql, /UNIQUE\(tutor_id, curriculum, grade, subject\)/, 'Tutor approval must be unique per exact academic scope');
 assert.match(sql, /guardian_learner_not_self/, 'Guardian cannot link to self');
@@ -17,3 +18,12 @@ assert.ok(bookingSql.includes('TO anon, authenticated'), 'Browser roles must not
 assert.ok(bookingSql.includes('CREATE TYPE booking_status AS ENUM'), 'Booking status enum is required');
 assert.ok(schema.includes('enum BookingStatus') && schema.includes('@@map("booking_status")'), 'Prisma booking status enum must map to SQL enum');
 console.log('Booking schema checks passed.');
+
+for (const table of ['tutor_learner_assignments','tutoring_sessions','tutoring_session_learners']) {
+  assert.match(tutorSql, new RegExp(`CREATE TABLE ${table}\\s*\\(`), `Missing tutor dashboard table ${table}`);
+  assert.ok(tutorSql.includes(`ALTER TABLE ${table} ENABLE ROW LEVEL SECURITY`), `RLS must be enabled for ${table}`);
+}
+assert.match(tutorSql, /SESSION_CAPACITY_REACHED/, 'A session must enforce its five-learner limit');
+assert.match(tutorSql, /current_count >= 5/, 'Session capacity must be checked in PostgreSQL');
+assert.match(tutorSql, /LEARNER_NOT_ASSIGNED_TO_TUTOR/, 'Only assigned learners may join a tutor session');
+console.log('Tutor dashboard schema checks passed.');
