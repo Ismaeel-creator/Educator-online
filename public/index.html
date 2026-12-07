@@ -115,6 +115,7 @@ textarea{min-height:120px;resize:vertical}
 .foot{border-top:1px solid var(--line);background:#fff;padding:18px 0}.foot-in{max-width:1180px;margin:0 auto;padding:0 28px}
 @media(max-width:600px){.hero-in{padding:60px 20px 70px;gap:35px}.hero-visual{min-height:330px}.visual-card{padding:20px}.float-note{left:-4px;bottom:2px}.sec{padding:60px 20px 0}.join-in{padding:58px 20px}.panel{padding:18px}.foot-in{padding:0 20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:640px){#nav a.login-link{display:inline-flex}}
 
 
 :root{
@@ -230,7 +231,7 @@ function form(sel,fn){
 }
 const ok=(m,t)=>{m.innerHTML=`<p class="msg ok" role="status">${esc(t)}</p>`};
 function setNav(){
-  const links=user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><a class="btn sm" href="/login.html">Login</a>`;
+  const links=user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><a class="btn sm login-link" href="/login.html">Login</a>`;
   nav.innerHTML=links;
   const o=$('#out');if(o)o.onclick=signOut;
 }
