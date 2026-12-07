@@ -143,9 +143,10 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       const updated=await pool.query("UPDATE users SET status=$1,updated_at=now() WHERE id=$2 AND role IN ('LEARNER','TUTOR') AND status='PENDING' RETURNING id,email,display_name,role,status,created_at",[nextStatus,userDecision[1]]);
       if(!updated.rowCount) return send(res,404,{error:'PENDING_USER_NOT_FOUND'});
       await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,input.status==='APPROVED'?'ACCOUNT_APPROVED':'ACCOUNT_REJECTED','USER',userDecision[1],JSON.stringify({role:updated.rows[0].role})]);
-      try { await sendAuthEmail?.({to:updated.rows[0].email,subject:input.status==='APPROVED'?'Your AfterSchool 365 account is approved':'Update on your AfterSchool 365 account',html:input.status==='APPROVED'?'<h2>Your account has been approved</h2><p>You can now sign in to AfterSchool 365.</p><p><a href="https://educator-online.vercel.app/login.html">Go to AfterSchool 365 login</a></p>':'<h2>Account application update</h2><p>Your account application was not approved at this time. Please contact the administrator if you need further information.</p>'}); }
-      catch(error) { console.error('Account decision email failed:',error.message); }
-      return send(res,200,{user:publicUser(updated.rows[0]),emailStatus:process.env.RESEND_API_KEY?'ATTEMPTED':'UNCONFIGURED'});
+      let emailStatus='UNCONFIGURED';
+      if (process.env.RESEND_API_KEY) { try { await sendAuthEmail?.({to:updated.rows[0].email,subject:input.status==='APPROVED'?'Your AfterSchool 365 account is approved':'Update on your AfterSchool 365 account',html:input.status==='APPROVED'?'<h2>Your account has been approved</h2><p>You can now sign in to AfterSchool 365.</p><p><a href="https://educator-online.vercel.app/login.html">Go to AfterSchool 365 login</a></p>':'<h2>Account application update</h2><p>Your account application was not approved at this time. Please contact the administrator if you need further information.</p>'}); emailStatus='SENT'; }
+        catch(error) { emailStatus='FAILED'; console.error('Account decision email failed:',error.message); } }
+      return send(res,200,{user:publicUser(updated.rows[0]),emailStatus});
     }
     if (req.method==='GET' && path==='/v1/admin/bookings') {
       const r=await pool.query('SELECT * FROM bookings ORDER BY preferred_date ASC,preferred_time ASC,created_at DESC LIMIT 300');
