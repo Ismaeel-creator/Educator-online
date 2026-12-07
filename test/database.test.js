@@ -101,3 +101,13 @@ test('tutor registration requires a curriculum, teaching scope and CV before dat
   assert.equal(response.status,400);
   assert.equal(response.payload.error,'INVALID_TEACHING_SCOPES');
 });
+
+test('approving a tutor account also approves the tutor application and selected teaching scopes', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const pool={query:async(sql,params)=>{calls.push({sql,params});if(sql.includes('UPDATE users SET status=$1'))return {rows:[{id:'tutor-1',email:'tutor@example.org',display_name:'Tutor Example',role:'TUTOR',status:'ACTIVE'}],rowCount:1};return {rows:[],rowCount:1};}};
+  await handleDatabaseRequest({pool,req:{method:'PATCH',headers:{authorization:'Bearer admin-secret'}},res:{},url:new URL('http://local/v1/admin/users/tutor-1/decision'),send:(_r,status,payload)=>response={status,payload},body:async()=>({status:'APPROVED'}),adminToken:'admin-secret'});
+  assert.equal(response.status,200);
+  assert.ok(calls.some(c=>c.sql.includes('UPDATE tutor_applications SET status=$1')&&c.params[0]==='APPROVED'));
+  assert.ok(calls.some(c=>c.sql.includes('UPDATE tutor_scope_approvals SET status=$1')&&c.params[0]==='APPROVED'));
+});
