@@ -1,13 +1,13 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { encodePassword, verifyPassword, hashToken, safeEqual } from './pool.js';
-const roles = ['LEARNER', 'GUARDIAN', 'TUTOR'];
+const roles = ['LEARNER', 'TUTOR'];
 const curricula = ['CAPS', 'IEB'];
 const grades = [10, 11, 12];
 const subjects = ['MATHEMATICS', 'LIFE_SCIENCES', 'PHYSICAL_SCIENCES'];
 const statuses = ['APPROVED', 'REJECTED', 'INFORMATION_REQUIRED'];
 const publicUser = u => ({ id: u.id, email: u.email, displayName: u.display_name, role: u.role, status: u.status, createdAt: u.created_at });
 const adminOK = (req, token) => token && safeEqual(req.headers.authorization || '', `Bearer ${token}`);
-export async function handleDatabaseRequest({ pool, req, res, url, send, body, adminToken, sessionHours = 12, notifyBookingDecision }) {
+export async function handleDatabaseRequest({ pool, req, res, url, send, body, adminToken, sessionHours = 12, notifyBookingDecision, sendAuthEmail }) {
   const path = url.pathname;
   if (req.method === 'GET' && path === '/ready') {
     try { await pool.query('SELECT 1'); return send(res, 200, { status: 'ready', storage: 'postgresql' }); }
@@ -17,12 +17,39 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     const input = await body(req); const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : ''; const name = typeof input.displayName === 'string' ? input.displayName.trim() : '';
     if (!/^\S+@\S+\.\S+$/.test(email) || email.length > 254 || name.length < 2 || name.length > 100 || typeof input.password !== 'string' || input.password.length < 12 || input.password.length > 128 || !roles.includes(input.role)) return send(res, 400, { error: 'VALIDATION_ERROR' });
     const passwordHash = await encodePassword(input.password); const client = await pool.connect();
-    try { await client.query('BEGIN'); const result = await client.query('INSERT INTO users(email,display_name,role,password_hash) VALUES($1,$2,$3,$4) RETURNING *', [email,name,input.role,passwordHash]); const user = result.rows[0];
+    try { await client.query('BEGIN'); const result = await client.query("INSERT INTO users(email,display_name,role,password_hash,status) VALUES($1,$2,$3,$4,'PENDING') RETURNING *", [email,name,input.role,passwordHash]); const user = result.rows[0];
       if (input.role === 'LEARNER') await client.query('INSERT INTO learner_profiles(user_id) VALUES($1)', [user.id]);
-      if (input.role === 'GUARDIAN') await client.query('INSERT INTO guardian_profiles(user_id) VALUES($1)', [user.id]);
       if (input.role === 'TUTOR') await client.query('INSERT INTO tutor_profiles(user_id) VALUES($1)', [user.id]);
-      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)', [user.id,'USER_REGISTERED','USER',user.id,JSON.stringify({role:user.role})]); await client.query('COMMIT'); return send(res,201,{user:publicUser(user)});
+      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)', [user.id,'USER_REGISTERED','USER',user.id,JSON.stringify({role:user.role,status:'PENDING'})]); await client.query('COMMIT'); return send(res,201,{user:publicUser(user),message:'Your account has been submitted for administrator approval. You will receive an email when it is approved.'});
     } catch (e) { await client.query('ROLLBACK'); if (e.code === '23505') return send(res,409,{error:'EMAIL_ALREADY_REGISTERED'}); throw e; } finally { client.release(); }
+  }
+  if (req.method === 'POST' && path === '/v1/auth/forgot-password') {
+    const input = await body(req); const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+    if (!/^\\S+@\\S+\\.\\S+$/.test(email) || email.length > 254) return send(res,400,{error:'VALIDATION_ERROR'});
+    const found = await pool.query("SELECT id,email,display_name FROM users WHERE email=$1 AND status='ACTIVE'",[email]);
+    if (found.rowCount) {
+      const rawToken = randomBytes(32).toString('base64url');
+      await pool.query('DELETE FROM password_reset_tokens WHERE user_id=$1 OR expires_at<now()',[found.rows[0].id]);
+      await pool.query('INSERT INTO password_reset_tokens(user_id,token_hash,expires_at) VALUES($1,$2,now()+interval \'30 minutes\')',[found.rows[0].id,hashToken(rawToken)]);
+      const resetUrl = (process.env.PUBLIC_APP_URL || 'https://educator-online.vercel.app') + '/reset-password.html?token=' + encodeURIComponent(rawToken);
+      try { await sendAuthEmail?.({to:email,subject:'Reset your AfterSchool 365 password',html:`<h2>Password reset request</h2><p>Hello ${String(found.rows[0].display_name).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))},</p><p>Use the secure link below to choose a new password. This link expires in 30 minutes.</p><p><a href="${resetUrl}">Reset my password</a></p><p>If you did not request this, you can ignore this email.</p>`}); }
+      catch(error) { console.error('Password reset email failed:',error.message); }
+    }
+    return send(res,200,{message:'If an active account exists for that email, a password reset link has been sent.'});
+  }
+  if (req.method === 'POST' && path === '/v1/auth/reset-password') {
+    const input = await body(req); const rawToken = typeof input.token === 'string' ? input.token : ''; const password = input.password;
+    if (rawToken.length < 32 || typeof password !== 'string' || password.length < 12 || password.length > 128) return send(res,400,{error:'VALIDATION_ERROR',message:'Use a valid reset link and a password between 12 and 128 characters.'});
+    const passwordHash = await encodePassword(password); const client = await pool.connect();
+    try { await client.query('BEGIN'); const tokenRow = await client.query('SELECT user_id FROM password_reset_tokens WHERE token_hash=$1 AND expires_at>now() FOR UPDATE',[hashToken(rawToken)]);
+      if (!tokenRow.rowCount) { await client.query('ROLLBACK'); return send(res,400,{error:'INVALID_RESET_TOKEN',message:'This password reset link is invalid or has expired.'}); }
+      const userId = tokenRow.rows[0].user_id;
+      await client.query('UPDATE users SET password_hash=$1,updated_at=now() WHERE id=$2 AND status=\'ACTIVE\'',[passwordHash,userId]);
+      await client.query('DELETE FROM password_reset_tokens WHERE user_id=$1',[userId]);
+      await client.query('UPDATE sessions SET revoked_at=now() WHERE user_id=$1 AND revoked_at IS NULL',[userId]);
+      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id) VALUES($1,$2,$3,$4)',[userId,'PASSWORD_RESET','USER',userId]);
+      await client.query('COMMIT'); return send(res,200,{message:'Your password has been reset. You can now sign in.'});
+    } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   }
   if ((req.method === 'GET' && path === '/v1/auth/me') || (req.method === 'POST' && path === '/v1/auth/logout')) {
     const match = (req.headers.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{40,})$/);
@@ -33,8 +60,10 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     await pool.query('UPDATE sessions SET revoked_at=now() WHERE id=$1',[row.session_id]); await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id) VALUES($1,$2,$3,$4)',[row.id,'USER_LOGOUT','USER',row.id]); return send(res,200,{status:'logged_out'});
   }
   if (req.method === 'POST' && path === '/v1/auth/login') {
-    const input = await body(req); const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : ''; const found = await pool.query("SELECT * FROM users WHERE email=$1 AND status='ACTIVE'",[email]); const user = found.rows[0];
+    const input = await body(req); const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : ''; const found = await pool.query('SELECT * FROM users WHERE email=$1',[email]); const user = found.rows[0];
     if (!user || typeof input.password !== 'string' || !(await verifyPassword(input.password,user.password_hash))) return send(res,401,{error:'INVALID_CREDENTIALS'});
+    if (user.status === 'PENDING') return send(res,403,{error:'ACCOUNT_PENDING',message:'Your account is awaiting administrator approval. We will email you when you can sign in.'});
+    if (user.status !== 'ACTIVE') return send(res,403,{error:'ACCOUNT_DISABLED',message:'This account is not currently active. Please contact the administrator.'});
     const token = randomBytes(32).toString('base64url'); const expiresAt = new Date(Date.now()+sessionHours*3600000); await pool.query('INSERT INTO sessions(user_id,token_hash,expires_at) VALUES($1,$2,$3)',[user.id,hashToken(token),expiresAt]); await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id) VALUES($1,$2,$3,$4)',[user.id,'USER_LOGIN','USER',user.id]); return send(res,200,{token,tokenType:'Bearer',expiresAt:expiresAt.toISOString(),user:publicUser(user)});
   }
   // Authenticated profiles and guardian relationships are handled here so PostgreSQL
@@ -102,6 +131,22 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       if (result.rows[0]?.role === 'ADMIN') adminId = result.rows[0].id;
     }
     if (!adminId && !adminOK(req,adminToken)) return send(res,401,{error:'UNAUTHENTICATED'});
+    if (req.method==='GET' && path==='/v1/admin/pending-users') {
+      const r=await pool.query("SELECT id,email,display_name,role,status,created_at FROM users WHERE role IN ('LEARNER','TUTOR') AND status='PENDING' ORDER BY created_at ASC");
+      return send(res,200,{items:r.rows.map(publicUser)});
+    }
+    const userDecision=path.match(/^\\/v1\\/admin\\/users\\/([\\w-]+)\\/decision$/);
+    if (req.method==='PATCH' && userDecision) {
+      const input=await body(req);
+      if(!['APPROVED','REJECTED'].includes(input.status)) return send(res,400,{error:'VALIDATION_ERROR'});
+      const nextStatus=input.status==='APPROVED'?'ACTIVE':'SUSPENDED';
+      const updated=await pool.query("UPDATE users SET status=$1,updated_at=now() WHERE id=$2 AND role IN ('LEARNER','TUTOR') AND status='PENDING' RETURNING id,email,display_name,role,status,created_at",[nextStatus,userDecision[1]]);
+      if(!updated.rowCount) return send(res,404,{error:'PENDING_USER_NOT_FOUND'});
+      await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,input.status==='APPROVED'?'ACCOUNT_APPROVED':'ACCOUNT_REJECTED','USER',userDecision[1],JSON.stringify({role:updated.rows[0].role})]);
+      try { await sendAuthEmail?.({to:updated.rows[0].email,subject:input.status==='APPROVED'?'Your AfterSchool 365 account is approved':'Update on your AfterSchool 365 account',html:input.status==='APPROVED'?'<h2>Your account has been approved</h2><p>You can now sign in to AfterSchool 365.</p><p><a href="https://educator-online.vercel.app/login.html">Go to AfterSchool 365 login</a></p>':'<h2>Account application update</h2><p>Your account application was not approved at this time. Please contact the administrator if you need further information.</p>'}); }
+      catch(error) { console.error('Account decision email failed:',error.message); }
+      return send(res,200,{user:publicUser(updated.rows[0]),emailStatus:process.env.RESEND_API_KEY?'ATTEMPTED':'UNCONFIGURED'});
+    }
     if (req.method==='GET' && path==='/v1/admin/bookings') {
       const r=await pool.query('SELECT * FROM bookings ORDER BY preferred_date ASC,preferred_time ASC,created_at DESC LIMIT 300');
       return send(res,200,{items:r.rows});
