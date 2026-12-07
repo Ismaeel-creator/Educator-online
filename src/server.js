@@ -123,6 +123,11 @@ async function notifyBookingDecision(booking) {
   await sendBookingEmail(booking.learner_email || booking.learnerEmail, `Your tutoring booking request was ${status.toLowerCase()}`, `<h2>Booking request update</h2><p>Hello ${name},</p><p>Your request for ${date} at ${time} has been <strong>${status.toLowerCase()}</strong>.</p><p>${note}</p>`);
 }
 
+async function sendAuthEmail({ to, subject, html }) {
+  const result = await sendBookingEmail(to, subject, html);
+  if (!result.sent) throw new Error(result.reason || 'Email service is not configured');
+}
+
 function audit(action, actor, entityId, details = {}) {
   store.audit.push({ id: randomUUID(), action, actor, entityId, details, at: new Date().toISOString() });
 }
@@ -150,7 +155,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   try {
     if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { status: 'ok', service: 'edututor-pilot-api', version: '7.02.0' });
-    if (databasePool) { const handled = await handleDatabaseRequest({ pool: databasePool, req, res, url, send, body, adminToken: ADMIN_TOKEN, sessionHours: SESSION_HOURS, notifyBookingDecision }); if (handled !== null) return; }
+    if (databasePool) { const handled = await handleDatabaseRequest({ pool: databasePool, req, res, url, send, body, adminToken: ADMIN_TOKEN, sessionHours: SESSION_HOURS, notifyBookingDecision, sendAuthEmail }); if (handled !== null) return; }
     if (req.method === 'GET' && url.pathname === '/ready') return send(res, 200, { status: 'ready', storage: 'json-development-store' });
     if (req.method === 'GET' && url.pathname === '/v1/curricula') return send(res, 200, { items: curricula });
     if (req.method === 'GET' && url.pathname === '/v1/subjects') return send(res, 200, { items: subjects });
