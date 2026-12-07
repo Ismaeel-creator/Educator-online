@@ -31,7 +31,6 @@ model User {
   guardianProfile GuardianProfile?
   tutorProfile    TutorProfile?
   auditEvents     AuditEvent[]  @relation("AuditActor")
-  assignedTutorLearners TutorLearnerAssignment[] @relation("AssignmentTutor")
   assignedByTutorLearners TutorLearnerAssignment[] @relation("AssignmentAdmin")
   tutoringSessions TutoringSession[]
   markedAttendance TutorSessionLearner[] @relation("AttendanceMarker")
