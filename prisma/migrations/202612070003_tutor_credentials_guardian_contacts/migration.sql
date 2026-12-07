@@ -11,7 +11,7 @@ CREATE TABLE learner_guardian_contacts (
   relationship VARCHAR(60) NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT learner_guardian_contact_unique UNIQUE(learner_id, guardian_email),
-  CONSTRAINT learner_guardian_contact_email_check CHECK (guardian_email ~* '^[^[:space:]@]+@[^[:space:]@]+\\.[^[:space:]@]+$')
+  CONSTRAINT learner_guardian_contact_email_check CHECK (guardian_email ~* '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$')
 );
 CREATE INDEX learner_guardian_contacts_learner_idx ON learner_guardian_contacts(learner_id, created_at);
 
