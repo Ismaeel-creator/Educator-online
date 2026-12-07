@@ -105,6 +105,17 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     if(learner.rowCount) { try { const link=await pool.query('INSERT INTO guardian_learner_links(guardian_id,learner_id,relationship) VALUES($1,$2,$3) ON CONFLICT(guardian_id,learner_id) DO NOTHING RETURNING id,status,relationship,created_at',[authUser.id,learner.rows[0].id,relationship]); if(link.rowCount) await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'GUARDIAN_LINK_REQUESTED','GUARDIAN_LEARNER_LINK',link.rows[0].id,JSON.stringify({status:'PENDING_VERIFICATION'})]); } catch(e) { if(e.code!=='23503') throw e; } }
     return send(res,202,{status:'request_received',message:'If the learner account is eligible, a link request has been recorded and will require verification.'});
   }
+  if (req.method==='GET' && path==='/v1/learner/sessions') {
+    if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='LEARNER')return send(res,403,{error:'FORBIDDEN'});
+    const r=await pool.query(`SELECT s.id,s.title,s.starts_at,s.ends_at,s.teams_url,s.status,
+      sl.attendance_status,u.display_name AS tutor_name
+      FROM tutoring_session_learners sl JOIN tutoring_sessions s ON s.id=sl.session_id
+      JOIN users u ON u.id=s.tutor_id
+      WHERE sl.learner_id=$1 AND s.status<>'CANCELLED'
+      ORDER BY s.starts_at DESC LIMIT 50`,[authUser.id]);
+    return send(res,200,{items:r.rows});
+  }
   if (req.method==='GET' && path==='/v1/learner/guardians') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'}); if(authUser.role!=='LEARNER') return send(res,403,{error:'FORBIDDEN'});
     const r=await pool.query('SELECT l.id,l.status,l.relationship,l.created_at,u.display_name AS guardian_name FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 ORDER BY l.created_at DESC',[authUser.id]); return send(res,200,{items:r.rows});
@@ -183,6 +194,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       if (result.rows[0]?.role === 'ADMIN') adminId = result.rows[0].id;
     }
     if (!adminId && !adminOK(req,adminToken)) return send(res,401,{error:'UNAUTHENTICATED'});
+    if (!adminId) { const fallbackAdmin=await pool.query("SELECT id FROM users WHERE role='ADMIN' ORDER BY created_at ASC LIMIT 1"); adminId=fallbackAdmin.rows[0]?.id||null; }
     if (req.method==='POST' && path==='/v1/admin/tutor-assignments') {
       const input=await body(req);
       if(typeof input.tutorId!=='string'||typeof input.learnerId!=='string') return send(res,400,{error:'VALIDATION_ERROR'});
