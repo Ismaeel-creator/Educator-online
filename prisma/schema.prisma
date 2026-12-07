@@ -31,6 +31,10 @@ model User {
   guardianProfile GuardianProfile?
   tutorProfile    TutorProfile?
   auditEvents     AuditEvent[]  @relation("AuditActor")
+  assignedTutorLearners TutorLearnerAssignment[] @relation("AssignmentTutor")
+  assignedByTutorLearners TutorLearnerAssignment[] @relation("AssignmentAdmin")
+  tutoringSessions TutoringSession[]
+  markedAttendance TutorSessionLearner[] @relation("AttendanceMarker")
   @@map("users")
 }
 
@@ -54,6 +58,8 @@ model LearnerProfile {
   updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   guardianLinks GuardianLearnerLink[]
+  tutorAssignments TutorLearnerAssignment[]
+  sessionEntries TutorSessionLearner[]
   @@map("learner_profiles")
 }
 
@@ -89,6 +95,8 @@ model TutorProfile {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   applications TutorApplication[]
   scopes       TutorScopeApproval[]
+  learnerAssignments TutorLearnerAssignment[]
+  sessions     TutoringSession[]
   @@map("tutor_profiles")
 }
 
@@ -168,4 +176,52 @@ model Booking {
   @@index([status, preferredDate, preferredTime])
   @@index([createdAt(sort: Desc)])
   @@map("bookings")
+}
+
+model TutorLearnerAssignment {
+  id         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tutorId    String        @map("tutor_id") @db.Uuid
+  learnerId  String        @map("learner_id") @db.Uuid
+  assignedBy String        @map("assigned_by") @db.Uuid
+  active     Boolean       @default(true)
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  tutor      TutorProfile  @relation(fields: [tutorId], references: [userId], onDelete: Cascade)
+  learner    LearnerProfile @relation(fields: [learnerId], references: [userId], onDelete: Cascade)
+  admin      User          @relation("AssignmentAdmin", fields: [assignedBy], references: [id])
+  @@unique([tutorId, learnerId])
+  @@index([tutorId, active])
+  @@index([learnerId, active])
+  @@map("tutor_learner_assignments")
+}
+
+model TutoringSession {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tutorId   String @map("tutor_id") @db.Uuid
+  title     String @db.VarChar(160)
+  startsAt  DateTime @map("starts_at") @db.Timestamptz(6)
+  endsAt    DateTime? @map("ends_at") @db.Timestamptz(6)
+  teamsUrl  String? @map("teams_url")
+  status    String @default("SCHEDULED") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  tutor     TutorProfile @relation(fields: [tutorId], references: [userId], onDelete: Cascade)
+  learners  TutorSessionLearner[]
+  @@index([tutorId, startsAt])
+  @@map("tutoring_sessions")
+}
+
+model TutorSessionLearner {
+  id                  String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId           String @map("session_id") @db.Uuid
+  learnerId           String @map("learner_id") @db.Uuid
+  attendanceStatus    String @default("PENDING") @map("attendance_status") @db.VarChar(12)
+  attendanceMarkedAt  DateTime? @map("attendance_marked_at") @db.Timestamptz(6)
+  attendanceMarkedBy  String? @map("attendance_marked_by") @db.Uuid
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  session             TutoringSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  learner             LearnerProfile @relation(fields: [learnerId], references: [userId], onDelete: Cascade)
+  marker              User? @relation("AttendanceMarker", fields: [attendanceMarkedBy], references: [id])
+  @@unique([sessionId, learnerId])
+  @@index([learnerId])
+  @@map("tutoring_session_learners")
 }
