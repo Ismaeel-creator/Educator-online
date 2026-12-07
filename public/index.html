@@ -246,7 +246,6 @@ async function doLogin(email,password){
 
 /* ---------- Landing, sign in, register, apply ---------- */
 const goTo=id=>{const t=document.getElementById(id);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
-function showTab(tab){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));PANES[tab]()}
 const SC={MATHEMATICS:'sm',LIFE_SCIENCES:'sl',PHYSICAL_SCIENCES:'sp'};
 function renderAuth(){
   user=null;setNav();
@@ -284,35 +283,8 @@ function renderAuth(){
     <div><h3>Guardian verification</h3><p>Guardian relationships remain pending until they have been reviewed by an administrator.</p></div>
     <div><h3>Accountability by design</h3><p>Administrator decisions are logged, passwords are hashed and account sessions expire.</p></div>
   </div></section>
-  <section class="join" id="join"><div class="join-in"><div class="jt"><div class="eyebrow">Start with AfterSchool 365</div><h2>Give your learning goals a clear direction.</h2><p>Create a learner or tutor account. Every new account is reviewed before access is activated.</p></div><div class="panel"><h3>Ready to continue?</h3><p class="small">Sign in to your account or create a learner or tutor account for administrator review.</p><p><a class="btn" href="/login.html">Login</a></p><p class="small"><a href="/register.html">Create account</a></p></div></div></section>`;
+  <section class="join" id="join"><div class="join-in"><div class="jt"><div class="eyebrow">Start with AfterSchool 365</div><h2>Give your learning goals a clear direction.</h2><p>Create a learner or tutor account. Every new account is reviewed before access is activated.</p></div><div class="panel"><h3>Ready to continue?</h3><p class="small">Sign in to your account or create an account for administrator review.</p><p><a class="btn" href="/login.html">Login</a></p><p class="small"><a href="/register.html">Create account</a></p></div></div></section>`;
 }
-const PANES={
-  login(){
-    $('#pane').innerHTML=`<form id="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="username" required><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required><div class="slot"></div><p><button class="btn" type="submit">Log in</button></p></form>`;
-    form('#f',d=>doLogin(d.email.trim(),d.password));
-  },
-  register(){
-    $('#pane').innerHTML=`<form id="f"><label for="n">Full name</label><input id="n" name="displayName" autocomplete="name" required minlength="2" maxlength="100"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="username" required><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"><span class="small">At least 12 characters.</span><label for="r">I am a</label><select id="r" name="role"><option value="LEARNER">Learner</option><option value="GUARDIAN">Parent or guardian</option><option value="TUTOR">Tutor</option></select><div class="slot"></div><p><button class="btn" type="submit">Create account</button></p></form>`;
-    form('#f',async d=>{
-      if(d.password.length<12)throw new Error('Use a password with at least 12 characters.');
-      await api('/v1/auth/register',{method:'POST',body:{displayName:d.displayName.trim(),email:d.email.trim(),password:d.password,role:d.role}});
-      await doLogin(d.email.trim(),d.password);
-    });
-  },
-  apply(){
-    const rows=Object.keys(SUBJ).flatMap(s=>GR.map(g=>`<tr><th scope="row">${esc(SUBJ[s])}, Grade ${g}</th>${CUR.map(c=>`<td><input type="checkbox" name="scope" value="${c}|${g}|${s}" aria-label="${c} ${esc(SUBJ[s])} Grade ${g}"></td>`).join('')}</tr>`)).join('');
-    $('#pane').innerHTML=`<form id="f"><label for="n">Full name</label><input id="n" name="displayName" required minlength="2"><label for="e">Email</label><input id="e" name="email" type="email" required><span class="small">Want to log in once approved? Create a Tutor account first and use the same email here.</span>
-    <label>Subjects you can teach (up to 9)</label><table class="grid"><thead><tr><th></th>${CUR.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
-    <div class="slot"></div><p><button class="btn" type="submit">Submit application</button></p></form>`;
-    form('#f',async(d,f,m)=>{
-      const picked=[...f.querySelectorAll('[name=scope]:checked')].map(i=>{const[c,g,s]=i.value.split('|');return{curriculum:c,grade:Number(g),subject:s}});
-      if(!picked.length||picked.length>9)throw new Error('Choose between 1 and 9 subject and grade combinations.');
-      await api('/v1/tutor-applications',{method:'POST',body:{displayName:d.displayName.trim(),email:d.email.trim(),requestedScopes:picked}});
-      f.reset();ok(m,'Application received. An administrator reviews each subject separately and will be in touch.');
-    });
-  }
-};
-
 /* ---------- Signed-in dashboards ---------- */
 async function renderDash(){
   setNav();
