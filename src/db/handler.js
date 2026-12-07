@@ -181,7 +181,21 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       const session=(await client.query('INSERT INTO tutoring_sessions(tutor_id,title,starts_at,teams_url) VALUES($1,$2,$3,$4) RETURNING id,title,starts_at,ends_at,teams_url,status',[authUser.id,title,startsAt.toISOString(),teamsUrl])).rows[0];
       for(const learnerId of learnerIds) await client.query('INSERT INTO tutoring_session_learners(session_id,learner_id) VALUES($1,$2)',[session.id,learnerId]);
       await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_SESSION_CREATED','TUTORING_SESSION',session.id,JSON.stringify({learnerIds})]);
-      await client.query('COMMIT');return send(res,201,{session});
+      await client.query('COMMIT');
+      let notificationsSent=0;
+      if(process.env.RESEND_API_KEY&&sendAuthEmail) {
+        const recipients=await pool.query("SELECT u.id,u.display_name,u.email FROM users u WHERE u.id=ANY($1::uuid[])",[learnerIds]);
+        for(const learner of recipients.rows) {
+          const sessionHtml='<h2>New tutoring session scheduled</h2><p>Hello '+String(learner.display_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+',</p><p>Your tutor has scheduled <strong>'+String(title).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</strong> for '+startsAt.toLocaleString('en-ZA')+'.</p>'+(teamsUrl?'<p><a href="'+teamsUrl+'">Join your Microsoft Teams session</a></p>':'<p>Your tutor will add the Teams link to your portal.</p>')+'<p>You can also find the session in your AfterSchool 365 learner dashboard.</p>';
+          try { await sendAuthEmail({to:learner.email,subject:'Tutoring session scheduled: '+title,html:sessionHtml}); notificationsSent++; } catch(error) { console.error('Learner session email failed:',error.message); }
+          const guardians=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1',[learner.id]);
+          for(const guardian of guardians.rows) {
+            const guardianName=String(guardian.guardian_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            try { await sendAuthEmail({to:guardian.guardian_email,subject:'Tutoring session scheduled for '+learner.display_name,html:'<h2>Tutoring session scheduled</h2><p>Hello '+guardianName+',</p><p>A tutoring session for '+learner.display_name+' has been scheduled for '+startsAt.toLocaleString('en-ZA')+'.</p>'+(teamsUrl?'<p><a href="'+teamsUrl+'">Join the Microsoft Teams session</a></p>':'<p>The tutor will add the Teams link to the learner portal.</p>')+'<p>The session is also available in the learner dashboard.</p>'}); notificationsSent++; } catch(error) { console.error('Guardian session email failed:',error.message); }
+          }
+        }
+      }
+      return send(res,201,{session,notificationsSent});
     } catch(error){await client.query('ROLLBACK');if(error.message==='SESSION_CAPACITY_REACHED'||error.message==='LEARNER_NOT_ASSIGNED_TO_TUTOR')return send(res,400,{error:error.message});throw error;} finally{client.release();}
   }
   const attendanceMatch=path.match(/^\/v1\/tutor\/sessions\/([\w-]+)\/attendance$/);
