@@ -86,3 +86,18 @@ test('guardian relationship can only be activated through protected administrato
   assert.equal(response.status,200); assert.equal(response.payload.link.status,'ACTIVE');
   assert.ok(calls.some(c=>c.sql.includes('INSERT INTO audit_events') && c.params?.includes('GUARDIAN_LINK_REVIEWED')));
 });
+
+test('learner registration requires grade, curriculum and guardian contacts before database writes', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  let response;
+  await handleDatabaseRequest({pool:{connect:async()=>{throw new Error('database should not be reached');}},req:{method:'POST',headers:{}},res:{},url:new URL('http://local/v1/auth/register'),send:(_r,status,payload)=>response={status,payload},body:async()=>({email:'learner@example.org',displayName:'Learner Example',password:'A-strong-password-123',role:'LEARNER',grade:11,curriculum:'CAPS',guardians:[]}),adminToken:'admin'});
+  assert.equal(response.status,400);
+  assert.equal(response.payload.error,'INVALID_LEARNER_DETAILS');
+});
+test('tutor registration requires a curriculum, teaching scope and CV before database writes', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  let response;
+  await handleDatabaseRequest({pool:{connect:async()=>{throw new Error('database should not be reached');}},req:{method:'POST',headers:{}},res:{},url:new URL('http://local/v1/auth/register'),send:(_r,status,payload)=>response={status,payload},body:async()=>({email:'tutor@example.org',displayName:'Tutor Example',password:'A-strong-password-123',role:'TUTOR',curriculum:'CAPS',teachingScopes:[]}),adminToken:'admin'});
+  assert.equal(response.status,400);
+  assert.equal(response.payload.error,'INVALID_TEACHING_SCOPES');
+});
