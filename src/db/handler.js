@@ -284,7 +284,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
         try {
           await sendAuthEmail?.({to:updated.rows[0].email,subject,html});
           if(updated.rows[0].role==='LEARNER'&&approved) {
-            const contacts=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1',[userDecision[1]]);
+            const contacts=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1 AND lower(guardian_email)<>lower($2)',[userDecision[1],updated.rows[0].email]);
             for(const contact of contacts.rows) { const safeName=String(contact.guardian_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); await sendAuthEmail?.({to:contact.guardian_email,subject:'Learner account approved: '+updated.rows[0].display_name,html:'<h2>Learner account approved</h2><p>Hello '+safeName+',</p><p>The learner '+updated.rows[0].display_name+' has been approved for AfterSchool 365.</p><p><a href="'+(process.env.PUBLIC_APP_URL||'https://educator-online.vercel.app')+'/login.html">Open AfterSchool 365</a></p>'}); guardianEmailsSent++; }
           }
           emailStatus='SENT';
