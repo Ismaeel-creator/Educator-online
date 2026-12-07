@@ -105,9 +105,72 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     if(learner.rowCount) { try { const link=await pool.query('INSERT INTO guardian_learner_links(guardian_id,learner_id,relationship) VALUES($1,$2,$3) ON CONFLICT(guardian_id,learner_id) DO NOTHING RETURNING id,status,relationship,created_at',[authUser.id,learner.rows[0].id,relationship]); if(link.rowCount) await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'GUARDIAN_LINK_REQUESTED','GUARDIAN_LEARNER_LINK',link.rows[0].id,JSON.stringify({status:'PENDING_VERIFICATION'})]); } catch(e) { if(e.code!=='23503') throw e; } }
     return send(res,202,{status:'request_received',message:'If the learner account is eligible, a link request has been recorded and will require verification.'});
   }
+  if (req.method==='GET' && path==='/v1/learner/sessions') {
+    if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='LEARNER')return send(res,403,{error:'FORBIDDEN'});
+    const r=await pool.query(`SELECT s.id,s.title,s.starts_at,s.ends_at,s.teams_url,s.status,
+      sl.attendance_status,u.display_name AS tutor_name
+      FROM tutoring_session_learners sl JOIN tutoring_sessions s ON s.id=sl.session_id
+      JOIN users u ON u.id=s.tutor_id
+      WHERE sl.learner_id=$1 AND s.status<>'CANCELLED'
+      ORDER BY s.starts_at DESC LIMIT 50`,[authUser.id]);
+    return send(res,200,{items:r.rows});
+  }
   if (req.method==='GET' && path==='/v1/learner/guardians') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'}); if(authUser.role!=='LEARNER') return send(res,403,{error:'FORBIDDEN'});
     const r=await pool.query('SELECT l.id,l.status,l.relationship,l.created_at,u.display_name AS guardian_name FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 ORDER BY l.created_at DESC',[authUser.id]); return send(res,200,{items:r.rows});
+  }
+  if (req.method==='GET' && path==='/v1/tutor/dashboard') {
+    if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='TUTOR') return send(res,403,{error:'FORBIDDEN'});
+    const [learners,sessions]=await Promise.all([
+      pool.query(`SELECT u.id,u.display_name,u.email,lp.grade,lp.curriculum, a.created_at AS assigned_at
+        FROM tutor_learner_assignments a JOIN users u ON u.id=a.learner_id
+        JOIN learner_profiles lp ON lp.user_id=u.id
+        WHERE a.tutor_id=$1 AND a.active=true AND u.status='ACTIVE'
+        ORDER BY u.display_name`,[authUser.id]),
+      pool.query(`SELECT s.id,s.title,s.starts_at,s.ends_at,s.teams_url,s.status,
+        COALESCE(json_agg(json_build_object('learnerId',u.id,'learnerName',u.display_name,'attendanceStatus',sl.attendance_status))
+        FILTER (WHERE u.id IS NOT NULL),'[]') AS learners
+        FROM tutoring_sessions s LEFT JOIN tutoring_session_learners sl ON sl.session_id=s.id
+        LEFT JOIN users u ON u.id=sl.learner_id
+        WHERE s.tutor_id=$1 AND s.starts_at >= now()-interval '30 days'
+        GROUP BY s.id ORDER BY s.starts_at DESC LIMIT 50`,[authUser.id])
+    ]);
+    return send(res,200,{learners:learners.rows,sessions:sessions.rows,sessionCapacity:5});
+  }
+  if (req.method==='POST' && path==='/v1/tutor/sessions') {
+    if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='TUTOR') return send(res,403,{error:'FORBIDDEN'});
+    const input=await body(req);
+    const title=typeof input.title==='string'?input.title.trim():'';
+    const startsAt=typeof input.startsAt==='string'?new Date(input.startsAt):null;
+    const teamsUrl=input.teamsUrl===undefined||input.teamsUrl===''?null:input.teamsUrl;
+    const learnerIds=Array.isArray(input.learnerIds)?[...new Set(input.learnerIds)]:[];
+    if(title.length<2||title.length>160||!startsAt||Number.isNaN(startsAt.getTime())||learnerIds.length<1||learnerIds.length>5||learnerIds.some(x=>typeof x!=='string')||(teamsUrl!==null&&(typeof teamsUrl!=='string'||teamsUrl.length>2000||!/^https:\/\//i.test(teamsUrl)))) return send(res,400,{error:'VALIDATION_ERROR'});
+    const client=await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const assigned=await client.query('SELECT learner_id FROM tutor_learner_assignments WHERE tutor_id=$1 AND active=true AND learner_id=ANY($2::uuid[])',[authUser.id,learnerIds]);
+      if(assigned.rowCount!==learnerIds.length){await client.query('ROLLBACK');return send(res,400,{error:'LEARNER_NOT_ASSIGNED_TO_TUTOR'});}
+      const session=(await client.query('INSERT INTO tutoring_sessions(tutor_id,title,starts_at,teams_url) VALUES($1,$2,$3,$4) RETURNING id,title,starts_at,ends_at,teams_url,status',[authUser.id,title,startsAt.toISOString(),teamsUrl])).rows[0];
+      for(const learnerId of learnerIds) await client.query('INSERT INTO tutoring_session_learners(session_id,learner_id) VALUES($1,$2)',[session.id,learnerId]);
+      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_SESSION_CREATED','TUTORING_SESSION',session.id,JSON.stringify({learnerIds})]);
+      await client.query('COMMIT');return send(res,201,{session});
+    } catch(error){await client.query('ROLLBACK');if(error.message==='SESSION_CAPACITY_REACHED'||error.message==='LEARNER_NOT_ASSIGNED_TO_TUTOR')return send(res,400,{error:error.message});throw error;} finally{client.release();}
+  }
+  const attendanceMatch=path.match(/^\/v1\/tutor\/sessions\/([\w-]+)\/attendance$/);
+  if(req.method==='PATCH'&&attendanceMatch){
+    if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='TUTOR')return send(res,403,{error:'FORBIDDEN'});
+    const input=await body(req);
+    if(typeof input.learnerId!=='string'||!['PRESENT','ABSENT'].includes(input.status))return send(res,400,{error:'VALIDATION_ERROR'});
+    const updated=await pool.query(`UPDATE tutoring_session_learners sl SET attendance_status=$1,attendance_marked_at=now(),attendance_marked_by=$2
+      FROM tutoring_sessions s WHERE sl.session_id=s.id AND s.id=$3 AND s.tutor_id=$2 AND sl.learner_id=$4
+      RETURNING sl.session_id,sl.learner_id,sl.attendance_status,sl.attendance_marked_at`,[input.status,authUser.id,attendanceMatch[1],input.learnerId]);
+    if(!updated.rowCount)return send(res,404,{error:'SESSION_LEARNER_NOT_FOUND'});
+    await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'ATTENDANCE_MARKED','TUTORING_SESSION_LEARNER',attendanceMatch[1],JSON.stringify({learnerId:input.learnerId,status:input.status})]);
+    return send(res,200,{attendance:updated.rows[0]});
   }
   if (req.method==='GET' && path==='/v1/tutor/approved-scopes') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'}); if(authUser.role!=='TUTOR') return send(res,403,{error:'FORBIDDEN'});
@@ -131,6 +194,24 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       if (result.rows[0]?.role === 'ADMIN') adminId = result.rows[0].id;
     }
     if (!adminId && !adminOK(req,adminToken)) return send(res,401,{error:'UNAUTHENTICATED'});
+    if (!adminId) { const fallbackAdmin=await pool.query("SELECT id FROM users WHERE role='ADMIN' ORDER BY created_at ASC LIMIT 1"); adminId=fallbackAdmin.rows[0]?.id||null; }
+    if (req.method==='POST' && path==='/v1/admin/tutor-assignments') {
+      const input=await body(req);
+      if(typeof input.tutorId!=='string'||typeof input.learnerId!=='string') return send(res,400,{error:'VALIDATION_ERROR'});
+      const client=await pool.connect();
+      try {
+        await client.query('BEGIN');
+        const tutor=await client.query("SELECT u.id FROM users u JOIN tutor_profiles t ON t.user_id=u.id WHERE u.id=$1 AND u.role='TUTOR' AND u.status='ACTIVE'",[input.tutorId]);
+        const learner=await client.query("SELECT u.id FROM users u JOIN learner_profiles l ON l.user_id=u.id WHERE u.id=$1 AND u.role='LEARNER' AND u.status='ACTIVE'",[input.learnerId]);
+        if(!tutor.rowCount||!learner.rowCount){await client.query('ROLLBACK');return send(res,404,{error:'ACTIVE_TUTOR_OR_LEARNER_NOT_FOUND'});}
+        const r=await client.query(`INSERT INTO tutor_learner_assignments(tutor_id,learner_id,assigned_by,active)
+          VALUES($1,$2,$3,true)
+          ON CONFLICT(tutor_id,learner_id) DO UPDATE SET active=true,assigned_by=EXCLUDED.assigned_by
+          RETURNING id,tutor_id,learner_id,active,created_at`,[input.tutorId,input.learnerId,adminId]);
+        await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,'LEARNER_ASSIGNED_TO_TUTOR','TUTOR_LEARNER_ASSIGNMENT',r.rows[0].id,JSON.stringify({tutorId:input.tutorId,learnerId:input.learnerId})]);
+        await client.query('COMMIT');return send(res,201,{assignment:r.rows[0]});
+      } catch(error){await client.query('ROLLBACK');throw error;} finally{client.release();}
+    }
     if (req.method==='GET' && path==='/v1/admin/pending-users') {
       const r=await pool.query("SELECT id,email,display_name,role,status,created_at FROM users WHERE role IN ('LEARNER','TUTOR') AND status='PENDING' ORDER BY created_at ASC");
       return send(res,200,{items:r.rows.map(publicUser)});

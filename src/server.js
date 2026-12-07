@@ -282,7 +282,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname.startsWith('/v1/admin/')) {
-      const adminSession = await authenticate(req);
+      const authenticatedAdmin = await authenticate(req);
+      const adminSession = authenticatedAdmin || (admin(req) ? { user: { id: 'legacy-admin-token', role: 'ADMIN', displayName: 'Administrator' } } : null);
       if (!adminSession || adminSession.user.role !== 'ADMIN') return send(res, 401, { error: 'UNAUTHENTICATED', message: 'Administrator sign-in required.' });
 
       if (req.method === 'GET' && url.pathname === '/v1/admin/bookings') {
