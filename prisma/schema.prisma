@@ -32,7 +32,6 @@ model User {
   tutorProfile    TutorProfile?
   auditEvents     AuditEvent[]  @relation("AuditActor")
   assignedByTutorLearners TutorLearnerAssignment[] @relation("AssignmentAdmin")
-  tutoringSessions TutoringSession[]
   markedAttendance TutorSessionLearner[] @relation("AttendanceMarker")
   @@map("users")
 }
