@@ -25,7 +25,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
   }
   if (req.method === 'POST' && path === '/v1/auth/forgot-password') {
     const input = await body(req); const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
-    if (!/^\\S+@\\S+\\.\\S+$/.test(email) || email.length > 254) return send(res,400,{error:'VALIDATION_ERROR'});
+    if (!/^\S+@\S+\.\S+$/.test(email) || email.length > 254) return send(res,400,{error:'VALIDATION_ERROR'});
     const found = await pool.query("SELECT id,email,display_name FROM users WHERE email=$1 AND status='ACTIVE'",[email]);
     if (found.rowCount) {
       const rawToken = randomBytes(32).toString('base64url');
@@ -135,7 +135,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       const r=await pool.query("SELECT id,email,display_name,role,status,created_at FROM users WHERE role IN ('LEARNER','TUTOR') AND status='PENDING' ORDER BY created_at ASC");
       return send(res,200,{items:r.rows.map(publicUser)});
     }
-    const userDecision=path.match(/^\\/v1\\/admin\\/users\\/([\\w-]+)\\/decision$/);
+    const userDecision=path.match(/^\/v1\/admin\/users\/([\w-]+)\/decision$/);
     if (req.method==='PATCH' && userDecision) {
       const input=await body(req);
       if(!['APPROVED','REJECTED'].includes(input.status)) return send(res,400,{error:'VALIDATION_ERROR'});
