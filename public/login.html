@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a38">
+<title>Login | AfterSchool 365</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#29415c;--text:#f5f7fb;--muted:#a8b7c9;--gold:#efbb4e;--blue:#8bb8ff;--red:#ff9aa6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 18% 8%,#1b3b5d 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#263453 0,transparent 32%),var(--bg);font:15px/1.6 "DM Sans",sans-serif;color:var(--text)}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}.shell{width:min(100%,470px)}.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font:800 1rem Manrope,sans-serif;letter-spacing:.08em;text-decoration:none;margin:0 0 26px}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#f7d27d,#d99b2d);color:#10223a;font-size:1.2rem;box-shadow:0 8px 22px #d99b2d33}.card{padding:clamp(25px,6vw,42px);border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#142b45f2,#0d1d31f5);box-shadow:0 30px 90px #0007;backdrop-filter:blur(18px)}.eyebrow{color:var(--gold);font-size:.74rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.card h1{font:800 clamp(2.2rem,7vw,2.8rem)/1.1 Manrope,sans-serif;letter-spacing:-.055em;margin:10px 0}.intro{color:var(--muted);margin:0 0 25px}.field{margin:17px 0}label{display:block;font-weight:700;font-size:.88rem;margin:0 0 7px}input{width:100%;padding:14px 15px;border:1px solid #38516b;border-radius:12px;background:#08182a;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #efbb4e20}.submit{width:100%;margin-top:10px;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#f0bd50,#f7d783);color:#172338;font:800 .96rem Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 25px #d9a33c28}.submit:hover{filter:brightness(1.06)}.submit:disabled{opacity:.55;cursor:wait}.links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:23px;font-size:.9rem}.links a:last-child{color:#d7e4f5}.message{display:none;margin-top:17px;padding:12px 14px;border-radius:11px;font-size:.9rem}.message.show{display:block}.message.error{background:#492630;border:1px solid #a34b5d;color:#ffe1e5}.message.ok{background:#123e38;border:1px solid #267a69;color:#d8fff3}.back{display:block;text-align:center;color:var(--muted);margin-top:23px;font-size:.88rem}
+</style>
+</head>
+<body><main class="shell">
+<a class="brand" href="/"><span class="mark">✦</span> AFTERSCHOOL 365</a>
+<section class="card">
+<div class="eyebrow">Your learning space</div><h1>Login</h1><p class="intro">Sign in to continue to your AfterSchool 365 account.</p>
+<form id="login-form">
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button class="submit" id="submit" type="submit">Login</button><div id="feedback" class="message" role="status" aria-live="polite"></div>
+</form>
+<nav class="links" aria-label="Account help"><a href="/forgot-password.html">Forgot password?</a><a href="/register.html">Create account</a></nav>
+</section><a class="back" href="/">← Back to AfterSchool 365</a>
+</main>
+<script>
+const form=document.querySelector('#login-form'),button=document.querySelector('#submit'),feedback=document.querySelector('#feedback');
+function show(message,type='error'){feedback.textContent=message;feedback.className='message show '+type}
+form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;button.textContent='Signing in…';feedback.className='message';
+try{const values=Object.fromEntries(new FormData(form));const response=await fetch('/v1/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(values)});const data=await response.json().catch(()=>({}));
+if(!response.ok)throw new Error(data.message||({'INVALID_CREDENTIALS':'The email or password is incorrect.','ACCOUNT_PENDING':'Your account is awaiting administrator approval. We will email you when it is approved.','ACCOUNT_DISABLED':'This account is not active. Please contact the administrator.'}[data.error]||'Unable to sign in. Please try again.'));
+sessionStorage.setItem('et_token',data.token);
+if(data.user.role==='ADMIN'){window.location.assign('/admin.html');return}
+window.location.assign('/');
+}catch(error){show(error.message)}finally{button.disabled=false;button.textContent='Login'}});
+</script></body></html>
