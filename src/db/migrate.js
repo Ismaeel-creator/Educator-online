@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../');
 const migrations = [
   { name: '202612050001_initial', path: 'prisma/migrations/202612050001_initial/migration.sql' },
-  { name: '202612060001_booking_requests', path: 'prisma/migrations/202612060001_booking_requests/migration.sql' }
+  { name: '202612060001_booking_requests', path: 'prisma/migrations/202612060001_booking_requests/migration.sql' },
+  { name: '202612070001_auth_approval_password_resets', path: 'prisma/migrations/202612070001_auth_approval_password_resets/migration.sql' }
 ];
 export async function migrate(pool) {
   const client = await pool.connect();
