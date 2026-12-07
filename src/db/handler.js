@@ -17,7 +17,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     const input = await body(req);
     const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
     const name = typeof input.displayName === 'string' ? input.displayName.trim() : '';
-    const validEmail = value => typeof value === 'string' && value.length <= 254 && /^\\S+@\\S+\\.\\S+$/.test(value.trim());
+    const validEmail = value => typeof value === 'string' && value.length <= 254 && /^\S+@\S+\.\S+$/.test(value.trim());
     const grade = Number(input.grade);
     const guardians = Array.isArray(input.guardians) ? input.guardians : [];
     const scopes = Array.isArray(input.teachingScopes) ? input.teachingScopes : [];
@@ -143,7 +143,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
   }
   if (req.method==='GET' && path==='/v1/learner/guardians') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'}); if(authUser.role!=='LEARNER') return send(res,403,{error:'FORBIDDEN'});
-    const r=await pool.query('SELECT l.id,l.status,l.relationship,l.created_at,u.display_name AS guardian_name FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 ORDER BY l.created_at DESC',[authUser.id]); return send(res,200,{items:r.rows});
+    const r=await pool.query("SELECT l.id,l.status,l.relationship,l.created_at,u.display_name AS guardian_name,u.email AS guardian_email FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 UNION ALL SELECT c.id,'CONTACT' AS status,c.relationship,c.created_at,c.guardian_name,c.guardian_email FROM learner_guardian_contacts c WHERE c.learner_id=$1 ORDER BY created_at DESC",[authUser.id]); return send(res,200,{items:r.rows});
   }
   if (req.method==='GET' && path==='/v1/tutor/dashboard') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'});
@@ -241,7 +241,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       const r=await pool.query("SELECT u.id,u.email,u.display_name,u.role,u.status,u.created_at,lp.grade AS learner_grade,lp.curriculum AS learner_curriculum,COALESCE((SELECT json_agg(json_build_object('name',g.guardian_name,'email',g.guardian_email,'relationship',g.relationship) ORDER BY g.created_at) FROM learner_guardian_contacts g WHERE g.learner_id=u.id),'[]') AS guardians,COALESCE((SELECT json_agg(json_build_object('curriculum',s.curriculum,'grade',s.grade,'subject',s.subject,'status',s.status) ORDER BY s.grade,s.subject) FROM tutor_scope_approvals s WHERE s.tutor_id=u.id),'[]') AS teaching_scopes,EXISTS(SELECT 1 FROM tutor_profiles t WHERE t.user_id=u.id AND t.cv_data IS NOT NULL) AS has_cv FROM users u LEFT JOIN learner_profiles lp ON lp.user_id=u.id WHERE u.role IN ('LEARNER','TUTOR') AND u.status='PENDING' ORDER BY u.created_at ASC");
       return send(res,200,{items:r.rows});
     }
-    const cvMatch=path.match(/^\\/v1\\/admin\\/tutors\\/([\\w-]+)\\/cv$/);
+    const cvMatch=path.match(/^\/v1\/admin\/tutors\/([\w-]+)\/cv$/);
     if(req.method==='GET'&&cvMatch) {
       const r=await pool.query('SELECT cv_file_name,cv_mime_type,cv_data FROM tutor_profiles WHERE user_id=$1 AND cv_data IS NOT NULL',[cvMatch[1]]);
       if(!r.rowCount)return send(res,404,{error:'CV_NOT_FOUND'});
@@ -264,7 +264,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
           await sendAuthEmail?.({to:updated.rows[0].email,subject,html});
           if(updated.rows[0].role==='LEARNER'&&approved) {
             const contacts=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1',[userDecision[1]]);
-            for(const contact of contacts.rows) { const safeName=String(contact.guardian_name).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch])); await sendAuthEmail?.({to:contact.guardian_email,subject:'Learner account approved: '+updated.rows[0].display_name,html:'<h2>Learner account approved</h2><p>Hello '+safeName+',</p><p>The learner '+updated.rows[0].display_name+' has been approved for AfterSchool 365.</p><p><a href="'+(process.env.PUBLIC_APP_URL||'https://educator-online.vercel.app')+'/login.html">Open AfterSchool 365</a></p>'}); guardianEmailsSent++; }
+            for(const contact of contacts.rows) { const safeName=String(contact.guardian_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); await sendAuthEmail?.({to:contact.guardian_email,subject:'Learner account approved: '+updated.rows[0].display_name,html:'<h2>Learner account approved</h2><p>Hello '+safeName+',</p><p>The learner '+updated.rows[0].display_name+' has been approved for AfterSchool 365.</p><p><a href="'+(process.env.PUBLIC_APP_URL||'https://educator-online.vercel.app')+'/login.html">Open AfterSchool 365</a></p>'}); guardianEmailsSent++; }
           }
           emailStatus='SENT';
         } catch(error) { emailStatus='FAILED'; console.error('Account decision email failed:',error.message); }
@@ -281,7 +281,17 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       if(!['APPROVED','REJECTED','CANCELLED'].includes(input.status)||(input.note!==undefined&&(typeof input.note!=='string'||input.note.length>1000))) return send(res,400,{error:'VALIDATION_ERROR'});
       const updated=await pool.query('UPDATE bookings SET status=$1,admin_note=$2,updated_at=now() WHERE id=$3 RETURNING *',[input.status,input.note?.trim()||null,bookingMatch[1]]);
       if(!updated.rowCount) return send(res,404,{error:'NOT_FOUND'});
-      try { await notifyBookingDecision?.(updated.rows[0]); } catch(error) { console.error('Booking decision email failed:',error.message); }
+      try {
+        await notifyBookingDecision?.(updated.rows[0]);
+        const learner=await pool.query('SELECT id FROM users WHERE email=$1 AND role=\'LEARNER\' LIMIT 1',[updated.rows[0].learner_email]);
+        if(learner.rowCount&&sendAuthEmail) {
+          const contacts=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1',[learner.rows[0].id]);
+          for(const contact of contacts.rows) {
+            const safeName=String(contact.guardian_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            await sendAuthEmail({to:contact.guardian_email,subject:'Tutoring booking update for '+updated.rows[0].learner_name,html:'<h2>Tutoring booking update</h2><p>Hello '+safeName+',</p><p>The booking request for '+updated.rows[0].learner_name+' has been '+input.status.toLowerCase()+'.</p><p>'+String(updated.rows[0].admin_note||'No additional note was provided.').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>'});
+          }
+        }
+      } catch(error) { console.error('Booking decision email failed:',error.message); }
       await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,'BOOKING_STATUS_UPDATED','BOOKING',bookingMatch[1],JSON.stringify({status:input.status})]);
       return send(res,200,{booking:updated.rows[0]});
     }
