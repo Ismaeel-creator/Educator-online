@@ -363,8 +363,8 @@ async function tutorView(){
   form('#tutor-session-form',async(d,f,m)=>{
     const learnerIds=[...f.querySelectorAll('input[name="learnerIds"]:checked')].map(x=>x.value);
     if(learnerIds.length<1||learnerIds.length>5)throw new Error('Choose between 1 and 5 assigned learners.');
-    await api('/v1/tutor/sessions',{method:'POST',body:{title:d.title,startsAt:new Date(d.startsAt).toISOString(),teamsUrl:d.teamsUrl||null,learnerIds}});
-    ok(m,'Session created. The selected learners can access the Teams link from their portal when the learner session view is enabled.');
+    const created=await api('/v1/tutor/sessions',{method:'POST',body:{title:d.title,startsAt:new Date(d.startsAt).toISOString(),teamsUrl:d.teamsUrl||null,learnerIds}});
+    ok(m,'Session created. Email notifications sent: '+(created.notificationsSent||0)+'. Learners and linked guardians can access the Teams link from their email and learner portal.');
     await tutorView();
   });
   $('#tutor-learner-picker')?.addEventListener('change',e=>{
