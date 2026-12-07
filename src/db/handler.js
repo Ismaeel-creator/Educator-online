@@ -269,6 +269,12 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       const nextStatus=input.status==='APPROVED'?'ACTIVE':'SUSPENDED';
       const updated=await pool.query("UPDATE users SET status=$1,updated_at=now() WHERE id=$2 AND role IN ('LEARNER','TUTOR') AND status='PENDING' RETURNING id,email,display_name,role,status,created_at",[nextStatus,userDecision[1]]);
       if(!updated.rowCount) return send(res,404,{error:'PENDING_USER_NOT_FOUND'});
+      if(updated.rows[0].role==='TUTOR') {
+        const applicationStatus=input.status==='APPROVED'?'APPROVED':'REJECTED';
+        const scopeStatus=input.status==='APPROVED'?'APPROVED':'REJECTED';
+        await pool.query('UPDATE tutor_applications SET status=$1,decided_at=now(),decision_reason=$2 WHERE tutor_id=$3 AND status IN (\'SUBMITTED\',\'UNDER_REVIEW\',\'INFORMATION_REQUIRED\')',[applicationStatus,'Reviewed in the administrator account approval queue.',userDecision[1]]);
+        await pool.query('UPDATE tutor_scope_approvals SET status=$1,decided_at=now(),decision_reason=$2 WHERE tutor_id=$3 AND status=\'PENDING\'',[scopeStatus,'Reviewed in the administrator account approval queue.',userDecision[1]]);
+      }
       await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,input.status==='APPROVED'?'ACCOUNT_APPROVED':'ACCOUNT_REJECTED','USER',userDecision[1],JSON.stringify({role:updated.rows[0].role})]);
       let emailStatus='UNCONFIGURED', guardianEmailsSent=0;
       if(process.env.RESEND_API_KEY) {
