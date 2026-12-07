@@ -19,7 +19,7 @@ test('migration runner applies once and records migration transactionally', asyn
   const client={query:async(sql,params)=>{calls.push({sql,params}); if(sql.startsWith('SELECT name')) return {rowCount:appliedMigrations.has(params[0])?1:0,rows:[]}; if(sql.startsWith('INSERT INTO schema_migrations')) appliedMigrations.add(params[0]); return {rowCount:0,rows:[]};},release:()=>calls.push({sql:'RELEASE'})};
   const pool={connect:async()=>client};
   const first=await migrate(pool); const second=await migrate(pool);
-  assert.deepEqual(first.applied,['202612050001_initial','202612060001_booking_requests','202612070001_auth_approval_password_resets','202612070002_tutor_dashboard']);
+  assert.deepEqual(first.applied,['202612050001_initial','202612060001_booking_requests','202612070001_auth_approval_password_resets','202612070002_tutor_dashboard','202612070003_tutor_credentials_guardian_contacts']);
   assert.deepEqual(second.applied,[]);
   assert.equal(calls.filter(c=>c.sql==='BEGIN').length,2);
   assert.equal(calls.filter(c=>c.sql==='COMMIT').length,2);
