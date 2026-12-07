@@ -25,7 +25,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     if (input.role === 'LEARNER' && (!grades.includes(grade) || !curricula.includes(input.curriculum) || guardians.length < 1 || guardians.length > 3 || guardians.some(g=>typeof g.name!=='string'||g.name.trim().length<2||g.name.trim().length>100||!validEmail(g.email)||typeof g.relationship!=='string'||g.relationship.trim().length<2||g.relationship.trim().length>60))) return send(res,400,{error:'INVALID_LEARNER_DETAILS',message:'Enter the learner grade, curriculum and at least one valid parent or guardian contact.'});
     if (input.role === 'TUTOR') {
       if (!curricula.includes(input.curriculum) || scopes.length < 1 || scopes.length > 9 || scopes.some(s=>!grades.includes(Number(s.grade))||!subjects.includes(s.subject))) return send(res,400,{error:'INVALID_TEACHING_SCOPES',message:'Choose a curriculum and at least one valid grade and subject combination.'});
-      if (typeof input.cvFileName!=='string'||input.cvFileName.length<5||input.cvFileName.length>180||typeof input.cvMimeType!=='string'||!['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(input.cvMimeType)||typeof input.cvBase64!=='string'||input.cvBase64.length<20||input.cvBase64.length>5600000) return send(res,400,{error:'CV_REQUIRED',message:'Upload a PDF, DOC or DOCX CV smaller than 4 MB.'});
+      if (typeof input.cvFileName!=='string'||input.cvFileName.length<5||input.cvFileName.length>180||typeof input.cvMimeType!=='string'||!['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(input.cvMimeType)||typeof input.cvBase64!=='string'||input.cvBase64.length<20||input.cvBase64.length>4200000) return send(res,400,{error:'CV_REQUIRED',message:'Upload a PDF, DOC or DOCX CV smaller than 4 MB.'});
       if (!((input.cvMimeType==='application/pdf'&&input.cvFileName.toLowerCase().endsWith('.pdf'))||(input.cvMimeType==='application/msword'&&input.cvFileName.toLowerCase().endsWith('.doc'))||(input.cvMimeType==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'&&input.cvFileName.toLowerCase().endsWith('.docx')))) return send(res,400,{error:'INVALID_CV_TYPE'});
     }
     const passwordHash=await encodePassword(input.password); const client=await pool.connect();
@@ -38,7 +38,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       }
       if(input.role==='TUTOR') {
         const cv=Buffer.from(input.cvBase64,'base64');
-        if(!cv.length||cv.length>4*1024*1024) throw Object.assign(new Error('CV exceeds the 4 MB limit.'),{code:'INVALID_CV_SIZE'});
+        if(!cv.length||cv.length>3*1024*1024) throw Object.assign(new Error('CV exceeds the 3 MB limit.'),{code:'INVALID_CV_SIZE'});
         await client.query('INSERT INTO tutor_profiles(user_id,qualifications_submitted,cv_file_name,cv_mime_type,cv_data) VALUES($1,true,$2,$3,$4)',[user.id,input.cvFileName.replace(/[\\\\/]/g,'_'),input.cvMimeType,cv]);
         const app=(await client.query("INSERT INTO tutor_applications(tutor_id) VALUES($1) RETURNING id",[user.id])).rows[0];
         for(const scope of scopes) await client.query('INSERT INTO tutor_scope_approvals(tutor_id,application_id,curriculum,grade,subject) VALUES($1,$2,$3,$4,$5)',[user.id,app.id,input.curriculum,Number(scope.grade),scope.subject]);
