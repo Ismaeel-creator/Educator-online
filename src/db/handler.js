@@ -190,19 +190,19 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       [authUser.id,'ASSESSMENT_SUBMITTED','ASSESSMENT_ATTEMPT',saved.rows[0].id,JSON.stringify({moduleId,score,maxScore})]);
     return send(res,201,{attempt:saved.rows[0]});
   }
-  const learnerProgressMatch=path.match(/^\\/v1\\/tutor\\/learners\\/([\\w-]+)\\/progress$/);
-  if(req.method==='GET'&&learnerProgressMatch){
+  const learnerProgressParts=path.split('/');
+  if(req.method==='GET'&&learnerProgressParts.length===6&&learnerProgressParts[1]==='v1'&&learnerProgressParts[2]==='tutor'&&learnerProgressParts[3]==='learners'&&learnerProgressParts[5]==='progress'){
     if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
     if(authUser.role!=='TUTOR')return send(res,403,{error:'FORBIDDEN'});
-    const learnerId=learnerProgressMatch[1];
+    const learnerId=learnerProgressParts[4];
     const assigned=await pool.query('SELECT 1 FROM tutor_learner_assignments WHERE tutor_id=$1 AND learner_id=$2 AND active=true',[authUser.id,learnerId]);
     if(!assigned.rowCount)return send(res,404,{error:'ASSIGNED_LEARNER_NOT_FOUND'});
     const r=await pool.query(`SELECT id,curriculum,grade,subject,topic_slug,assessment_level,score,max_score,submitted_at,tutor_feedback,marked_at
       FROM assessment_attempts WHERE learner_id=$1 ORDER BY submitted_at DESC LIMIT 100`,[learnerId]);
     return send(res,200,{items:r.rows});
   }
-  const feedbackMatch=path.match(/^\\/v1\\/tutor\\/assessment-attempts\\/([\\w-]+)\\/feedback$/);
-  if(req.method==='PATCH'&&feedbackMatch){
+  const feedbackParts=path.split('/');
+  if(req.method==='PATCH'&&feedbackParts.length===6&&feedbackParts[1]==='v1'&&feedbackParts[2]==='tutor'&&feedbackParts[3]==='assessment-attempts'&&feedbackParts[5]==='feedback'){
     if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
     if(authUser.role!=='TUTOR')return send(res,403,{error:'FORBIDDEN'});
     const input=await body(req);
@@ -210,10 +210,10 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     if(feedback.length<5||feedback.length>2000)return send(res,400,{error:'INVALID_FEEDBACK'});
     const updated=await pool.query(`UPDATE assessment_attempts aa SET tutor_feedback=$1,marked_by=$2,marked_at=now()
       WHERE aa.id=$3 AND EXISTS(SELECT 1 FROM tutor_learner_assignments a WHERE a.tutor_id=$2 AND a.learner_id=aa.learner_id AND a.active=true)
-      RETURNING aa.id,aa.tutor_feedback,aa.marked_at`,[feedback,authUser.id,feedbackMatch[1]]);
+      RETURNING aa.id,aa.tutor_feedback,aa.marked_at`,[feedback,authUser.id,feedbackParts[4]]);
     if(!updated.rowCount)return send(res,404,{error:'ASSESSMENT_NOT_FOUND'});
     await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',
-      [authUser.id,'ASSESSMENT_FEEDBACK_ADDED','ASSESSMENT_ATTEMPT',feedbackMatch[1],JSON.stringify({feedbackLength:feedback.length})]);
+      [authUser.id,'ASSESSMENT_FEEDBACK_ADDED','ASSESSMENT_ATTEMPT',feedbackParts[4],JSON.stringify({feedbackLength:feedback.length})]);
     return send(res,200,{attempt:updated.rows[0]});
   }
   if (req.method==='GET' && path==='/v1/learner/sessions') {
