@@ -1,6 +1,6 @@
 {
   "version": "2026.1",
-  "description": "Original Grade 10 Term 1 and Term 2 lessons aligned to the supplied CAPS and IEB topic summaries. Shared foundations are taught with separate pathway notes and school-sequencing caveats where required.",
+  "description": "Original Grade 10 Term 1–3 lessons aligned to the supplied CAPS and IEB topic summaries. Pathway availability and term placement are kept separate where the uploaded plans differ.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -2862,6 +2862,1690 @@
       "pathwayNotes": {
         "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 2 scope includes animal support systems and transport systems, including blood, heart, cardiac cycle, pulmonary/systemic circulation and blood vessels.",
         "IEB": "The supplied IEB Grade 10 Life Sciences sequence places the mammalian circulatory system in Term 3, not Term 2. This module is therefore shown in the CAPS Term 2 pathway only; the IEB pathway should present it in Term 3."
+      }
+    },
+    {
+      "id": "g10-maths-analytical-geometry",
+      "grade": 10,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "analytical-geometry",
+      "topicTitle": "Analytical geometry: coordinates, distance, midpoint and gradient",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Calculate the distance and midpoint between two points.",
+        "Calculate the gradient of a straight line.",
+        "Determine whether lines are parallel or perpendicular using gradients.",
+        "Use coordinate information to describe a straight line."
+      ],
+      "prerequisites": [
+        "Cartesian coordinates",
+        "Substitution and squaring",
+        "Simplifying square roots"
+      ],
+      "sections": [
+        {
+          "heading": "1. Coordinates and gradient",
+          "body": "A point is written as (x, y). The gradient of a line through (x₁,y₁) and (x₂,y₂) is m = (y₂ − y₁)/(x₂ − x₁), provided x₂ ≠ x₁. It measures the change in y for each unit change in x.",
+          "keyPoints": [
+            "Positive gradient rises from left to right.",
+            "Negative gradient falls from left to right.",
+            "A horizontal line has gradient 0; a vertical line has undefined gradient."
+          ]
+        },
+        {
+          "heading": "2. Distance and midpoint",
+          "body": "The distance between two points is d = √[(x₂ − x₁)² + (y₂ − y₁)²]. The midpoint is found by averaging the x-coordinates and averaging the y-coordinates.",
+          "keyPoints": [
+            "Distance is never negative.",
+            "Midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2).",
+            "Keep coordinate order consistent."
+          ]
+        },
+        {
+          "heading": "3. Parallel and perpendicular lines",
+          "body": "Distinct parallel lines have equal gradients. Non-vertical perpendicular lines have gradients whose product is −1; their gradients are negative reciprocals.",
+          "keyPoints": [
+            "Parallel: m₁ = m₂.",
+            "Perpendicular: m₁m₂ = −1.",
+            "Check special vertical and horizontal cases separately."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the gradient between A(1,2) and B(5,10).",
+          "steps": "m = (10 − 2)/(5 − 1) = 8/4.",
+          "answer": "m = 2."
+        },
+        {
+          "question": "Find the midpoint of (−2,4) and (6,8).",
+          "steps": "Average x-values: (−2+6)/2 = 2. Average y-values: (4+8)/2 = 6.",
+          "answer": "Midpoint = (2,6)."
+        },
+        {
+          "question": "Find the distance between (0,0) and (3,4).",
+          "steps": "d = √[(3−0)² + (4−0)²].",
+          "answer": "d = √25 = 5 units."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Calculate the gradient of the line joining (2,−1) and (6,7).",
+          "Find the midpoint of (−4,2) and (8,10).",
+          "Calculate the distance between (1,1) and (4,5).",
+          "A line has gradient 3. State the gradient of a parallel line and a perpendicular line."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "ag-q1",
+            "prompt": "What is the gradient between (1,2) and (3,6)?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "id": "ag-q2",
+            "prompt": "What is the midpoint of (2,4) and (6,8)?",
+            "options": [
+              "(4,6)",
+              "(8,12)",
+              "(2,2)",
+              "(3,4)"
+            ]
+          },
+          {
+            "id": "ag-q3",
+            "prompt": "What is the distance between (0,0) and (6,8)?",
+            "options": [
+              "8",
+              "10",
+              "12",
+              "14"
+            ]
+          },
+          {
+            "id": "ag-q4",
+            "prompt": "A line parallel to a line of gradient −4 has gradient …",
+            "options": [
+              "1/4",
+              "4",
+              "−4",
+              "−1/4"
+            ]
+          },
+          {
+            "id": "ag-q5",
+            "prompt": "A line perpendicular to a line of gradient 2 has gradient …",
+            "options": [
+              "2",
+              "−2",
+              "1/2",
+              "−1/2"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-maths-finance-growth",
+      "grade": 10,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "finance-growth-decay",
+      "topicTitle": "Finance and growth: simple interest, compound interest and depreciation",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Calculate simple interest and final amount.",
+        "Calculate compound growth over whole-number periods.",
+        "Distinguish simple from compound interest.",
+        "Model depreciation as repeated percentage decrease.",
+        "Interpret inflation and exchange-rate contexts carefully."
+      ],
+      "prerequisites": [
+        "Percentages and decimals",
+        "Substitution into formulae",
+        "Basic calculator skills"
+      ],
+      "sections": [
+        {
+          "heading": "1. Simple interest",
+          "body": "Simple interest is calculated on the original principal for every period. I = P×i×n, where P is principal, i is the interest rate per period as a decimal and n is the number of periods. Final amount A = P + I.",
+          "keyPoints": [
+            "Convert a percentage to a decimal before substituting.",
+            "Use matching time and rate periods.",
+            "Simple interest increases by the same amount each period."
+          ]
+        },
+        {
+          "heading": "2. Compound interest",
+          "body": "Compound interest is calculated on the updated balance. For annual compounding, A = P(1+i)ⁿ. Each period's interest is added to the balance before the next period.",
+          "keyPoints": [
+            "The exponent is the number of compounding periods.",
+            "Compound growth is multiplicative.",
+            "Check whether the quoted rate and time period match."
+          ]
+        },
+        {
+          "heading": "3. Depreciation and growth",
+          "body": "Depreciation is a percentage decrease in value. A = P(1−i)ⁿ models repeated depreciation. Inflation is a general rise in prices; exchange rates express the value of one currency in another and may change over time.",
+          "keyPoints": [
+            "Growth multiplier: 1+i.",
+            "Depreciation multiplier: 1−i.",
+            "Do not confuse percentage points with percentage change."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate simple interest on R2 000 at 5% per year for 3 years.",
+          "steps": "I = P×i×n = 2 000×0.05×3.",
+          "answer": "Interest = R300; final amount = R2 300."
+        },
+        {
+          "question": "Calculate the amount after R1 000 grows by 10% per year for 2 years, compounded annually.",
+          "steps": "A = 1 000(1.10)².",
+          "answer": "A = R1 210."
+        },
+        {
+          "question": "A machine worth R8 000 depreciates by 10% annually for 2 years. Find its value.",
+          "steps": "A = 8 000(1−0.10)².",
+          "answer": "A = R6 480."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Calculate simple interest on R5 000 at 6% per year for 2 years.",
+          "Find the compound amount for R2 500 invested at 8% per year for 2 years.",
+          "A vehicle worth R120 000 depreciates by 15% annually. Calculate its value after one year.",
+          "Explain why compound interest differs from simple interest."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "fin-q1",
+            "prompt": "Convert 7% to a decimal.",
+            "options": [
+              "0.7",
+              "0.07",
+              "7.0",
+              "0.007"
+            ]
+          },
+          {
+            "id": "fin-q2",
+            "prompt": "Simple interest on R1 000 at 10% for 2 years is …",
+            "options": [
+              "R10",
+              "R100",
+              "R200",
+              "R1 200"
+            ]
+          },
+          {
+            "id": "fin-q3",
+            "prompt": "Which formula models annual compound growth?",
+            "options": [
+              "A=P+in",
+              "A=P(1+i)ⁿ",
+              "A=P(1−i)",
+              "A=Pi/n"
+            ]
+          },
+          {
+            "id": "fin-q4",
+            "prompt": "A value of R500 depreciates by 20%. What is its new value?",
+            "options": [
+              "R100",
+              "R400",
+              "R480",
+              "R520"
+            ]
+          },
+          {
+            "id": "fin-q5",
+            "prompt": "Compound interest is calculated on …",
+            "options": [
+              "the original principal only",
+              "the updated balance including earlier interest",
+              "the interest rate only",
+              "the number of years only"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-maths-statistics",
+      "grade": 10,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "statistics-data",
+      "topicTitle": "Statistics: data, averages, quartiles and percentiles",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Distinguish categorical and numerical data.",
+        "Calculate mean, median, mode and range for ungrouped data.",
+        "Interpret quartiles and percentiles.",
+        "Read frequency tables and basic grouped-data displays.",
+        "Choose a suitable measure of central tendency for a context."
+      ],
+      "prerequisites": [
+        "Ordering whole numbers",
+        "Addition and division",
+        "Reading tables"
+      ],
+      "sections": [
+        {
+          "heading": "1. Types and organisation of data",
+          "body": "Data may be categorical or numerical. Numerical data may be discrete or continuous. A frequency table records how often each value or category occurs and helps organise a data set.",
+          "keyPoints": [
+            "Discrete data are counted.",
+            "Continuous data are measured.",
+            "A frequency is the number of observations in a category or interval."
+          ]
+        },
+        {
+          "heading": "2. Measures of central tendency and spread",
+          "body": "The mean is total divided by number of values. The median is the middle value after sorting. The mode is the most frequent value. The range is maximum minus minimum.",
+          "keyPoints": [
+            "Sort values before finding the median.",
+            "The mean is affected by extreme values.",
+            "A data set may have more than one mode or no mode."
+          ]
+        },
+        {
+          "heading": "3. Quartiles and percentiles",
+          "body": "Quartiles divide ordered data into four parts. Q1 is the lower quartile, Q2 is the median and Q3 is the upper quartile. A percentile describes the position below which a stated percentage of observations lies.",
+          "keyPoints": [
+            "Q2 is the median.",
+            "The interquartile range is Q3 − Q1.",
+            "Use the method prescribed by the teacher or assessment guideline when quartile conventions differ."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the mean of 4, 6, 8 and 10.",
+          "steps": "Add: 4+6+8+10 = 28. Divide by 4.",
+          "answer": "Mean = 7."
+        },
+        {
+          "question": "Find the median of 3, 9, 2, 7, 5.",
+          "steps": "Order the data: 2,3,5,7,9. The middle value is 5.",
+          "answer": "Median = 5."
+        },
+        {
+          "question": "Find the range of 12, 4, 9, 15, 7.",
+          "steps": "Maximum = 15; minimum = 4.",
+          "answer": "Range = 11."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Find mean, median, mode and range for 2, 3, 3, 5, 7.",
+          "Explain why the median may be more representative than the mean when one value is extremely high.",
+          "Find Q2 for the ordered data 4, 6, 8, 10, 12.",
+          "Describe what the 80th percentile means in a test-score context."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "stat-q1",
+            "prompt": "The mean is calculated by …",
+            "options": [
+              "subtracting the smallest from the largest",
+              "adding values and dividing by their number",
+              "choosing the most frequent value",
+              "ordering the data only"
+            ]
+          },
+          {
+            "id": "stat-q2",
+            "prompt": "The median is …",
+            "options": [
+              "the middle value in ordered data",
+              "the largest value",
+              "the sum of values",
+              "always equal to the mode"
+            ]
+          },
+          {
+            "id": "stat-q3",
+            "prompt": "The mode is the …",
+            "options": [
+              "average",
+              "middle value",
+              "most frequent value",
+              "range"
+            ]
+          },
+          {
+            "id": "stat-q4",
+            "prompt": "The range of 3, 7, 8, 12 is …",
+            "options": [
+              "5",
+              "8",
+              "9",
+              "15"
+            ]
+          },
+          {
+            "id": "stat-q5",
+            "prompt": "The interquartile range is …",
+            "options": [
+              "Q1 + Q3",
+              "Q3 − Q1",
+              "Q2 − Q1",
+              "maximum − minimum"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-maths-trigonometry-applications",
+      "grade": 10,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "trigonometry-2d",
+      "topicTitle": "Two-dimensional trigonometry: angles of elevation and depression",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Apply sine, cosine and tangent in right-angled triangle contexts.",
+        "Interpret angles of elevation and depression.",
+        "Choose an appropriate ratio for a given pair of sides.",
+        "Solve simple two-dimensional measurement problems and include units."
+      ],
+      "prerequisites": [
+        "SOH-CAH-TOA",
+        "Rearranging equations",
+        "Drawing labelled right-angled triangles"
+      ],
+      "sections": [
+        {
+          "heading": "1. Choosing a trigonometric ratio",
+          "body": "For an acute angle θ in a right-angled triangle, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse and tan θ = opposite/adjacent. Identify the sides relative to the marked angle before selecting a ratio.",
+          "keyPoints": [
+            "Hypotenuse is opposite the right angle.",
+            "Opposite and adjacent depend on the chosen angle.",
+            "Write the ratio before substituting."
+          ]
+        },
+        {
+          "heading": "2. Elevation and depression",
+          "body": "An angle of elevation is measured upwards from a horizontal line. An angle of depression is measured downwards from a horizontal line. Parallel horizontal lines help establish equal alternate interior angles in diagrams.",
+          "keyPoints": [
+            "Draw the horizontal reference line.",
+            "Mark the right angle and known lengths.",
+            "Use a labelled sketch to avoid confusing height and horizontal distance."
+          ]
+        },
+        {
+          "heading": "3. Solving a context problem",
+          "body": "Translate the wording into a right-angled triangle, select the ratio containing the known and unknown sides, substitute and solve. Round only at the end and include the correct unit.",
+          "keyPoints": [
+            "Use degrees when the question gives degrees.",
+            "Keep calculator mode consistent with the angle unit.",
+            "State the final answer in context."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A ramp is 5 m long and rises 3 m. Find the angle θ to the horizontal.",
+          "steps": "sin θ = opposite/hypotenuse = 3/5.",
+          "answer": "θ = sin⁻¹(0.6) ≈ 36.9°."
+        },
+        {
+          "question": "A tree casts a 4 m shadow. The angle of elevation to its top is 35°. Find its height.",
+          "steps": "tan 35° = height/4.",
+          "answer": "height = 4 tan 35° ≈ 2.80 m."
+        },
+        {
+          "question": "A ladder reaches 6 m up a wall and its foot is 2 m from the wall. Find ladder length.",
+          "steps": "Use Pythagoras: L² = 6² + 2².",
+          "answer": "L = √40 ≈ 6.32 m."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "A building casts a 12 m shadow when the sun's angle of elevation is 40°. Calculate the building's height.",
+          "A 7 m ladder stands 1.5 m from a wall. Calculate the vertical height reached.",
+          "Explain the difference between an angle of elevation and an angle of depression.",
+          "Draw and label a right-angled triangle for a person viewing the top of a tower."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "tr2d-q1",
+            "prompt": "Which ratio uses opposite and adjacent sides?",
+            "options": [
+              "sine",
+              "cosine",
+              "tangent",
+              "Pythagoras only"
+            ]
+          },
+          {
+            "id": "tr2d-q2",
+            "prompt": "In a right triangle, sin θ equals …",
+            "options": [
+              "adjacent/hypotenuse",
+              "opposite/hypotenuse",
+              "opposite/adjacent",
+              "hypotenuse/opposite"
+            ]
+          },
+          {
+            "id": "tr2d-q3",
+            "prompt": "An angle of elevation is measured …",
+            "options": [
+              "down from a horizontal",
+              "up from a horizontal",
+              "from the vertical only",
+              "inside the right angle only"
+            ]
+          },
+          {
+            "id": "tr2d-q4",
+            "prompt": "If tan θ = 1 for an acute angle, θ is …",
+            "options": [
+              "30°",
+              "45°",
+              "60°",
+              "90°"
+            ]
+          },
+          {
+            "id": "tr2d-q5",
+            "prompt": "A ladder is the hypotenuse of a right triangle. Which theorem can find its length from the two perpendicular sides?",
+            "options": [
+              "Pythagoras' theorem",
+              "Angle sum theorem only",
+              "Compound interest",
+              "Mean formula"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-maths-measurement",
+      "grade": 10,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "measurement-area-volume",
+      "topicTitle": "Measurement: surface area and volume of three-dimensional objects",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Calculate surface area and volume of prisms and cylinders.",
+        "Use appropriate formulae for spheres, pyramids and cones where prescribed.",
+        "Convert common units of length and volume.",
+        "Distinguish surface area from volume and use correct units."
+      ],
+      "prerequisites": [
+        "Area of rectangles and triangles",
+        "Substitution into formulae",
+        "Metric unit conversions"
+      ],
+      "sections": [
+        {
+          "heading": "1. Surface area and volume",
+          "body": "Surface area is the total area covering the outside of a solid and is measured in square units. Volume is the space occupied by a solid and is measured in cubic units.",
+          "keyPoints": [
+            "Surface area uses units such as cm² or m².",
+            "Volume uses units such as cm³ or m³.",
+            "Convert all dimensions to consistent units before calculating."
+          ]
+        },
+        {
+          "heading": "2. Prisms and cylinders",
+          "body": "A prism has a constant cross-section along its length. Volume = area of cross-section × length. A cylinder has circular cross-section, so V = πr²h. Its total surface area includes two circular ends and the curved surface.",
+          "keyPoints": [
+            "Cylinder volume: πr²h.",
+            "Prism volume: cross-sectional area × length.",
+            "Check whether the question asks for curved or total surface area."
+          ]
+        },
+        {
+          "heading": "3. Spheres, cones and pyramids",
+          "body": "A sphere has volume V = 4/3πr³ and surface area 4πr². A cone has volume V = 1/3πr²h. A pyramid has volume equal to one third of its base area multiplied by perpendicular height.",
+          "keyPoints": [
+            "Sphere formulas use radius.",
+            "Cone and pyramid volumes include the factor 1/3.",
+            "Use perpendicular height, not slant height, in volume formulae."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the volume of a cylinder with radius 2 cm and height 5 cm.",
+          "steps": "V = πr²h = π(2²)(5).",
+          "answer": "V = 20π ≈ 62.8 cm³."
+        },
+        {
+          "question": "Find the volume of a prism with cross-sectional area 12 cm² and length 7 cm.",
+          "steps": "V = area × length.",
+          "answer": "V = 84 cm³."
+        },
+        {
+          "question": "Find the volume of a cone with radius 3 cm and height 4 cm.",
+          "steps": "V = 1/3πr²h = 1/3π(9)(4).",
+          "answer": "V = 12π ≈ 37.7 cm³."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Calculate the volume of a cylinder with radius 4 cm and height 10 cm.",
+          "Calculate the volume of a sphere with radius 3 cm.",
+          "Explain why surface area is measured in square units but volume in cubic units.",
+          "Convert 2.5 litres to cm³."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "meas-q1",
+            "prompt": "The volume of a cylinder is …",
+            "options": [
+              "2πrh",
+              "πr²h",
+              "4πr²",
+              "πrl"
+            ]
+          },
+          {
+            "id": "meas-q2",
+            "prompt": "The volume of a prism is …",
+            "options": [
+              "base area × perpendicular length",
+              "perimeter × height only",
+              "surface area ÷ 2",
+              "one third of base area × height"
+            ]
+          },
+          {
+            "id": "meas-q3",
+            "prompt": "The volume of a sphere is …",
+            "options": [
+              "πr²",
+              "4πr²",
+              "4/3πr³",
+              "1/3πr²h"
+            ]
+          },
+          {
+            "id": "meas-q4",
+            "prompt": "Which unit is appropriate for volume?",
+            "options": [
+              "cm",
+              "cm²",
+              "cm³",
+              "kg"
+            ]
+          },
+          {
+            "id": "meas-q5",
+            "prompt": "2.5 litres is equal to …",
+            "options": [
+              "25 cm³",
+              "250 cm³",
+              "2 500 cm³",
+              "25 000 cm³"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-physics-energy",
+      "grade": 10,
+      "term": 3,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "energy-mechanical",
+      "topicTitle": "Energy: kinetic, gravitational potential and conservation of mechanical energy",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Define kinetic and gravitational potential energy.",
+        "Calculate kinetic energy and gravitational potential energy.",
+        "Explain conservation of mechanical energy in an ideal system.",
+        "Identify how non-conservative forces affect mechanical energy."
+      ],
+      "prerequisites": [
+        "Mass in kilograms",
+        "Speed in metres per second",
+        "Substitution and squaring"
+      ],
+      "sections": [
+        {
+          "heading": "1. Kinetic energy",
+          "body": "Kinetic energy is the energy an object has because of its motion. For an object of mass m moving at speed v, Ek = ½mv². Speed must be in m·s⁻¹ and mass in kg to obtain joules.",
+          "keyPoints": [
+            "Ek = ½mv².",
+            "Doubling speed makes kinetic energy four times larger.",
+            "Energy is measured in joules (J)."
+          ]
+        },
+        {
+          "heading": "2. Gravitational potential energy",
+          "body": "Near Earth's surface, gravitational potential energy relative to a chosen reference level is Ep = mgh, where g is gravitational acceleration and h is vertical height above that reference.",
+          "keyPoints": [
+            "Ep = mgh.",
+            "Height is measured vertically.",
+            "The reference level must be stated or understood."
+          ]
+        },
+        {
+          "heading": "3. Conservation of mechanical energy",
+          "body": "Mechanical energy is the sum of kinetic and potential energy. If only conservative forces act, total mechanical energy remains constant. Friction and air resistance transfer some mechanical energy into other forms, such as thermal energy and sound.",
+          "keyPoints": [
+            "Em = Ek + Ep.",
+            "Without non-conservative work, Ek + Ep is constant.",
+            "Friction reduces mechanical energy available for motion, but total energy is conserved."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate Ek for a 2 kg object moving at 3 m·s⁻¹.",
+          "steps": "Ek = ½mv² = ½(2)(3²).",
+          "answer": "Ek = 9 J."
+        },
+        {
+          "question": "Calculate Ep for a 5 kg object 2 m above the reference level using g = 9.8 m·s⁻².",
+          "steps": "Ep = mgh = 5×9.8×2.",
+          "answer": "Ep = 98 J."
+        },
+        {
+          "question": "An object falls without air resistance. What happens to its kinetic and gravitational potential energies?",
+          "steps": "As height decreases, gravitational potential energy is converted to kinetic energy.",
+          "answer": "Kinetic energy increases while gravitational potential energy decreases; their sum remains constant."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Calculate kinetic energy for a 1 200 kg car moving at 10 m·s⁻¹.",
+          "Calculate gravitational potential energy for a 3 kg object 4 m high using g = 9.8 m·s⁻².",
+          "Explain the energy changes as a ball falls freely.",
+          "Explain why mechanical energy is not conserved when significant friction acts."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "energy-q1",
+            "prompt": "The SI unit of energy is …",
+            "options": [
+              "watt",
+              "newton",
+              "joule",
+              "pascal"
+            ]
+          },
+          {
+            "id": "energy-q2",
+            "prompt": "Kinetic energy is calculated using …",
+            "options": [
+              "mgh",
+              "½mv²",
+              "F/t",
+              "V/I"
+            ]
+          },
+          {
+            "id": "energy-q3",
+            "prompt": "A 2 kg object moves at 4 m·s⁻¹. Its kinetic energy is …",
+            "options": [
+              "8 J",
+              "16 J",
+              "32 J",
+              "64 J"
+            ]
+          },
+          {
+            "id": "energy-q4",
+            "prompt": "Gravitational potential energy near Earth's surface is …",
+            "options": [
+              "mgh",
+              "½mv²",
+              "ma",
+              "Q/t"
+            ]
+          },
+          {
+            "id": "energy-q5",
+            "prompt": "In an ideal falling object with no air resistance, total mechanical energy …",
+            "options": [
+              "increases continuously",
+              "decreases to zero",
+              "remains constant",
+              "changes into mass"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-physics-chemical-bonding",
+      "grade": 10,
+      "term": 3,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "chemical-bonding",
+      "topicTitle": "Chemical bonding: ionic, covalent and metallic bonding",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Explain why atoms form chemical bonds at an introductory level.",
+        "Distinguish ionic, covalent and metallic bonding.",
+        "Relate bonding type to the particles involved.",
+        "Identify simple examples of ionic and molecular substances."
+      ],
+      "prerequisites": [
+        "Atomic structure",
+        "Electron arrangement",
+        "Metals and non-metals"
+      ],
+      "sections": [
+        {
+          "heading": "1. Why atoms bond",
+          "body": "Atoms form bonds through interactions involving their outer electrons. Bonding can produce more stable arrangements. The three broad types introduced here are ionic, covalent and metallic bonding.",
+          "keyPoints": [
+            "Outer electrons are involved in bonding.",
+            "Different bonding types involve different electron behaviour.",
+            "Do not confuse a molecule with an ionic lattice."
+          ]
+        },
+        {
+          "heading": "2. Ionic and covalent bonding",
+          "body": "Ionic bonding involves electrostatic attraction between oppositely charged ions, commonly formed when electrons transfer from a metal atom to a non-metal atom. Covalent bonding involves sharing pairs of electrons, commonly between non-metal atoms.",
+          "keyPoints": [
+            "Ionic: electron transfer followed by attraction between ions.",
+            "Covalent: shared electron pairs.",
+            "Sodium chloride is ionic; water is covalent."
+          ]
+        },
+        {
+          "heading": "3. Metallic bonding",
+          "body": "In a metal, positive metal ions are arranged in a lattice with delocalised electrons. The attraction between the ions and delocalised electrons helps hold the structure together. Mobile electrons help explain electrical conductivity.",
+          "keyPoints": [
+            "Metallic bonding occurs in metals.",
+            "Delocalised electrons can move through the structure.",
+            "Metallic bonding helps explain conductivity and malleability."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Which bonding type forms between sodium ions and chloride ions?",
+          "steps": "Sodium transfers an electron to chlorine, forming oppositely charged ions.",
+          "answer": "Ionic bonding."
+        },
+        {
+          "question": "What type of bond joins the atoms in a water molecule?",
+          "steps": "Hydrogen and oxygen are non-metals that share electrons.",
+          "answer": "Covalent bonding."
+        },
+        {
+          "question": "Why do metals conduct electricity?",
+          "steps": "Consider the mobile electrons in metallic bonding.",
+          "answer": "Delocalised electrons can move through the metal."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Describe how sodium and chlorine form ions in sodium chloride.",
+          "Explain why a water molecule is covalent.",
+          "Name the particles in a simple metallic bonding model.",
+          "Compare electron transfer and electron sharing."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "bond-q1",
+            "prompt": "Ionic bonding involves …",
+            "options": [
+              "sharing electron pairs",
+              "attraction between oppositely charged ions",
+              "only delocalised electrons",
+              "no electrons"
+            ]
+          },
+          {
+            "id": "bond-q2",
+            "prompt": "Covalent bonding involves …",
+            "options": [
+              "sharing electron pairs",
+              "transfer of protons",
+              "metal ions only",
+              "neutron sharing"
+            ]
+          },
+          {
+            "id": "bond-q3",
+            "prompt": "Which substance is commonly ionic?",
+            "options": [
+              "Water",
+              "Carbon dioxide",
+              "Sodium chloride",
+              "Oxygen gas"
+            ]
+          },
+          {
+            "id": "bond-q4",
+            "prompt": "Metallic bonding includes …",
+            "options": [
+              "fixed shared pairs between two atoms only",
+              "positive metal ions and delocalised electrons",
+              "only negative ions",
+              "water molecules"
+            ]
+          },
+          {
+            "id": "bond-q5",
+            "prompt": "Which bonding type is typical between two non-metal atoms?",
+            "options": [
+              "Metallic",
+              "Covalent",
+              "Ionic in every case",
+              "No bonding possible"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-physics-chemical-change",
+      "grade": 10,
+      "term": 3,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "chemical-change-equations",
+      "topicTitle": "Physical and chemical change: conservation of atoms and balancing equations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Distinguish physical changes from chemical changes.",
+        "Explain conservation of atoms in a chemical reaction.",
+        "Interpret word equations and simple chemical formulae.",
+        "Balance simple chemical equations using coefficients."
+      ],
+      "prerequisites": [
+        "Element symbols",
+        "Difference between atoms and molecules",
+        "Whole-number multiplication"
+      ],
+      "sections": [
+        {
+          "heading": "1. Physical and chemical changes",
+          "body": "A physical change alters form or state without producing a new substance. A chemical change produces one or more new substances with different properties. Evidence may include gas formation, a colour change, a temperature change or a precipitate, but evidence must be interpreted in context.",
+          "keyPoints": [
+            "Melting ice is a physical change.",
+            "Rusting iron is a chemical change.",
+            "A colour change alone does not prove a chemical reaction."
+          ]
+        },
+        {
+          "heading": "2. Conservation of atoms",
+          "body": "In a chemical reaction, atoms are rearranged; they are not created or destroyed. The number of atoms of each element must therefore be the same on both sides of a balanced equation.",
+          "keyPoints": [
+            "Reactants are written on the left.",
+            "Products are written on the right.",
+            "Chemical formula subscripts are not changed when balancing."
+          ]
+        },
+        {
+          "heading": "3. Balancing equations",
+          "body": "Balance an equation by placing whole-number coefficients in front of formulae. Start with elements appearing in one compound on each side, then check every element. Reduce coefficients to the smallest whole-number ratio.",
+          "keyPoints": [
+            "Change coefficients, not subscripts.",
+            "Count each type of atom on both sides.",
+            "Check the final equation element by element."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Balance H₂ + O₂ → H₂O.",
+          "steps": "Put 2 before H₂O to give two oxygen atoms; then put 2 before H₂.",
+          "answer": "2H₂ + O₂ → 2H₂O."
+        },
+        {
+          "question": "Balance Mg + O₂ → MgO.",
+          "steps": "Put 2 before MgO to balance oxygen; then put 2 before Mg.",
+          "answer": "2Mg + O₂ → 2MgO."
+        },
+        {
+          "question": "Is dissolving sugar in water normally a physical or chemical change?",
+          "steps": "No new substance is formed; sugar can be recovered by evaporation.",
+          "answer": "It is a physical change."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Balance N₂ + H₂ → NH₃.",
+          "Balance Al + O₂ → Al₂O₃.",
+          "Explain why the number of each type of atom must be equal on both sides.",
+          "Classify burning paper as physical or chemical and give a reason."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "chem-q1",
+            "prompt": "Melting ice is normally a …",
+            "options": [
+              "chemical change",
+              "physical change",
+              "nuclear reaction",
+              "combustion"
+            ]
+          },
+          {
+            "id": "chem-q2",
+            "prompt": "In a chemical reaction, atoms are …",
+            "options": [
+              "created from nothing",
+              "destroyed",
+              "rearranged",
+              "converted into energy only"
+            ]
+          },
+          {
+            "id": "chem-q3",
+            "prompt": "When balancing an equation, you may change …",
+            "options": [
+              "subscripts only",
+              "coefficients",
+              "element symbols",
+              "the identity of reactants"
+            ]
+          },
+          {
+            "id": "chem-q4",
+            "prompt": "Which is evidence that may indicate a chemical reaction?",
+            "options": [
+              "A solid is cut in half",
+              "A gas is produced",
+              "A liquid is poured",
+              "A material changes shape only"
+            ]
+          },
+          {
+            "id": "chem-q5",
+            "prompt": "Which equation is balanced?",
+            "options": [
+              "H₂ + O₂ → H₂O",
+              "2H₂ + O₂ → 2H₂O",
+              "H₂ + 2O₂ → H₂O",
+              "2H₂ + 2O₂ → H₂O"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied CAPS Grade 10 Term 3 topic summary. This is original formative teaching material.",
+        "IEB": "Aligned to the supplied IEB Grade 10 teaching-plan topic summary. IEB schools may adjust term sequencing; follow the learner's approved school plan."
+      }
+    },
+    {
+      "id": "g10-life-history-earth",
+      "grade": 10,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "history-life-earth",
+      "topicTitle": "History of life on Earth: fossils, geological time and extinction",
+      "curricula": [
+        "CAPS"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Describe how fossils provide evidence about past life.",
+        "Identify the broad Palaeozoic, Mesozoic and Cenozoic eras.",
+        "Distinguish relative dating from radiometric dating at an introductory level.",
+        "Explain that life and environments have changed over geological time."
+      ],
+      "prerequisites": [
+        "Basic rock and fossil vocabulary",
+        "Reading timelines",
+        "Comparing evidence"
+      ],
+      "sections": [
+        {
+          "heading": "1. Fossils as evidence",
+          "body": "A fossil is preserved evidence of past life, such as bones, shells, footprints or impressions. Fossils provide information about organisms and environments that existed in the past. Fossil formation is uncommon because remains usually decay or are disturbed.",
+          "keyPoints": [
+            "Fossils can be body fossils or trace fossils.",
+            "Sedimentary rocks commonly preserve fossils.",
+            "The fossil record is incomplete and biased by preservation conditions."
+          ]
+        },
+        {
+          "heading": "2. Geological time",
+          "body": "Earth's history is divided into large units of geological time. The Palaeozoic, Mesozoic and Cenozoic are major eras. Each is associated with broad changes in life forms, climate and environments.",
+          "keyPoints": [
+            "Palaeozoic: major diversification of marine life and later land organisms.",
+            "Mesozoic: reptiles, including dinosaurs, were prominent.",
+            "Cenozoic: mammals diversified extensively."
+          ]
+        },
+        {
+          "heading": "3. Dating and extinction",
+          "body": "Relative dating places rocks or fossils in sequence, often using their positions in undisturbed rock layers. Radiometric dating estimates age using predictable radioactive decay. Mass extinctions are intervals when many species disappear over a geologically short period.",
+          "keyPoints": [
+            "Relative dating gives order, not necessarily an exact age.",
+            "Radiometric dating uses isotope decay.",
+            "Environmental change can contribute to extinction events."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A fossil is found in a lower sedimentary layer than another fossil in undisturbed strata. Which is generally older?",
+          "steps": "In undisturbed sedimentary layers, lower layers were deposited earlier.",
+          "answer": "The fossil in the lower layer is generally older."
+        },
+        {
+          "question": "Which dating method uses radioactive decay?",
+          "steps": "Identify the method based on isotope change.",
+          "answer": "Radiometric dating."
+        },
+        {
+          "question": "Name the era associated with the diversification of mammals.",
+          "steps": "The broad eras are Palaeozoic, Mesozoic and Cenozoic.",
+          "answer": "Cenozoic."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Explain why the fossil record is incomplete.",
+          "Arrange Palaeozoic, Mesozoic and Cenozoic from oldest to most recent.",
+          "Compare relative dating and radiometric dating.",
+          "Give one reason why a species may become extinct."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "hist-q1",
+            "prompt": "Which is an example of a trace fossil?",
+            "options": [
+              "A footprint",
+              "A living bird",
+              "A fresh leaf",
+              "A mineral crystal with no biological origin"
+            ]
+          },
+          {
+            "id": "hist-q2",
+            "prompt": "Which era is the most recent of the three listed?",
+            "options": [
+              "Palaeozoic",
+              "Mesozoic",
+              "Cenozoic",
+              "Precambrian"
+            ]
+          },
+          {
+            "id": "hist-q3",
+            "prompt": "Radiometric dating is based on …",
+            "options": [
+              "colour of fossils",
+              "radioactive decay",
+              "fossil size only",
+              "the number of rock layers only"
+            ]
+          },
+          {
+            "id": "hist-q4",
+            "prompt": "Relative dating is mainly used to determine …",
+            "options": [
+              "exact age in seconds",
+              "the order of events",
+              "the organism's body temperature",
+              "the future climate"
+            ]
+          },
+          {
+            "id": "hist-q5",
+            "prompt": "A mass extinction involves …",
+            "options": [
+              "one individual dying",
+              "many species disappearing over a geologically short interval",
+              "all rocks melting",
+              "no change in biodiversity"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 3 scope includes geological time, major eras, fossil formation, relative and radiometric dating, mass extinctions, climate and biogeography.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences teaching sequence places History of Life on Earth in Term 4, so this module is restricted to the CAPS Term 3 pathway."
+      }
+    },
+    {
+      "id": "g10-life-ecosystems",
+      "grade": 10,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "biosphere-ecosystems",
+      "topicTitle": "Biosphere and ecosystems: biotic factors, food webs and energy flow",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Distinguish the biosphere from an ecosystem.",
+        "Identify biotic and abiotic factors.",
+        "Explain roles of producers, consumers and decomposers.",
+        "Interpret food chains, food webs and trophic levels.",
+        "Describe energy flow and nutrient cycling."
+      ],
+      "prerequisites": [
+        "Basic needs of organisms",
+        "Food chains",
+        "Living and non-living components"
+      ],
+      "sections": [
+        {
+          "heading": "1. Levels of organisation",
+          "body": "The biosphere includes all parts of Earth where life occurs. An ecosystem consists of a community of organisms interacting with one another and with the non-living environment. Organisms may be studied at population, community and ecosystem levels.",
+          "keyPoints": [
+            "Population: members of one species in an area.",
+            "Community: populations of different species in an area.",
+            "Ecosystem: community plus abiotic environment."
+          ]
+        },
+        {
+          "heading": "2. Biotic and abiotic factors",
+          "body": "Biotic factors are living components or their effects, such as competition, predation and disease. Abiotic factors are non-living conditions such as temperature, water, light, soil and pH. These factors influence where organisms can survive.",
+          "keyPoints": [
+            "Biotic means living influence.",
+            "Abiotic means non-living environmental factor.",
+            "Organisms interact with both types of factors."
+          ]
+        },
+        {
+          "heading": "3. Food chains, webs and cycles",
+          "body": "Producers make organic food, usually by photosynthesis. Consumers obtain energy by feeding on other organisms. Decomposers break down dead material and waste. Energy flows through trophic levels, while nutrients are recycled through cycles such as the water and carbon cycles.",
+          "keyPoints": [
+            "Arrows in a food chain show energy transfer from food to consumer.",
+            "Food webs link several food chains.",
+            "Energy is lost from each trophic level, mainly as heat."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "In grass → grasshopper → frog, identify the producer.",
+          "steps": "The producer makes its own organic food.",
+          "answer": "Grass."
+        },
+        {
+          "question": "A population contains 30 birds in an area of 2 km². Calculate population density.",
+          "steps": "Density = population size ÷ area.",
+          "answer": "15 birds per km²."
+        },
+        {
+          "question": "Why are decomposers important?",
+          "steps": "They break down dead material and release nutrients back into the environment.",
+          "answer": "They recycle nutrients by decomposing organic matter."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Construct a food chain with a producer, primary consumer and secondary consumer.",
+          "Classify sunlight, soil pH, predation and disease as abiotic or biotic influences.",
+          "Explain why energy decreases at successive trophic levels.",
+          "Describe one difference between a food chain and a food web."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "eco-q1",
+            "prompt": "Which term describes a community interacting with its abiotic environment?",
+            "options": [
+              "Population",
+              "Ecosystem",
+              "Species",
+              "Organism"
+            ]
+          },
+          {
+            "id": "eco-q2",
+            "prompt": "Which is an abiotic factor?",
+            "options": [
+              "Predation",
+              "Competition",
+              "Temperature",
+              "Parasitism"
+            ]
+          },
+          {
+            "id": "eco-q3",
+            "prompt": "Organisms that make organic food from inorganic materials are …",
+            "options": [
+              "consumers",
+              "producers",
+              "decomposers",
+              "parasites only"
+            ]
+          },
+          {
+            "id": "eco-q4",
+            "prompt": "Arrows in a food chain usually show the direction of …",
+            "options": [
+              "energy transfer",
+              "animal movement",
+              "rainfall",
+              "population migration"
+            ]
+          },
+          {
+            "id": "eco-q5",
+            "prompt": "Decomposers are important because they …",
+            "options": [
+              "stop all energy loss",
+              "recycle nutrients from organic matter",
+              "produce sunlight",
+              "remove all consumers"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 3 scope includes biosphere, ecosystems, biotic and abiotic factors, trophic levels, food chains/webs, energy flow and nutrient cycles.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences Term 3 sequence includes ecological organisation, biotic and abiotic factors, food chains/webs, energy flow and nutrient cycles."
+      }
+    },
+    {
+      "id": "g10-life-biodiversity-classification",
+      "grade": 10,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "biodiversity-classification",
+      "topicTitle": "Biodiversity and classification: kingdoms and scientific naming",
+      "curricula": [
+        "CAPS"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Explain why organisms are classified.",
+        "Describe the five-kingdom system at an introductory level.",
+        "Distinguish prokaryotic and eukaryotic organisms.",
+        "Use the basic structure of a binomial scientific name.",
+        "Explain why biodiversity is important."
+      ],
+      "prerequisites": [
+        "Cell structure",
+        "Differences between plants, animals and microorganisms",
+        "Using classification keys"
+      ],
+      "sections": [
+        {
+          "heading": "1. Biodiversity and classification",
+          "body": "Biodiversity refers to the variety of life at genetic, species and ecosystem levels. Classification organises organisms into groups based on shared characteristics and evidence of relationships. Scientific classification supports clear communication.",
+          "keyPoints": [
+            "Biodiversity includes variation within and between species and ecosystems.",
+            "Classification groups organisms using shared characteristics.",
+            "Classification systems can change as evidence improves."
+          ]
+        },
+        {
+          "heading": "2. Five-kingdom overview",
+          "body": "The traditional five-kingdom system groups organisms as Monera, Protista, Fungi, Plantae and Animalia. At this level, compare cell type, organisation and nutrition. Modern classification systems may use different higher-level groupings.",
+          "keyPoints": [
+            "Monera: prokaryotic organisms in the traditional system.",
+            "Protista: diverse mostly unicellular eukaryotes.",
+            "Fungi absorb nutrients; plants generally photosynthesise; animals ingest food."
+          ]
+        },
+        {
+          "heading": "3. Binomial naming",
+          "body": "A scientific species name has two parts: genus followed by specific epithet. The genus begins with a capital letter and the specific epithet is lowercase; both are italicised when typed. Scientific names reduce confusion caused by different common names.",
+          "keyPoints": [
+            "Genus first, species epithet second.",
+            "Italicise both words when typed.",
+            "The genus begins with a capital letter."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Is a bacterium prokaryotic or eukaryotic?",
+          "steps": "Bacteria do not have a membrane-bound nucleus.",
+          "answer": "Prokaryotic."
+        },
+        {
+          "question": "In Homo sapiens, which word is the genus?",
+          "steps": "The genus is the first word and begins with a capital letter.",
+          "answer": "Homo."
+        },
+        {
+          "question": "A fungus obtains nutrients by absorption. Which kingdom does it belong to in the traditional five-kingdom system?",
+          "steps": "Use its nutrition and cell characteristics.",
+          "answer": "Fungi."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "State two reasons why classification is useful.",
+          "Compare prokaryotic and eukaryotic organisms.",
+          "Write the formatting rules for a binomial scientific name.",
+          "Give one example of how biodiversity can be measured at species level."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "bio-q1",
+            "prompt": "Which cell type lacks a membrane-bound nucleus?",
+            "options": [
+              "Eukaryotic",
+              "Prokaryotic",
+              "Plant only",
+              "Animal only"
+            ]
+          },
+          {
+            "id": "bio-q2",
+            "prompt": "In a binomial name, the first word is the …",
+            "options": [
+              "specific epithet",
+              "genus",
+              "family",
+              "kingdom"
+            ]
+          },
+          {
+            "id": "bio-q3",
+            "prompt": "Which kingdom includes organisms that absorb nutrients and often have cell walls of chitin?",
+            "options": [
+              "Animalia",
+              "Plantae",
+              "Fungi",
+              "Protista"
+            ]
+          },
+          {
+            "id": "bio-q4",
+            "prompt": "Biodiversity refers to …",
+            "options": [
+              "only the number of humans",
+              "variety of life at different levels",
+              "only the number of ecosystems",
+              "only genetic mutations"
+            ]
+          },
+          {
+            "id": "bio-q5",
+            "prompt": "Which traditional kingdom includes animals?",
+            "options": [
+              "Animalia",
+              "Monera",
+              "Fungi",
+              "Plantae"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 3 scope includes classification history, five-kingdom classification, species concept, binomial naming and major organism groups.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences teaching sequence places biodiversity and classification in Term 4. This module is therefore restricted to the CAPS Term 3 pathway."
+      }
+    },
+    {
+      "id": "g10-life-mammalian-circulation-ieb",
+      "grade": 10,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "mammalian-circulatory-system",
+      "topicTitle": "Mammalian transport: heart, blood vessels and circulation",
+      "curricula": [
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Identify the main components of blood and describe their functions.",
+        "Trace blood through the heart, lungs and body.",
+        "Distinguish pulmonary and systemic circulation.",
+        "Compare arteries, veins and capillaries.",
+        "Explain the role of double circulation."
+      ],
+      "prerequisites": [
+        "Blood components",
+        "Heart chambers and valves",
+        "Gas exchange in lungs"
+      ],
+      "sections": [
+        {
+          "heading": "1. Blood and its components",
+          "body": "Blood contains plasma, red blood cells, white blood cells and platelets. Plasma transports dissolved substances; red blood cells carry oxygen using haemoglobin; white blood cells contribute to defence; platelets assist clotting.",
+          "keyPoints": [
+            "Plasma is the liquid component.",
+            "Red blood cells transport oxygen.",
+            "White blood cells defend against pathogens.",
+            "Platelets help clot blood."
+          ]
+        },
+        {
+          "heading": "2. Heart and circulation pathway",
+          "body": "The right side of the heart pumps blood to the lungs. Oxygenated blood returns to the left side and is pumped to the body. Valves help prevent backflow. The cardiac cycle is the sequence of contraction and relaxation during one heartbeat.",
+          "keyPoints": [
+            "Right ventricle → pulmonary artery → lungs.",
+            "Pulmonary veins → left atrium → left ventricle.",
+            "Left ventricle → aorta → body tissues."
+          ]
+        },
+        {
+          "heading": "3. Blood vessels and double circulation",
+          "body": "Arteries carry blood away from the heart, veins carry blood towards the heart and capillaries allow exchange with tissues. Pulmonary circulation links heart and lungs; systemic circulation links heart and the rest of the body.",
+          "keyPoints": [
+            "Arteries generally have thick elastic walls.",
+            "Veins often contain valves.",
+            "Capillaries have thin walls for exchange.",
+            "Blood passes through the heart twice per complete circuit."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Which chamber pumps blood into the pulmonary artery?",
+          "steps": "This chamber sends blood from the heart to the lungs.",
+          "answer": "Right ventricle."
+        },
+        {
+          "question": "What is the function of platelets?",
+          "steps": "They are involved when a blood vessel is damaged.",
+          "answer": "They help blood clot."
+        },
+        {
+          "question": "Why are capillaries suitable for exchange?",
+          "steps": "Consider wall thickness and diffusion distance.",
+          "answer": "Their walls are very thin, giving a short diffusion distance."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Show every calculation and include units. For written explanations, use the scientific or mathematical reasoning from the lesson.",
+        "tasks": [
+          "Draw the route of blood from the right ventricle to the left atrium.",
+          "Compare the roles of arteries, veins and capillaries.",
+          "Explain why the human circulatory system is called double circulation.",
+          "Describe the function of red blood cells and plasma."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer per question. This is original formative practice, not an official examination or marking guideline.",
+        "questions": [
+          {
+            "id": "circ3-q1",
+            "prompt": "Which blood component transports oxygen using haemoglobin?",
+            "options": [
+              "Plasma",
+              "Red blood cells",
+              "Platelets",
+              "White blood cells"
+            ]
+          },
+          {
+            "id": "circ3-q2",
+            "prompt": "Blood leaves the right ventricle through the …",
+            "options": [
+              "aorta",
+              "pulmonary artery",
+              "pulmonary vein",
+              "vena cava"
+            ]
+          },
+          {
+            "id": "circ3-q3",
+            "prompt": "Which vessels allow exchange between blood and tissues?",
+            "options": [
+              "Arteries",
+              "Veins",
+              "Capillaries",
+              "Aorta"
+            ]
+          },
+          {
+            "id": "circ3-q4",
+            "prompt": "Pulmonary circulation is between the …",
+            "options": [
+              "heart and lungs",
+              "heart and body tissues",
+              "kidneys and bladder",
+              "liver and intestine"
+            ]
+          },
+          {
+            "id": "circ3-q5",
+            "prompt": "Arteries carry blood …",
+            "options": [
+              "towards the heart",
+              "away from the heart",
+              "only when oxygenated",
+              "only to the lungs"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences overview places transport systems in animals in Term 2. This copy is not used in the CAPS Term 3 pathway.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences Term 3 sequence includes mammalian circulatory systems, heart and blood vessels, and blood components. This module is placed in the IEB Term 3 pathway."
       }
     }
   ]
