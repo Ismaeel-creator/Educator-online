@@ -707,4 +707,28 @@ export const assessmentKeys = {
       "g12-life-final-nsc-revision-q5": 0
     }
   }
+  "g10-physical-sciences-quantitative-chemistry-hydrosphere": {
+    "grade": 10,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "quantitative-chemistry-and-hydrosphere",
+    "answers": {
+      "g10-physical-sciences-quantitative-chemistry-hydrosphere-q1": 2,
+      "g10-physical-sciences-quantitative-chemistry-hydrosphere-q2": 1,
+      "g10-physical-sciences-quantitative-chemistry-hydrosphere-q3": 0,
+      "g10-physical-sciences-quantitative-chemistry-hydrosphere-q4": 2,
+      "g10-physical-sciences-quantitative-chemistry-hydrosphere-q5": 0
+    }
+  },
+  "g10-life-sciences-consolidation-investigations": {
+    "grade": 10,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "life-sciences-consolidation-and-investigations",
+    "answers": {
+      "g10-life-sciences-consolidation-investigations-q1": 1,
+      "g10-life-sciences-consolidation-investigations-q2": 0,
+      "g10-life-sciences-consolidation-investigations-q3": 0,
+      "g10-life-sciences-consolidation-investigations-q4": 0,
+      "g10-life-sciences-consolidation-investigations-q5": 0
+    }
+  }
 };
