@@ -40,5 +40,5 @@ assert.match(learningSql, /CREATE TABLE assessment_attempts/, 'Missing learner a
 assert.match(learningSql, /ALTER TABLE assessment_attempts ENABLE ROW LEVEL SECURITY/, 'Assessment attempts must have RLS enabled');
 assert.match(learningSql, /TO anon, authenticated USING \(false\)/, 'Browser roles must not access assessment attempts directly');
 assert.match(learningSql, /GRANT ALL ON assessment_attempts TO service_role/, 'Backend service role must manage assessment attempts');
-assert.match(schema, /model AssessmentAttempt\\s*\\{/, 'Missing Prisma assessment attempt model');
+assert.match(schema, /model AssessmentAttempt\s*\{/, 'Missing Prisma assessment attempt model');
 console.log('Interactive learning and assessment schema checks passed.');
