@@ -1,6 +1,6 @@
 {
-  "version": "2026.5",
-  "description": "Original lessons aligned to supplied 2026 CAPS and IEB planning summaries. Coverage includes selected Grade 10 Term 1–4 modules, Grade 11 Terms 1–4 and Grade 12 Terms 1–3; Grade 12 final revision and remaining Grade 10 topic modules continue in subsequent releases.",
+  "version": "2026.6",
+  "description": "Original lessons aligned to supplied 2026 CAPS and IEB planning summaries. Grade 12 Terms 1–4 now have final preparation modules; Grade 10 and Grade 11 topic-level coverage continues in later releases.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -8038,6 +8038,455 @@
       "pathwayNotes": {
         "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
         "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. Confirm school pacing and current IEB examination requirements before formal assessment use."
+      }
+    },
+    {
+      "id": "g12-maths-final-nsc-revision",
+      "grade": 12,
+      "term": 4,
+      "subject": "MATHEMATICS",
+      "topicSlug": "final-nsc-comprehensive-revision",
+      "topicTitle": "Grade 12 Mathematics final NSC revision",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Plan revision across all ten CAPS Mathematics content areas.",
+        "Select appropriate methods for algebra, functions, sequences, finance and calculus problems.",
+        "Connect trigonometry, analytical geometry, Euclidean geometry and measurement.",
+        "Interpret statistics and solve multi-step probability questions.",
+        "Apply examination time management and verify solutions."
+      ],
+      "prerequisites": [
+        "Grade 12 Mathematics Terms 1–3",
+        "Grade 10 and 11 prerequisite concepts",
+        "Formula manipulation and calculator fluency"
+      ],
+      "sections": [
+        {
+          "heading": "1. Paper 1 knowledge map",
+          "body": "Use a topic checklist to revise algebra, equations, number patterns, functions, finance, differential calculus and probability. For each topic, practise recognising the structure of a question before choosing a method. Keep a record of errors and revisit the underlying concept rather than memorising only the final answer.",
+          "keyPoints": [
+            "Sequences: distinguish arithmetic from geometric patterns.",
+            "Functions: check domain, range, intercepts and transformations.",
+            "Finance: identify the cash-flow model and compounding period.",
+            "Calculus: interpret derivatives as gradients and rates of change.",
+            "Probability: define the sample space before calculating."
+          ]
+        },
+        {
+          "heading": "2. Paper 2 knowledge map",
+          "body": "Revise statistics, analytical geometry, trigonometry, Euclidean geometry and measurement. Use labelled diagrams and state the theorem or relationship that justifies each step. In statistics, explain what a measure or model means in the context of the data.",
+          "keyPoints": [
+            "Analytical geometry: identify points, gradients, distances and circle properties.",
+            "Trigonometry: draw the relevant triangle and label known values.",
+            "Euclidean geometry: write reasons for each deduction.",
+            "Statistics: distinguish correlation from causation.",
+            "Measurement: use consistent units and round only at the end."
+          ]
+        },
+        {
+          "heading": "3. Examination method and checking",
+          "body": "Allocate time in proportion to marks and difficulty. Show enough working for method marks, keep units where relevant, and check whether the answer is reasonable. If stuck, record a valid first step and move on before returning.",
+          "keyPoints": [
+            "Read command words such as determine, prove, hence and interpret.",
+            "Write formulae before substitution in multi-step calculations.",
+            "Check signs, domains, units and rounding.",
+            "Use inverse operations or substitution to verify algebraic results.",
+            "Review unanswered questions before submitting."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A learner scores 62, 70 and 78 in three equally weighted tests. Calculate the mean and explain what it represents.",
+          "steps": [
+            "Add the values: 62 + 70 + 78 = 210.",
+            "Divide by the number of tests: 210 ÷ 3 = 70."
+          ],
+          "answer": "The mean is 70; it represents the average score across the three equally weighted tests."
+        },
+        {
+          "question": "A function has derivative f′(x)=3x²−12x. Find its stationary x-values.",
+          "steps": [
+            "Set the derivative equal to zero: 3x²−12x=0.",
+            "Factorise: 3x(x−4)=0.",
+            "Solve: x=0 or x=4."
+          ],
+          "answer": "The stationary x-values are 0 and 4."
+        }
+      ],
+      "activity": {
+        "title": "Final revision practice",
+        "instructions": "Answer in full, show calculations and use appropriate mathematical or scientific terminology. Check your work against the syllabus topic headings.",
+        "tasks": [
+          "Create a revision checklist for Paper 1 and Paper 2 using the topic headings in your syllabus.",
+          "Explain why the domain must be checked when working with inverse functions.",
+          "A learner has 90 minutes for a 100-mark paper. Suggest a time allocation principle.",
+          "Describe two ways to verify a calculus or algebra answer.",
+          "Explain why correlation in a scatter plot does not prove causation."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-maths-final-nsc-revision-q1",
+            "prompt": "When solving a financial mathematics problem, the first step should be to identify…",
+            "options": [
+              "the colour of the calculator",
+              "the cash-flow model and compounding period",
+              "the final answer",
+              "the largest number"
+            ]
+          },
+          {
+            "id": "g12-maths-final-nsc-revision-q2",
+            "prompt": "A derivative at a point represents the…",
+            "options": [
+              "area under every curve",
+              "gradient of the tangent",
+              "y-intercept",
+              "average of all function values"
+            ]
+          },
+          {
+            "id": "g12-maths-final-nsc-revision-q3",
+            "prompt": "A scatter plot is primarily used to investigate…",
+            "options": [
+              "a relationship between paired variables",
+              "circle theorems",
+              "volume",
+              "sequence sums"
+            ]
+          },
+          {
+            "id": "g12-maths-final-nsc-revision-q4",
+            "prompt": "In a geometric proof, each deduction should be…",
+            "options": [
+              "unsupported",
+              "linked to a valid reason",
+              "rounded to two decimals",
+              "written as a guess"
+            ]
+          },
+          {
+            "id": "g12-maths-final-nsc-revision-q5",
+            "prompt": "A useful final check for a calculated length is to…",
+            "options": [
+              "ignore its units",
+              "check whether its size and units are reasonable",
+              "change the sign randomly",
+              "round every intermediate step"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 12 Term 4 final revision and NSC preparation outline. This original checkpoint is formative practice, not an official NSC paper.",
+        "IEB": "The supplied IEB summary identifies comprehensive Grade 12 revision, consolidation of selected Grade 10–11 material and final NSC preparation. Confirm the current IEB subject assessment guideline for formal paper structure and weighting."
+      }
+    },
+    {
+      "id": "g12-physics-paper1-final-revision",
+      "grade": 12,
+      "term": 4,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "physics-paper1-final-nsc-preparation",
+      "topicTitle": "Grade 12 Physics Paper 1 final NSC preparation",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Consolidate mechanics, waves, sound and light, electricity and magnetism.",
+        "Apply momentum, impulse, projectile motion, work, energy and power relationships.",
+        "Interpret Doppler-effect questions and relevant wave information.",
+        "Solve circuit problems involving internal resistance and electrodynamics.",
+        "Prepare structured calculations and explanations for a three-hour Physics paper."
+      ],
+      "prerequisites": [
+        "Grade 12 Physics Terms 1–3",
+        "Selected Grade 10 and 11 mechanics and electricity",
+        "Vector resolution and formula manipulation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Mechanics and energy",
+          "body": "Mechanics revision includes momentum and impulse, conservation of momentum, vertical projectile motion, work, the work-energy theorem and power. Choose a system and sign convention before applying a conservation law or equation of motion.",
+          "keyPoints": [
+            "Momentum: p = mv.",
+            "Impulse: Δp = FΔt for a constant resultant force.",
+            "For an isolated system, total momentum is conserved.",
+            "Work: W = FΔx cos θ.",
+            "Power: P = W/Δt."
+          ]
+        },
+        {
+          "heading": "2. Waves and Doppler effect",
+          "body": "Wave questions require careful interpretation of frequency, wavelength, speed and relative motion. The Doppler effect changes observed frequency when source and observer move relative to one another. Red shift is discussed as evidence associated with the expansion of the universe.",
+          "keyPoints": [
+            "Wave speed: v = fλ.",
+            "An approaching sound source is generally heard at a higher frequency.",
+            "A receding sound source is generally heard at a lower frequency.",
+            "Read the direction of motion and use the prescribed sign convention."
+          ]
+        },
+        {
+          "heading": "3. Electricity, magnetism and examination skills",
+          "body": "Circuit revision includes emf, terminal potential difference, internal resistance and series/parallel networks. Electrodynamics connects magnetic fields and current with motors and generators. Present calculations in a clear sequence and include units.",
+          "keyPoints": [
+            "For a discharging cell: V = ε − Ir.",
+            "Series resistances add directly.",
+            "Parallel resistors share the same potential difference.",
+            "A motor converts electrical energy to mechanical energy.",
+            "A generator converts mechanical energy to electrical energy."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 0.2 kg ball moving at 15 m·s⁻¹ is brought to rest. Calculate the magnitude of its change in momentum.",
+          "steps": [
+            "Initial momentum = mv = 0.2 × 15 = 3 kg·m·s⁻¹.",
+            "Final momentum = 0.",
+            "Magnitude of change = 3 kg·m·s⁻¹."
+          ],
+          "answer": "The magnitude of the change in momentum is 3 kg·m·s⁻¹."
+        },
+        {
+          "question": "A cell has emf 18 V, internal resistance 0.5 Ω and current 4 A. Calculate terminal potential difference.",
+          "steps": [
+            "Use V = ε − Ir.",
+            "V = 18 − (4 × 0.5).",
+            "V = 16 V."
+          ],
+          "answer": "Terminal potential difference is 16 V."
+        }
+      ],
+      "activity": {
+        "title": "Final revision practice",
+        "instructions": "Answer in full, show calculations and use appropriate mathematical or scientific terminology. Check your work against the syllabus topic headings.",
+        "tasks": [
+          "State the conditions under which total momentum is conserved.",
+          "Explain the difference between impulse and momentum.",
+          "A wave has frequency 50 Hz and wavelength 0.8 m. Calculate its speed.",
+          "Explain why a siren's pitch changes as an emergency vehicle passes.",
+          "Describe the energy conversions in an electric motor and generator."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-physics-paper1-final-revision-q1",
+            "prompt": "The SI unit of momentum is…",
+            "options": [
+              "kg·m·s⁻¹",
+              "N·m",
+              "J·s",
+              "W"
+            ]
+          },
+          {
+            "id": "g12-physics-paper1-final-revision-q2",
+            "prompt": "Impulse is equal to the change in…",
+            "options": [
+              "power",
+              "momentum",
+              "mass",
+              "temperature"
+            ]
+          },
+          {
+            "id": "g12-physics-paper1-final-revision-q3",
+            "prompt": "Wave speed is calculated using…",
+            "options": [
+              "v=fλ",
+              "v=f/λ",
+              "v=λ/f²",
+              "v=f+λ"
+            ]
+          },
+          {
+            "id": "g12-physics-paper1-final-revision-q4",
+            "prompt": "For a discharging cell, terminal potential difference is…",
+            "options": [
+              "ε+Ir",
+              "ε−Ir",
+              "Ir−ε",
+              "εr/I"
+            ]
+          },
+          {
+            "id": "g12-physics-paper1-final-revision-q5",
+            "prompt": "An electric generator converts…",
+            "options": [
+              "mechanical energy to electrical energy",
+              "electrical energy to sound only",
+              "chemical energy to mass",
+              "light to chemical energy"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 12 Term 4 final revision and NSC preparation outline. This original checkpoint is formative practice, not an official NSC paper.",
+        "IEB": "The supplied IEB summary identifies comprehensive Grade 12 revision, consolidation of selected Grade 10–11 material and final NSC preparation. Confirm the current IEB subject assessment guideline for formal paper structure and weighting."
+      }
+    },
+    {
+      "id": "g12-life-final-nsc-revision",
+      "grade": 12,
+      "term": 4,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "life-sciences-final-nsc-revision",
+      "topicTitle": "Grade 12 Life Sciences final examination revision",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Consolidate DNA, meiosis, genetics and inheritance.",
+        "Connect human responses, endocrine regulation and homeostasis.",
+        "Review evolution and evidence for evolutionary change.",
+        "Interpret biological diagrams, data and experimental results.",
+        "Construct clear explanations using accurate biological terminology."
+      ],
+      "prerequisites": [
+        "Grade 12 Life Sciences Terms 1–3",
+        "Cell division, DNA and inheritance foundations",
+        "Human physiology and evolution concepts"
+      ],
+      "sections": [
+        {
+          "heading": "1. Molecular genetics and inheritance",
+          "body": "Revise DNA structure and function, meiosis, genetic variation, inheritance patterns and mutation. Use pedigree information carefully and distinguish what is directly shown from what can only be inferred.",
+          "keyPoints": [
+            "DNA stores inherited information in a sequence of bases.",
+            "Meiosis contributes to genetic variation through crossing over and independent assortment.",
+            "A gene mutation changes a DNA sequence.",
+            "A pedigree must be interpreted using all available family information."
+          ]
+        },
+        {
+          "heading": "2. Human responses and homeostasis",
+          "body": "The nervous and endocrine systems coordinate responses to internal and external changes. Homeostasis uses feedback mechanisms to keep internal conditions within suitable limits. Explain a response as a sequence from stimulus or change to detection, coordination and action.",
+          "keyPoints": [
+            "The central nervous system includes the brain and spinal cord.",
+            "Hormones are transported in the blood to target tissues.",
+            "Insulin and glucagon have opposing effects on blood glucose.",
+            "Negative feedback counteracts a deviation from a normal range."
+          ]
+        },
+        {
+          "heading": "3. Evolution and examination responses",
+          "body": "Evolution describes changes in inherited characteristics of populations over generations. Natural selection, mutation, genetic variation and isolation contribute to evolutionary explanations. Support answers with evidence and use the command word to determine the required depth.",
+          "keyPoints": [
+            "Natural selection acts on phenotypes in a given environment.",
+            "Fossils, comparative anatomy and molecular data provide evidence.",
+            "Geographical isolation may reduce gene flow.",
+            "Distinguish observation, inference and explanation in data questions."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain how meiosis contributes to genetic variation.",
+          "steps": [
+            "Crossing over exchanges genetic material between homologous chromosomes.",
+            "Independent assortment produces different chromosome combinations in gametes.",
+            "Fertilisation combines genetic material from two parents."
+          ],
+          "answer": "Meiosis and fertilisation contribute to genetic variation among offspring."
+        },
+        {
+          "question": "A learner's blood glucose rises after a meal. Describe the negative-feedback response.",
+          "steps": [
+            "The pancreas detects increased blood glucose.",
+            "Insulin is released.",
+            "Cells take up more glucose and the liver stores glucose as glycogen.",
+            "Blood glucose moves back towards its normal range."
+          ],
+          "answer": "Insulin-driven responses reduce the rise in blood glucose."
+        }
+      ],
+      "activity": {
+        "title": "Final revision practice",
+        "instructions": "Answer in full, show calculations and use appropriate mathematical or scientific terminology. Check your work against the syllabus topic headings.",
+        "tasks": [
+          "Compare mitosis and meiosis in terms of purpose and resulting cells.",
+          "Explain the difference between a gene mutation and a chromosomal mutation.",
+          "Describe a negative-feedback response using blood glucose as an example.",
+          "Give two independent types of evidence that support evolution.",
+          "List the steps you would follow when interpreting an unfamiliar biological graph."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-life-final-nsc-revision-q1",
+            "prompt": "Crossing over occurs during…",
+            "options": [
+              "meiosis",
+              "translation",
+              "respiration",
+              "diffusion"
+            ]
+          },
+          {
+            "id": "g12-life-final-nsc-revision-q2",
+            "prompt": "A gene mutation involves a change in…",
+            "options": [
+              "DNA base sequence",
+              "body temperature",
+              "heart rate",
+              "blood pressure"
+            ]
+          },
+          {
+            "id": "g12-life-final-nsc-revision-q3",
+            "prompt": "Insulin generally causes blood glucose to…",
+            "options": [
+              "increase",
+              "decrease",
+              "remain permanently fixed",
+              "turn into oxygen"
+            ]
+          },
+          {
+            "id": "g12-life-final-nsc-revision-q4",
+            "prompt": "Natural selection changes inherited characteristics of…",
+            "options": [
+              "individuals during their lifetime",
+              "populations over generations",
+              "rocks",
+              "ecosystems without organisms"
+            ]
+          },
+          {
+            "id": "g12-life-final-nsc-revision-q5",
+            "prompt": "A sound scientific explanation should be supported by…",
+            "options": [
+              "evidence",
+              "unsupported opinion",
+              "a copied conclusion",
+              "guesswork"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 12 Term 4 final revision and NSC preparation outline. This original checkpoint is formative practice, not an official NSC paper.",
+        "IEB": "The supplied IEB summary identifies comprehensive Grade 12 revision, consolidation of selected Grade 10–11 material and final NSC preparation. Confirm the current IEB subject assessment guideline for formal paper structure and weighting."
       }
     }
   ]
