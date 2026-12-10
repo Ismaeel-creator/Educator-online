@@ -1,6 +1,6 @@
 {
-  "version": "2026.9",
-  "description": "Expanded Grade 10–12 curriculum library. Grade 11 Term 2 now includes focused lessons on function transformations and gradients, trigonometric reduction/identities/equations, optics/diffraction/electrostatics, intermolecular forces/states of matter, and photosynthesis/respiration/animal nutrition. All checkpoints are original and marked server-side.",
+  "version": "2026.10",
+  "description": "Expanded Grade 10–12 curriculum library. Grade 11 Term 3 now includes focused lessons on circle geometry proofs, financial mathematics and probability, electromagnetic induction and circuits, gas laws and stoichiometry, respiratory gas exchange, and kidney function and population investigations. All checkpoints are original and marked server-side.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -9872,6 +9872,857 @@
       "pathwayNotes": {
         "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 2 topic outline. Practical and assessment activities are original learning material, not official DBE assessment items.",
         "IEB": "The supplied IEB document describes the IEB as using the CAPS subject-content foundation with IEB-specific assessment requirements and school-specific pacing. These original formative lessons follow the listed topic scope; verify formal assessment coverage against the current official IEB Subject Assessment Guidelines and the learner's school plan."
+      }
+    },
+    {
+      "id": "g11-maths-circle-geometry-proofs",
+      "grade": 11,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "circle-geometry-chords-tangents-proofs",
+      "topicTitle": "Circle geometry: chords, tangents and structured proofs",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Apply angle relationships in circles to calculate unknown angles.",
+        "Use the perpendicular from the centre to a chord and equal-chord properties.",
+        "Apply tangent-radius and equal-tangent theorems.",
+        "Construct a logical Euclidean proof with reasons for each statement."
+      ],
+      "prerequisites": [
+        "Angles at a point and on a straight line",
+        "Properties of triangles and quadrilaterals",
+        "Basic geometric notation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Angles and arcs in a circle",
+          "body": "The angle at the centre subtended by an arc is twice the angle at the circumference standing on the same arc. Angles in the same segment are equal when they stand on the same chord. An angle in a semicircle is 90°. Always identify the chord or arc before choosing a theorem.",
+          "keyPoints": [
+            "Centre angle = 2 × circumference angle on the same arc.",
+            "Angles in the same segment are equal.",
+            "Opposite angles of a cyclic quadrilateral add to 180°."
+          ]
+        },
+        {
+          "heading": "2. Chords and perpendiculars",
+          "body": "A perpendicular drawn from the centre of a circle to a chord bisects the chord. Equal chords subtend equal angles at the centre and are equidistant from the centre. These results help convert a diagram into equal lengths and right-angled triangles.",
+          "keyPoints": [
+            "A radius perpendicular to a chord bisects it.",
+            "Equal chords have equal distances from the centre.",
+            "Use Pythagoras after identifying the right angle."
+          ]
+        },
+        {
+          "heading": "3. Tangents and proof structure",
+          "body": "A tangent touches a circle at exactly one point and is perpendicular to the radius at that point. Tangents drawn from the same external point are equal. A formal proof should state the geometric fact and the reason, not merely quote a numerical answer.",
+          "keyPoints": [
+            "Radius ⟂ tangent at the point of contact.",
+            "Tangents from a common external point are equal.",
+            "A proof links each conclusion to a stated theorem or given fact."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A chord subtends 38° at the circumference. Find the angle at the centre standing on the same arc.",
+          "steps": [
+            "Identify the same arc in both angles.",
+            "The centre angle is twice the circumference angle.",
+            "2 × 38° = 76°."
+          ],
+          "answer": "76°."
+        },
+        {
+          "question": "A radius meets a tangent at T. What is the angle between them?",
+          "steps": [
+            "Use the tangent-radius theorem.",
+            "The radius to the point of contact is perpendicular to the tangent."
+          ],
+          "answer": "90°."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice and application",
+        "instructions": "Show all working, label diagrams clearly and explain the reasoning behind each conclusion. Use correct units and subject terminology.",
+        "tasks": [
+          "Draw a circle and construct a chord with its perpendicular bisector from the centre.",
+          "Write a two-column proof showing that the perpendicular from the centre bisects a chord.",
+          "Create a cyclic quadrilateral and prove that its opposite angles are supplementary.",
+          "Explain why two tangents from one external point have equal lengths."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-circle-geometry-proofs-q1",
+            "prompt": "Which statement correctly describes the relevant principle?",
+            "options": [
+              "The angle at the centre is twice the angle at the circumference on the same arc",
+              "All angles in a circle are equal",
+              "A tangent is parallel to a radius",
+              "Opposite angles in every quadrilateral are equal"
+            ]
+          },
+          {
+            "id": "g11-maths-circle-geometry-proofs-q2",
+            "prompt": "Which statement best explains the process?",
+            "options": [
+              "A radius perpendicular to a chord bisects the chord",
+              "A chord bisects every radius",
+              "All chords have the same length",
+              "A tangent bisects the centre angle"
+            ]
+          },
+          {
+            "id": "g11-maths-circle-geometry-proofs-q3",
+            "prompt": "Which calculation or relationship is correct?",
+            "options": [
+              "90°",
+              "180°",
+              "45°",
+              "360°"
+            ]
+          },
+          {
+            "id": "g11-maths-circle-geometry-proofs-q4",
+            "prompt": "Which statement is scientifically or mathematically valid?",
+            "options": [
+              "A tangent is parallel to the radius",
+              "A tangent is perpendicular to the radius at contact",
+              "A tangent passes through the centre",
+              "A tangent is a chord"
+            ]
+          },
+          {
+            "id": "g11-maths-circle-geometry-proofs-q5",
+            "prompt": "Which option best applies the concept?",
+            "options": [
+              "The same external point",
+              "The centre only",
+              "Opposite ends of a diameter",
+              "Any two points on the circumference"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 Term 3 topic sequence. This original lesson and checkpoint are formative learning material, not an official DBE assessment or past paper.",
+        "IEB": "The supplied IEB planning summary maps these topics to Grade 11 Term 3 but notes that school pacing may differ. The underlying subject content follows CAPS with IEB-specific assessment expectations. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-maths-finance-probability",
+      "grade": 11,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "compound-decay-effective-interest-probability",
+      "topicTitle": "Financial mathematics and probability: growth, decay and events",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Distinguish compound growth from compound decay and select the correct multiplier.",
+        "Calculate effective interest rates for different compounding periods.",
+        "Apply addition and multiplication rules to independent and dependent events.",
+        "Represent probability situations using tree diagrams and Venn diagrams."
+      ],
+      "prerequisites": [
+        "Fractions, percentages and decimal calculations",
+        "Substitution into formulae",
+        "Basic probability and sample spaces"
+      ],
+      "sections": [
+        {
+          "heading": "1. Compound growth and decay",
+          "body": "For compound growth, the amount after n periods is A = P(1+i)^n. For compound decay, A = P(1−i)^n. The rate i must be written as a decimal and n must count the compounding periods. Depreciation is a common compound-decay application.",
+          "keyPoints": [
+            "Growth multiplier: 1+i.",
+            "Decay multiplier: 1−i.",
+            "Check that the rate and number of periods use matching time units."
+          ]
+        },
+        {
+          "heading": "2. Nominal and effective rates",
+          "body": "A nominal annual rate is quoted before allowing for the effect of compounding during the year. If the nominal annual rate is j, compounded m times per year, the effective annual rate is (1+j/m)^m−1. Compare rates over the same time period before deciding which is larger.",
+          "keyPoints": [
+            "Convert percentages to decimals before substitution.",
+            "Monthly compounding uses m = 12.",
+            "The effective rate measures the actual annual increase after compounding."
+          ]
+        },
+        {
+          "heading": "3. Probability rules and diagrams",
+          "body": "For mutually exclusive events, P(A or B)=P(A)+P(B). In general, subtract the overlap: P(A∪B)=P(A)+P(B)−P(A∩B). For independent events, multiply probabilities. For dependent events, update the second probability after the first event. Tree branches show conditional probabilities.",
+          "keyPoints": [
+            "Probability lies between 0 and 1.",
+            "Independent events do not change each other's probabilities.",
+            "Without replacement usually creates dependent events."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "R8 000 is invested at 5% compound interest per year for 2 years. Find the final amount.",
+          "steps": [
+            "Use A=P(1+i)^n.",
+            "A=8 000(1.05)^2.",
+            "A=8 000×1.1025."
+          ],
+          "answer": "R8 820."
+        },
+        {
+          "question": "A bag contains 3 red and 2 blue counters. Two counters are drawn without replacement. Find P(two red).",
+          "steps": [
+            "First red: 3/5.",
+            "After one red, 2 red remain among 4 counters.",
+            "Multiply: (3/5)(2/4)."
+          ],
+          "answer": "3/10."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice and application",
+        "instructions": "Show all working, label diagrams clearly and explain the reasoning behind each conclusion. Use correct units and subject terminology.",
+        "tasks": [
+          "Compare the final value of an investment compounded annually and monthly using the same nominal annual rate.",
+          "Calculate the compound depreciation of a vehicle over three years.",
+          "Draw a tree diagram for two draws without replacement from a bag.",
+          "Use a Venn diagram to explain the overlap term in the addition rule."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-finance-probability-q1",
+            "prompt": "Which statement correctly describes the relevant principle?",
+            "options": [
+              "P(1+i)^n",
+              "P(1−i)^n",
+              "P+i+n",
+              "P(1+i+n)"
+            ]
+          },
+          {
+            "id": "g11-maths-finance-probability-q2",
+            "prompt": "Which statement best explains the process?",
+            "options": [
+              "The annual rate before compounding effects",
+              "The monthly rate only",
+              "The total amount invested",
+              "The final balance"
+            ]
+          },
+          {
+            "id": "g11-maths-finance-probability-q3",
+            "prompt": "Which calculation or relationship is correct?",
+            "options": [
+              "Add the probabilities without overlap",
+              "Multiply the probabilities",
+              "Subtract both probabilities from 1",
+              "Divide the probabilities"
+            ]
+          },
+          {
+            "id": "g11-maths-finance-probability-q4",
+            "prompt": "Which statement is scientifically or mathematically valid?",
+            "options": [
+              "Events that cannot happen",
+              "Events whose outcomes do not affect each other",
+              "Events with equal outcomes",
+              "Events with zero probability"
+            ]
+          },
+          {
+            "id": "g11-maths-finance-probability-q5",
+            "prompt": "Which option best applies the concept?",
+            "options": [
+              "The probabilities are unchanged after the first event",
+              "The first outcome changes the probabilities for the next event",
+              "Both events must occur together",
+              "The events are mutually exclusive"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 Term 3 topic sequence. This original lesson and checkpoint are formative learning material, not an official DBE assessment or past paper.",
+        "IEB": "The supplied IEB planning summary maps these topics to Grade 11 Term 3 but notes that school pacing may differ. The underlying subject content follows CAPS with IEB-specific assessment expectations. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-physics-electromagnetic-induction-circuits",
+      "grade": 11,
+      "term": 3,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "electromagnetic-induction-circuits-electrical-power",
+      "topicTitle": "Electromagnetic induction and electrical circuits",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Describe how a changing magnetic flux can induce an emf.",
+        "Identify factors that increase the magnitude of an induced emf.",
+        "Apply circuit relationships to current, potential difference and resistance.",
+        "Calculate electrical power and energy using appropriate units."
+      ],
+      "prerequisites": [
+        "Magnetic fields around current-carrying conductors",
+        "Potential difference, current and resistance",
+        "Series and parallel circuit rules"
+      ],
+      "sections": [
+        {
+          "heading": "1. Magnetic flux and induced emf",
+          "body": "An emf is induced when the magnetic flux linked with a coil changes. This can occur when a magnet moves relative to a coil, a coil rotates in a magnetic field, or the magnetic field strength changes. A stationary magnet and stationary coil do not produce an induced emf merely because a field is present.",
+          "keyPoints": [
+            "Changing flux is required for induction.",
+            "Faster relative motion generally increases induced emf.",
+            "More turns in the coil can increase induced emf."
+          ]
+        },
+        {
+          "heading": "2. Direction of induced current",
+          "body": "The induced current produces a magnetic field that opposes the change in magnetic flux that caused it. This is Lenz's law. The direction can be reasoned by identifying whether the flux through the coil is increasing or decreasing, then determining the field that opposes that change.",
+          "keyPoints": [
+            "Lenz's law expresses conservation of energy.",
+            "The induced field opposes the change, not necessarily the original field.",
+            "State the change in flux before determining direction."
+          ]
+        },
+        {
+          "heading": "3. Circuit power and energy",
+          "body": "For a resistor, V=IR. Electrical power can be calculated using P=VI, P=I²R or P=V²/R. Electrical energy transferred is E=Pt. Use watts, seconds and joules consistently, or kilowatts and hours for kilowatt-hours.",
+          "keyPoints": [
+            "In series, current is the same through each component.",
+            "In parallel, potential difference is the same across branches.",
+            "1 kWh = 3.6×10⁶ J."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 12 V supply drives a current of 2 A through a device. Find its power.",
+          "steps": [
+            "Use P=VI.",
+            "P=12×2."
+          ],
+          "answer": "24 W."
+        },
+        {
+          "question": "A 60 W lamp operates for 5 hours. Find the energy used in kWh.",
+          "steps": [
+            "Convert 60 W to 0.060 kW.",
+            "E=Pt=0.060×5."
+          ],
+          "answer": "0.30 kWh."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice and application",
+        "instructions": "Show all working, label diagrams clearly and explain the reasoning behind each conclusion. Use correct units and subject terminology.",
+        "tasks": [
+          "Sketch a coil and a bar magnet and label the direction of motion and magnetic field.",
+          "Compare the induced emf when the magnet is moved slowly and quickly.",
+          "Measure current and potential difference in a simple circuit and calculate power.",
+          "Explain why an induced current opposes the change in magnetic flux."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-electromagnetic-induction-circuits-q1",
+            "prompt": "Which statement correctly describes the relevant principle?",
+            "options": [
+              "A changing magnetic flux linked with the coil",
+              "A stationary magnet near a stationary coil",
+              "A coil with no magnetic field",
+              "A wire with no current"
+            ]
+          },
+          {
+            "id": "g11-physics-electromagnetic-induction-circuits-q2",
+            "prompt": "Which statement best explains the process?",
+            "options": [
+              "It always increases the resistance",
+              "It opposes the change in magnetic flux",
+              "It removes the magnetic field",
+              "It makes the coil stationary"
+            ]
+          },
+          {
+            "id": "g11-physics-electromagnetic-induction-circuits-q3",
+            "prompt": "Which calculation or relationship is correct?",
+            "options": [
+              "24 W",
+              "6 W",
+              "12 W",
+              "48 W"
+            ]
+          },
+          {
+            "id": "g11-physics-electromagnetic-induction-circuits-q4",
+            "prompt": "Which statement is scientifically or mathematically valid?",
+            "options": [
+              "0.03 kWh",
+              "3.0 kWh",
+              "0.30 kWh",
+              "30 kWh"
+            ]
+          },
+          {
+            "id": "g11-physics-electromagnetic-induction-circuits-q5",
+            "prompt": "Which option best applies the concept?",
+            "options": [
+              "Potential difference",
+              "Current",
+              "Resistance",
+              "Electrical power"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 Term 3 topic sequence. This original lesson and checkpoint are formative learning material, not an official DBE assessment or past paper.",
+        "IEB": "The supplied IEB planning summary maps these topics to Grade 11 Term 3 but notes that school pacing may differ. The underlying subject content follows CAPS with IEB-specific assessment expectations. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-physics-gas-laws-stoichiometry",
+      "grade": 11,
+      "term": 3,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "ideal-gas-laws-moles-stoichiometry",
+      "topicTitle": "Ideal gas relationships and quantitative chemical calculations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Explain pressure and temperature using the kinetic molecular model.",
+        "Apply the combined gas relationship when the amount of gas is constant.",
+        "Use balanced equations and mole ratios in stoichiometric calculations.",
+        "Calculate limiting reactants and theoretical product amounts in simple reactions."
+      ],
+      "prerequisites": [
+        "Particle model of matter",
+        "Balancing chemical equations",
+        "Mole, molar mass and unit conversions"
+      ],
+      "sections": [
+        {
+          "heading": "1. Gas behaviour and kinetic theory",
+          "body": "Gas pressure results from particles colliding with the walls of a container. Temperature in kelvin is proportional to the average kinetic energy of gas particles. For a fixed amount of gas, changing pressure, volume or temperature changes the other variables.",
+          "keyPoints": [
+            "Convert °C to K using K=°C+273 (or 273.15).",
+            "Use absolute temperature in gas-law calculations.",
+            "Keep units consistent on both sides of an equation."
+          ]
+        },
+        {
+          "heading": "2. Combined gas relationship",
+          "body": "For a fixed amount of gas, P₁V₁/T₁=P₂V₂/T₂. Identify the initial and final states carefully. If one variable is constant, the relationship simplifies, for example Boyle's law at constant temperature: P₁V₁=P₂V₂.",
+          "keyPoints": [
+            "Pressure and volume are inversely related at constant temperature.",
+            "Volume and kelvin temperature are directly related at constant pressure.",
+            "Do not substitute Celsius into gas-law formulae."
+          ]
+        },
+        {
+          "heading": "3. Mole ratios and limiting reactants",
+          "body": "A balanced chemical equation gives the mole ratio between reactants and products. Convert a known mass to moles using n=m/M, use the coefficient ratio, then convert product moles back to mass if required. The limiting reactant is consumed first and determines the maximum product.",
+          "keyPoints": [
+            "Balance the equation before calculating.",
+            "Use coefficients as mole ratios, not mass ratios.",
+            "Compare available moles against the required ratio to identify the limiting reactant."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A gas occupies 2.0 L at 100 kPa. At constant temperature it is compressed to 1.0 L. Find the final pressure.",
+          "steps": [
+            "Use P₁V₁=P₂V₂.",
+            "P₂=(100×2.0)/1.0."
+          ],
+          "answer": "200 kPa."
+        },
+        {
+          "question": "For 2H₂ + O₂ → 2H₂O, how many moles of water form from 3 mol H₂ when oxygen is in excess?",
+          "steps": [
+            "The H₂:H₂O coefficient ratio is 2:2, or 1:1.",
+            "3 mol H₂ therefore forms 3 mol H₂O."
+          ],
+          "answer": "3 mol H₂O."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice and application",
+        "instructions": "Show all working, label diagrams clearly and explain the reasoning behind each conclusion. Use correct units and subject terminology.",
+        "tasks": [
+          "Investigate how the volume of a trapped gas changes as temperature increases at constant pressure.",
+          "Convert three Celsius temperatures to kelvin before using a gas relationship.",
+          "Balance a reaction and identify the mole ratio for each substance.",
+          "Given two reactant quantities, determine which reactant limits product formation."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-gas-laws-stoichiometry-q1",
+            "prompt": "Which statement correctly describes the relevant principle?",
+            "options": [
+              "Celsius",
+              "Kelvin",
+              "Fahrenheit",
+              "Any temperature scale"
+            ]
+          },
+          {
+            "id": "g11-physics-gas-laws-stoichiometry-q2",
+            "prompt": "Which statement best explains the process?",
+            "options": [
+              "P₁V₁=P₂V₂",
+              "P₁/T₁=P₂V₂",
+              "P₁V₂=P₂V₁²",
+              "P₁+V₁=P₂+V₂"
+            ]
+          },
+          {
+            "id": "g11-physics-gas-laws-stoichiometry-q3",
+            "prompt": "Which calculation or relationship is correct?",
+            "options": [
+              "The mass ratio",
+              "The coefficient mole ratio",
+              "The colour of the reactants",
+              "The reaction temperature only"
+            ]
+          },
+          {
+            "id": "g11-physics-gas-laws-stoichiometry-q4",
+            "prompt": "Which statement is scientifically or mathematically valid?",
+            "options": [
+              "The reactant with the largest mass",
+              "The reactant that is consumed first according to the balanced ratio",
+              "The product with the smallest coefficient",
+              "Any reactant in excess"
+            ]
+          },
+          {
+            "id": "g11-physics-gas-laws-stoichiometry-q5",
+            "prompt": "Which option best applies the concept?",
+            "options": [
+              "1 mol",
+              "2 mol",
+              "3 mol",
+              "6 mol"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 Term 3 topic sequence. This original lesson and checkpoint are formative learning material, not an official DBE assessment or past paper.",
+        "IEB": "The supplied IEB planning summary maps these topics to Grade 11 Term 3 but notes that school pacing may differ. The underlying subject content follows CAPS with IEB-specific assessment expectations. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-life-gas-exchange-transport",
+      "grade": 11,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "alveoli-gas-transport-and-respiratory-physiology",
+      "topicTitle": "Gas exchange: respiratory surfaces and transport of gases",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Relate respiratory-surface structure to efficient diffusion.",
+        "Explain ventilation and gas exchange at the alveoli.",
+        "Describe oxygen transport by haemoglobin and carbon dioxide transport in blood.",
+        "Interpret how activity and environmental conditions affect gas exchange."
+      ],
+      "prerequisites": [
+        "Diffusion and concentration gradients",
+        "Human circulatory system",
+        "Cellular respiration"
+      ],
+      "sections": [
+        {
+          "heading": "1. Respiratory surfaces",
+          "body": "An effective respiratory surface has a large surface area, a short diffusion distance, a moist lining and a transport system that maintains concentration gradients. In humans, millions of alveoli provide a large exchange area and are surrounded by capillaries.",
+          "keyPoints": [
+            "Alveolar walls and capillary walls are very thin.",
+            "Ventilation refreshes alveolar air.",
+            "Blood flow maintains gradients between alveolar air and blood."
+          ]
+        },
+        {
+          "heading": "2. Ventilation and alveolar exchange",
+          "body": "During inhalation, the diaphragm contracts and flattens while the rib cage moves up and out. Thoracic volume increases and pressure falls, drawing air into the lungs. Oxygen diffuses into blood and carbon dioxide diffuses into alveoli down their respective gradients.",
+          "keyPoints": [
+            "Ventilation is movement of air; gas exchange is diffusion.",
+            "Oxygen moves from alveoli to blood.",
+            "Carbon dioxide moves from blood to alveoli."
+          ]
+        },
+        {
+          "heading": "3. Transport and changing demand",
+          "body": "Most oxygen is transported bound to haemoglobin in red blood cells. Carbon dioxide is transported mainly as bicarbonate ions, with smaller amounts dissolved in plasma or bound to haemoglobin. During exercise, increased cellular respiration raises oxygen demand and carbon dioxide production.",
+          "keyPoints": [
+            "Haemoglobin binds oxygen reversibly.",
+            "Carbon dioxide transport involves conversion to bicarbonate.",
+            "Ventilation and circulation work together to meet tissue demand."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why alveoli are surrounded by many capillaries.",
+          "steps": [
+            "Capillaries bring deoxygenated blood close to alveolar air.",
+            "Oxygen diffuses into blood while carbon dioxide diffuses into the alveolus.",
+            "Continuous blood flow helps maintain concentration gradients."
+          ],
+          "answer": "The capillary network supports rapid diffusion by maintaining concentration gradients and transporting gases."
+        },
+        {
+          "question": "State two changes during inhalation that cause air to enter the lungs.",
+          "steps": [
+            "The diaphragm contracts and flattens.",
+            "The external intercostal muscles lift the ribs, increasing thoracic volume and lowering pressure."
+          ],
+          "answer": "Thoracic volume increases and intrapulmonary pressure falls below atmospheric pressure."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice and application",
+        "instructions": "Show all working, label diagrams clearly and explain the reasoning behind each conclusion. Use correct units and subject terminology.",
+        "tasks": [
+          "Draw and label an alveolus with its capillary network and diffusion arrows.",
+          "Compare inhalation and exhalation using diaphragm position, thoracic volume and pressure.",
+          "Explain the role of haemoglobin in oxygen transport.",
+          "Use a simple activity/rest comparison to explain why ventilation rate changes."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-gas-exchange-transport-q1",
+            "prompt": "Which statement correctly describes the relevant principle?",
+            "options": [
+              "Trachea",
+              "Bronchi",
+              "Alveoli",
+              "Diaphragm"
+            ]
+          },
+          {
+            "id": "g11-life-gas-exchange-transport-q2",
+            "prompt": "Which statement best explains the process?",
+            "options": [
+              "Oxygen diffuses from blood into alveolar air",
+              "Oxygen diffuses from alveolar air into blood",
+              "Both gases move only by active transport",
+              "Carbon dioxide diffuses from alveoli into blood"
+            ]
+          },
+          {
+            "id": "g11-life-gas-exchange-transport-q3",
+            "prompt": "Which calculation or relationship is correct?",
+            "options": [
+              "Most oxygen is transported bound to haemoglobin",
+              "All oxygen is dissolved in plasma",
+              "Oxygen is transported in platelets",
+              "Oxygen is converted to glucose in red cells"
+            ]
+          },
+          {
+            "id": "g11-life-gas-exchange-transport-q4",
+            "prompt": "Which statement is scientifically or mathematically valid?",
+            "options": [
+              "The diaphragm contracts and flattens",
+              "The diaphragm relaxes and domes upward",
+              "Thoracic volume decreases",
+              "The ribs move down and inward"
+            ]
+          },
+          {
+            "id": "g11-life-gas-exchange-transport-q5",
+            "prompt": "Which option best applies the concept?",
+            "options": [
+              "The alveoli have thick dry walls",
+              "A large surface area and short diffusion distance",
+              "No blood supply",
+              "No concentration gradient"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 Term 3 topic sequence. This original lesson and checkpoint are formative learning material, not an official DBE assessment or past paper.",
+        "IEB": "The supplied IEB planning summary maps these topics to Grade 11 Term 3 but notes that school pacing may differ. The underlying subject content follows CAPS with IEB-specific assessment expectations. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-life-kidney-population-data",
+      "grade": 11,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "nephron-homeostasis-population-sampling",
+      "topicTitle": "Kidney function, water balance and population investigations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Describe filtration, selective reabsorption and secretion in a nephron.",
+        "Explain how ADH contributes to water balance.",
+        "Calculate population density and interpret population growth patterns.",
+        "Evaluate sampling methods and the reliability of ecological data."
+      ],
+      "prerequisites": [
+        "Cell structure and transport across membranes",
+        "Human excretory system overview",
+        "Ratios, percentages and graph interpretation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Nephron processes",
+          "body": "Blood enters the glomerulus under pressure. Small molecules and water are filtered into Bowman's capsule, while blood cells and most plasma proteins remain in the blood. Selective reabsorption returns useful substances such as glucose, amino acids, salts and water to the blood. Tubular secretion transfers selected substances from blood into the tubule.",
+          "keyPoints": [
+            "Ultrafiltration occurs at the glomerulus.",
+            "Selective reabsorption recovers useful substances.",
+            "Urine contains metabolic wastes and variable amounts of water and salts."
+          ]
+        },
+        {
+          "heading": "2. Water balance and ADH",
+          "body": "When blood water potential falls, the hypothalamus stimulates release of ADH from the posterior pituitary. ADH increases the permeability of collecting ducts to water, so more water is reabsorbed and a smaller volume of concentrated urine is produced. When blood is more dilute, less ADH is released.",
+          "keyPoints": [
+            "ADH increases water reabsorption.",
+            "More ADH generally produces less concentrated? No: more concentrated urine.",
+            "Negative feedback helps restore internal balance."
+          ]
+        },
+        {
+          "heading": "3. Population size and sampling",
+          "body": "Population size changes through births, deaths, immigration and emigration. Density is individuals divided by area or volume. Quadrats estimate abundance of stationary organisms; transects examine distribution along an environmental gradient. Mark-recapture can estimate mobile animal populations when its assumptions are met.",
+          "keyPoints": [
+            "Density = number of individuals ÷ area or volume.",
+            "Use random quadrat placement to reduce sampling bias.",
+            "Mark-recapture assumes marks are retained and marked individuals mix back into the population."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A study counts 84 plants in 12 m². Calculate population density.",
+          "steps": [
+            "Density = number ÷ area.",
+            "84 ÷ 12 = 7."
+          ],
+          "answer": "7 plants per m²."
+        },
+        {
+          "question": "Describe the effect of increased ADH on urine.",
+          "steps": [
+            "ADH makes collecting ducts more permeable to water.",
+            "More water is reabsorbed into the blood.",
+            "Less water remains in the filtrate."
+          ],
+          "answer": "Urine volume decreases and urine becomes more concentrated."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice and application",
+        "instructions": "Show all working, label diagrams clearly and explain the reasoning behind each conclusion. Use correct units and subject terminology.",
+        "tasks": [
+          "Label a nephron and annotate where filtration and reabsorption occur.",
+          "Create a flow diagram showing the negative-feedback response to dehydration.",
+          "Calculate population density from a sample dataset.",
+          "Identify two limitations of quadrat sampling and suggest improvements."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-kidney-population-data-q1",
+            "prompt": "Which statement correctly describes the relevant principle?",
+            "options": [
+              "The alveolus",
+              "The nephron",
+              "The neuron",
+              "The villus"
+            ]
+          },
+          {
+            "id": "g11-life-kidney-population-data-q2",
+            "prompt": "Which statement best explains the process?",
+            "options": [
+              "It decreases water reabsorption",
+              "It increases water reabsorption in collecting ducts",
+              "It stops filtration completely",
+              "It increases glucose secretion"
+            ]
+          },
+          {
+            "id": "g11-life-kidney-population-data-q3",
+            "prompt": "Which calculation or relationship is correct?",
+            "options": [
+              "7 plants per m²",
+              "12 plants per m²",
+              "84 plants per m²",
+              "96 plants per m²"
+            ]
+          },
+          {
+            "id": "g11-life-kidney-population-data-q4",
+            "prompt": "Which statement is scientifically or mathematically valid?",
+            "options": [
+              "More dilute and greater in volume",
+              "More concentrated and smaller in volume",
+              "Unchanged in all conditions",
+              "Completely free of salts"
+            ]
+          },
+          {
+            "id": "g11-life-kidney-population-data-q5",
+            "prompt": "Which option best applies the concept?",
+            "options": [
+              "Random quadrat placement",
+              "Using many quadrats",
+              "Placing every quadrat only in the richest patch",
+              "Recording area and sample size"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 Term 3 topic sequence. This original lesson and checkpoint are formative learning material, not an official DBE assessment or past paper.",
+        "IEB": "The supplied IEB planning summary maps these topics to Grade 11 Term 3 but notes that school pacing may differ. The underlying subject content follows CAPS with IEB-specific assessment expectations. This original checkpoint is formative practice, not an IEB examination paper."
       }
     }
   ]
