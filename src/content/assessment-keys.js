@@ -755,4 +755,64 @@ export const assessmentKeys = {
       "g11-physics-motion-gravitation-force-systems-q5": 0
     }
   }
+  "g11-maths-functions-transformations-gradient": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "functions-transformations-and-gradient",
+    "answers": {
+      "g11-maths-functions-transformations-gradient-q1": 1,
+      "g11-maths-functions-transformations-gradient-q2": 2,
+      "g11-maths-functions-transformations-gradient-q3": 0,
+      "g11-maths-functions-transformations-gradient-q4": 1,
+      "g11-maths-functions-transformations-gradient-q5": 1
+    }
+  },
+  "g11-maths-trigonometry-identities-equations": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "trigonometric-reduction-identities-and-equations",
+    "answers": {
+      "g11-maths-trigonometry-identities-equations-q1": 1,
+      "g11-maths-trigonometry-identities-equations-q2": 1,
+      "g11-maths-trigonometry-identities-equations-q3": 1,
+      "g11-maths-trigonometry-identities-equations-q4": 2,
+      "g11-maths-trigonometry-identities-equations-q5": 1
+    }
+  },
+  "g11-physics-optics-diffraction-electrostatics": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "optics-diffraction-and-electrostatic-fields",
+    "answers": {
+      "g11-physics-optics-diffraction-electrostatics-q1": 1,
+      "g11-physics-optics-diffraction-electrostatics-q2": 1,
+      "g11-physics-optics-diffraction-electrostatics-q3": 1,
+      "g11-physics-optics-diffraction-electrostatics-q4": 1,
+      "g11-physics-optics-diffraction-electrostatics-q5": 3
+    }
+  },
+  "g11-chemistry-intermolecular-forces-states": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "intermolecular-forces-and-states-of-matter",
+    "answers": {
+      "g11-chemistry-intermolecular-forces-states-q1": 1,
+      "g11-chemistry-intermolecular-forces-states-q2": 1,
+      "g11-chemistry-intermolecular-forces-states-q3": 1,
+      "g11-chemistry-intermolecular-forces-states-q4": 2,
+      "g11-chemistry-intermolecular-forces-states-q5": 1
+    }
+  },
+  "g11-life-photosynthesis-respiration-nutrition": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "photosynthesis-cellular-respiration-and-animal-nutrition",
+    "answers": {
+      "g11-life-photosynthesis-respiration-nutrition-q1": 1,
+      "g11-life-photosynthesis-respiration-nutrition-q2": 0,
+      "g11-life-photosynthesis-respiration-nutrition-q3": 1,
+      "g11-life-photosynthesis-respiration-nutrition-q4": 1,
+      "g11-life-photosynthesis-respiration-nutrition-q5": 2
+    }
+  }
 };
