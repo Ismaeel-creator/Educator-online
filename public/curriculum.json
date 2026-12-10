@@ -1,0 +1,2565 @@
+{
+  "version": "2026",
+  "title": "AfterSchool 365 Curriculum Library",
+  "sourceNotes": {
+    "CAPS": "Topic sequence is based on the supplied 2026 CAPS syllabus summary. Confirm official DBE CAPS documents and Annual Teaching Plans before final assessment mapping.",
+    "IEB": "IEB uses the South African CAPS curriculum foundation with IEB-specific assessment requirements. Term allocations shown for IEB are teaching-plan guidance where the supplied document describes them as suggested, not a universal school timetable."
+  },
+  "subjects": {
+    "MATHEMATICS": "Mathematics",
+    "PHYSICAL_SCIENCES": "Physical Sciences",
+    "LIFE_SCIENCES": "Life Sciences"
+  },
+  "pathways": {
+    "CAPS": {
+      "MATHEMATICS": {
+        "10": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Number patterns",
+                  "subtopics": [
+                    "Linear patterns",
+                    "constant differences",
+                    "general terms"
+                  ]
+                },
+                {
+                  "title": "Equations and inequalities",
+                  "subtopics": [
+                    "Linear and quadratic equations",
+                    "factorisation",
+                    "simultaneous linear equations",
+                    "literal equations",
+                    "word problems",
+                    "linear inequalities"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Sine, cosine and tangent",
+                    "angles from 0° to 360°",
+                    "reciprocal ratios",
+                    "special angles",
+                    "right-angled triangle problems",
+                    "simple trigonometric equations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Functions",
+                  "subtopics": [
+                    "Input and output variables",
+                    "tables",
+                    "graphs",
+                    "equations",
+                    "verbal descriptions",
+                    "linear, quadratic, hyperbolic and exponential graphs",
+                    "intercepts",
+                    "turning points",
+                    "asymptotes",
+                    "transformations"
+                  ]
+                },
+                {
+                  "title": "Trigonometric functions",
+                  "subtopics": [
+                    "Sine, cosine and tangent graphs"
+                  ]
+                },
+                {
+                  "title": "Euclidean geometry",
+                  "subtopics": [
+                    "Parallel lines",
+                    "triangles",
+                    "quadrilaterals",
+                    "geometric proofs",
+                    "mid-year examination"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Analytical geometry",
+                  "subtopics": [
+                    "Cartesian coordinates",
+                    "distance",
+                    "gradient",
+                    "midpoint",
+                    "parallel and perpendicular lines"
+                  ]
+                },
+                {
+                  "title": "Finance and growth",
+                  "subtopics": [
+                    "Simple and compound interest",
+                    "hire purchase",
+                    "inflation",
+                    "population growth",
+                    "exchange rates"
+                  ]
+                },
+                {
+                  "title": "Statistics",
+                  "subtopics": [
+                    "Grouped and ungrouped data",
+                    "measures of central tendency",
+                    "quartiles",
+                    "percentiles"
+                  ]
+                },
+                {
+                  "title": "Trigonometry and geometry",
+                  "subtopics": [
+                    "Two-dimensional trigonometric problems",
+                    "geometric properties and proof"
+                  ]
+                },
+                {
+                  "title": "Measurement",
+                  "subtopics": [
+                    "Surface area and volume of prisms, cylinders, spheres, pyramids and cones"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Probability",
+                  "subtopics": [
+                    "Sample spaces",
+                    "probability of events",
+                    "basic probability calculations"
+                  ]
+                },
+                {
+                  "title": "Revision and examination",
+                  "subtopics": [
+                    "Revision of the year's work",
+                    "end-of-year examination"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "11": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Exponents and surds",
+                  "subtopics": [
+                    "Laws of exponents",
+                    "rational exponents",
+                    "simplifying surds"
+                  ]
+                },
+                {
+                  "title": "Equations and inequalities",
+                  "subtopics": [
+                    "Completing the square",
+                    "quadratic formula",
+                    "quadratic inequalities",
+                    "simultaneous linear and quadratic equations",
+                    "nature of roots"
+                  ]
+                },
+                {
+                  "title": "Number patterns",
+                  "subtopics": [
+                    "Quadratic patterns",
+                    "constant second differences",
+                    "general terms"
+                  ]
+                },
+                {
+                  "title": "Analytical geometry",
+                  "subtopics": [
+                    "Straight-line equations",
+                    "gradient",
+                    "distance",
+                    "midpoint",
+                    "relationships between lines"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Functions",
+                  "subtopics": [
+                    "Transformations of quadratic, hyperbolic and exponential functions",
+                    "domain and range",
+                    "average gradient",
+                    "gradient at a point"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Reduction formulae",
+                    "trigonometric graphs",
+                    "identities",
+                    "equations",
+                    "mid-year examination"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Measurement",
+                  "subtopics": [
+                    "Applications of measurement"
+                  ]
+                },
+                {
+                  "title": "Euclidean geometry",
+                  "subtopics": [
+                    "Circle theorems",
+                    "tangents",
+                    "chords",
+                    "cyclic quadrilaterals",
+                    "geometric proofs"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Sine rule",
+                    "cosine rule",
+                    "area rule",
+                    "two-dimensional applications"
+                  ]
+                },
+                {
+                  "title": "Finance, growth and decay",
+                  "subtopics": [
+                    "Depreciation",
+                    "compound decay",
+                    "effective and nominal interest rates"
+                  ]
+                },
+                {
+                  "title": "Probability",
+                  "subtopics": [
+                    "Dependent and independent events",
+                    "addition and multiplication rules",
+                    "Venn diagrams",
+                    "tree diagrams"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Statistics",
+                  "subtopics": [
+                    "Histograms",
+                    "frequency polygons",
+                    "ogives",
+                    "variance",
+                    "standard deviation",
+                    "symmetric and skewed distributions",
+                    "outliers"
+                  ]
+                },
+                {
+                  "title": "Revision and examination",
+                  "subtopics": [
+                    "Revision",
+                    "end-of-year examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "12": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Number patterns, sequences and series",
+                  "subtopics": [
+                    "Arithmetic and geometric sequences",
+                    "arithmetic and geometric series",
+                    "sigma notation",
+                    "finite series",
+                    "infinite geometric series"
+                  ]
+                },
+                {
+                  "title": "Functions and inverse functions",
+                  "subtopics": [
+                    "Formal function definitions",
+                    "domain and range",
+                    "inverse functions",
+                    "restricted domains",
+                    "graph transformations"
+                  ]
+                },
+                {
+                  "title": "Exponential and logarithmic functions",
+                  "subtopics": [
+                    "Exponential laws",
+                    "logarithmic definitions",
+                    "graphs",
+                    "logarithmic laws"
+                  ]
+                },
+                {
+                  "title": "Finance, growth and decay",
+                  "subtopics": [
+                    "Present and future value",
+                    "annuities",
+                    "bond repayments",
+                    "loans",
+                    "investment comparisons"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Compound-angle identities",
+                    "double-angle identities",
+                    "trigonometric equations and proofs"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Two- and three-dimensional trigonometry"
+                  ]
+                },
+                {
+                  "title": "Differential calculus",
+                  "subtopics": [
+                    "Limits",
+                    "derivative from first principles",
+                    "derivatives of polynomial and prescribed functions",
+                    "differentiation rules",
+                    "gradients of tangents",
+                    "increasing and decreasing functions",
+                    "turning points",
+                    "optimisation"
+                  ]
+                },
+                {
+                  "title": "Analytical geometry",
+                  "subtopics": [
+                    "Equations of circles",
+                    "tangents to circles",
+                    "centre and radius",
+                    "coordinate geometry",
+                    "mid-year examination"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Euclidean geometry",
+                  "subtopics": [
+                    "Similarity",
+                    "proportionality",
+                    "midpoint theorem",
+                    "Pythagorean theorem proofs"
+                  ]
+                },
+                {
+                  "title": "Statistics",
+                  "subtopics": [
+                    "Regression",
+                    "correlation",
+                    "scatter plots",
+                    "interpretation of data"
+                  ]
+                },
+                {
+                  "title": "Counting and probability",
+                  "subtopics": [
+                    "Fundamental counting principle",
+                    "Venn diagrams",
+                    "tree diagrams",
+                    "contingency tables",
+                    "dependent and independent events",
+                    "probability calculations",
+                    "trial examinations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Final NSC preparation",
+                  "subtopics": [
+                    "Comprehensive revision of Grades 10–12 examinable content",
+                    "Paper 1 and Paper 2 preparation",
+                    "examination techniques",
+                    "final NSC examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        }
+      },
+      "PHYSICAL_SCIENCES": {
+        "10": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Physics: waves, sound and light",
+                  "subtopics": [
+                    "Transverse pulses",
+                    "superposition",
+                    "wavelength",
+                    "frequency",
+                    "amplitude",
+                    "period",
+                    "wave speed",
+                    "longitudinal waves",
+                    "sound",
+                    "pitch",
+                    "loudness",
+                    "echoes",
+                    "ultrasound",
+                    "electromagnetic spectrum",
+                    "photon energy"
+                  ]
+                },
+                {
+                  "title": "Physics: electrostatics",
+                  "subtopics": [
+                    "Positive and negative charges",
+                    "attraction and repulsion"
+                  ]
+                },
+                {
+                  "title": "Chemistry: matter and states",
+                  "subtopics": [
+                    "Classification of matter",
+                    "homogeneous and heterogeneous mixtures",
+                    "elements and compounds",
+                    "metals and non-metals",
+                    "conductors and insulators",
+                    "states of matter",
+                    "kinetic molecular theory"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Physics: magnetism and circuits",
+                  "subtopics": [
+                    "Permanent magnets",
+                    "magnetic poles",
+                    "magnetic field lines",
+                    "Earth's magnetic field",
+                    "conservation and quantisation of charge",
+                    "polarisation",
+                    "current",
+                    "potential difference",
+                    "electromotive force",
+                    "resistance",
+                    "parallel resistors",
+                    "ammeters and voltmeters"
+                  ]
+                },
+                {
+                  "title": "Chemistry: atomic structure",
+                  "subtopics": [
+                    "Atomic models",
+                    "protons",
+                    "neutrons",
+                    "electrons",
+                    "atomic number",
+                    "mass number",
+                    "isotopes",
+                    "electron arrangement",
+                    "energy quantisation",
+                    "periodic table",
+                    "groups and periods"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Physics: motion and energy",
+                  "subtopics": [
+                    "Scalars and vectors",
+                    "position and displacement",
+                    "distance",
+                    "average speed and velocity",
+                    "acceleration",
+                    "motion graphs",
+                    "equations of motion",
+                    "gravitational potential energy",
+                    "kinetic energy",
+                    "conservation of mechanical energy"
+                  ]
+                },
+                {
+                  "title": "Chemistry: bonding and chemical change",
+                  "subtopics": [
+                    "Ionic, covalent and metallic bonding",
+                    "molecular and ionic substances",
+                    "physical and chemical changes",
+                    "conservation of atoms and mass",
+                    "chemical equations",
+                    "balancing equations",
+                    "introductory quantitative calculations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Quantitative chemistry and hydrosphere",
+                  "subtopics": [
+                    "Mole concept",
+                    "introductory mole calculations",
+                    "hydrosphere",
+                    "water as a resource",
+                    "practical work revision",
+                    "consolidation and examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "11": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Physics: vectors and Newton's laws",
+                  "subtopics": [
+                    "Vectors in two dimensions",
+                    "resultant vectors",
+                    "vector components",
+                    "Newton's first, second and third laws",
+                    "universal gravitation",
+                    "weight",
+                    "normal force",
+                    "friction",
+                    "tension",
+                    "applied force",
+                    "free-body diagrams",
+                    "equilibrium"
+                  ]
+                },
+                {
+                  "title": "Chemistry: molecular structure",
+                  "subtopics": [
+                    "Chemical bonds",
+                    "Lewis structures",
+                    "molecular shapes",
+                    "electronegativity",
+                    "bond polarity",
+                    "bond energy",
+                    "bond length"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Physics: forces, optics and fields",
+                  "subtopics": [
+                    "Applications of Newton's laws",
+                    "inclined planes",
+                    "connected objects",
+                    "geometrical optics",
+                    "refraction",
+                    "Snell's law",
+                    "critical angle",
+                    "total internal reflection",
+                    "wavefronts",
+                    "diffraction",
+                    "Coulomb's law",
+                    "electric fields"
+                  ]
+                },
+                {
+                  "title": "Chemistry: intermolecular forces",
+                  "subtopics": [
+                    "London forces",
+                    "dipole–dipole forces",
+                    "hydrogen bonding",
+                    "boiling point",
+                    "states of matter",
+                    "density",
+                    "kinetic energy and temperature"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Physics: electromagnetism and circuits",
+                  "subtopics": [
+                    "Magnetic fields around current-carrying conductors",
+                    "electromagnetism",
+                    "Faraday's law",
+                    "electric circuits",
+                    "electrical energy",
+                    "electrical power"
+                  ]
+                },
+                {
+                  "title": "Chemistry: gases and chemical energy",
+                  "subtopics": [
+                    "Ideal gases",
+                    "kinetic theory",
+                    "Boyle's law",
+                    "Charles's law",
+                    "pressure–temperature relationship",
+                    "general gas equation",
+                    "exothermic and endothermic reactions",
+                    "activation energy",
+                    "reaction energy profiles",
+                    "stoichiometry",
+                    "mole calculations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Consolidation and examination",
+                  "subtopics": [
+                    "Revision of vectors, Newton's laws, electrostatics, circuits, optics, electromagnetism, molecular structure, intermolecular forces, ideal gases, energy and stoichiometry",
+                    "end-of-year examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "12": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Physics: momentum, projectiles and energy",
+                  "subtopics": [
+                    "Momentum",
+                    "Newton's second law in momentum form",
+                    "conservation of momentum",
+                    "elastic and inelastic collisions",
+                    "impulse",
+                    "vertical projectile motion",
+                    "equations of motion",
+                    "motion graphs",
+                    "work",
+                    "work-energy theorem",
+                    "conservation of energy with non-conservative forces",
+                    "power"
+                  ]
+                },
+                {
+                  "title": "Chemistry: organic chemistry",
+                  "subtopics": [
+                    "Carbon compounds",
+                    "hydrocarbons",
+                    "alkanes and alkenes",
+                    "functional groups",
+                    "saturated and unsaturated compounds",
+                    "structural isomers",
+                    "nomenclature",
+                    "physical properties",
+                    "substitution, addition and elimination",
+                    "polymers and plastics"
+                  ]
+                },
+                {
+                  "title": "Additional physics",
+                  "subtopics": [
+                    "Photoelectric effect",
+                    "emission and absorption spectra",
+                    "energy levels",
+                    "photons"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Physics: Doppler effect and electrodynamics",
+                  "subtopics": [
+                    "Doppler effect",
+                    "sound and ultrasound",
+                    "red shift",
+                    "electric circuits",
+                    "internal resistance",
+                    "series and parallel networks",
+                    "electric motors",
+                    "generators",
+                    "alternating current"
+                  ]
+                },
+                {
+                  "title": "Chemistry: reaction systems",
+                  "subtopics": [
+                    "Reaction rates",
+                    "factors affecting reaction rates",
+                    "collision theory",
+                    "chemical equilibrium",
+                    "dynamic equilibrium",
+                    "Le Chatelier's principle",
+                    "equilibrium constants",
+                    "acids and bases",
+                    "strong and weak acids and bases",
+                    "pH",
+                    "titrations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Physics consolidation",
+                  "subtopics": [
+                    "Momentum and impulse",
+                    "projectile motion",
+                    "work, energy and power",
+                    "Doppler effect",
+                    "internal resistance",
+                    "circuits",
+                    "electrodynamics",
+                    "selected Grade 11 Newton's laws and electrostatics"
+                  ]
+                },
+                {
+                  "title": "Chemistry consolidation",
+                  "subtopics": [
+                    "Organic chemistry",
+                    "polymers",
+                    "reaction rates",
+                    "equilibrium",
+                    "acids and bases",
+                    "selected Grade 10 chemical equations",
+                    "Grade 11 intermolecular forces",
+                    "stoichiometry",
+                    "energy changes"
+                  ]
+                },
+                {
+                  "title": "Examination preparation",
+                  "subtopics": [
+                    "Trial examinations",
+                    "structured calculations",
+                    "multiple-choice questions",
+                    "scientific explanations",
+                    "practical investigations",
+                    "experimental-data questions"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "NSC examination preparation",
+                  "subtopics": [
+                    "Physics Paper 1",
+                    "Chemistry Paper 2",
+                    "final revision",
+                    "practical work and examination preparation"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        }
+      },
+      "LIFE_SCIENCES": {
+        "10": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Orientation and scientific skills",
+                  "subtopics": [
+                    "Scientific method",
+                    "investigations",
+                    "scientific skills",
+                    "graphs",
+                    "tables",
+                    "calculations",
+                    "percentages",
+                    "variables",
+                    "reliability",
+                    "validity",
+                    "microscopy",
+                    "magnification"
+                  ]
+                },
+                {
+                  "title": "Chemistry of Life",
+                  "subtopics": [
+                    "Organic and inorganic compounds",
+                    "carbohydrates",
+                    "proteins",
+                    "lipids",
+                    "nucleic acids",
+                    "vitamins",
+                    "minerals",
+                    "water",
+                    "enzymes",
+                    "effects of temperature and pH",
+                    "food tests"
+                  ]
+                },
+                {
+                  "title": "Cells: Basic Unit of Life",
+                  "subtopics": [
+                    "Plant and animal cells",
+                    "organelles",
+                    "prokaryotic and eukaryotic cells",
+                    "cell membrane",
+                    "diffusion",
+                    "osmosis",
+                    "active transport",
+                    "microscopy"
+                  ]
+                },
+                {
+                  "title": "Cell division: mitosis",
+                  "subtopics": [
+                    "Chromosomes",
+                    "chromatids",
+                    "cell cycle",
+                    "stages of mitosis",
+                    "cytokinesis",
+                    "growth and repair",
+                    "cancer"
+                  ]
+                },
+                {
+                  "title": "Plant tissues and organs",
+                  "subtopics": [
+                    "Meristematic and permanent tissues",
+                    "epidermis",
+                    "parenchyma",
+                    "collenchyma",
+                    "sclerenchyma",
+                    "xylem",
+                    "phloem",
+                    "root and stem anatomy",
+                    "leaf structure"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Support and transport in plants",
+                  "subtopics": [
+                    "Transpiration",
+                    "factors affecting transpiration",
+                    "water uptake",
+                    "xylem",
+                    "translocation through phloem"
+                  ]
+                },
+                {
+                  "title": "Animal tissues",
+                  "subtopics": [
+                    "Epithelial",
+                    "connective",
+                    "muscle",
+                    "nervous tissue",
+                    "structure and function"
+                  ]
+                },
+                {
+                  "title": "Support systems in animals",
+                  "subtopics": [
+                    "Human skeleton",
+                    "axial and appendicular skeleton",
+                    "bone structure",
+                    "support",
+                    "protection",
+                    "movement"
+                  ]
+                },
+                {
+                  "title": "Transport systems in animals",
+                  "subtopics": [
+                    "Blood and blood components",
+                    "heart",
+                    "cardiac cycle",
+                    "pulmonary and systemic circulation",
+                    "arteries",
+                    "veins",
+                    "capillaries",
+                    "double and closed circulation"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "History of Life on Earth",
+                  "subtopics": [
+                    "Geological timescale",
+                    "geological eras",
+                    "Cambrian explosion",
+                    "fossil formation",
+                    "relative and radiometric dating",
+                    "mass extinctions",
+                    "climate and atmospheric change",
+                    "biogeography"
+                  ]
+                },
+                {
+                  "title": "Biosphere to ecosystems",
+                  "subtopics": [
+                    "Biosphere",
+                    "atmosphere",
+                    "hydrosphere",
+                    "lithosphere",
+                    "South African biomes",
+                    "biotic and abiotic factors",
+                    "producers",
+                    "consumers",
+                    "decomposers",
+                    "food chains",
+                    "food webs",
+                    "energy flow",
+                    "trophic levels",
+                    "ecological pyramids",
+                    "water, carbon, oxygen and nitrogen cycles"
+                  ]
+                },
+                {
+                  "title": "Biodiversity and classification",
+                  "subtopics": [
+                    "History of classification",
+                    "five kingdoms",
+                    "species concept",
+                    "binomial naming",
+                    "bacteria",
+                    "protists",
+                    "fungi",
+                    "plants",
+                    "animals",
+                    "prokaryotes and eukaryotes"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Consolidation and examination",
+                  "subtopics": [
+                    "Revision of Grade 10 topics",
+                    "practical and scientific-skills revision",
+                    "examination preparation"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "11": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Biodiversity and classification",
+                  "subtopics": [
+                    "Viruses",
+                    "bacteria",
+                    "Protista",
+                    "fungi",
+                    "microorganisms",
+                    "plant diversity",
+                    "bryophytes",
+                    "pteridophytes",
+                    "gymnosperms",
+                    "angiosperms",
+                    "animal classification",
+                    "animal phyla",
+                    "body plans",
+                    "symmetry",
+                    "tissue layers",
+                    "coelom",
+                    "blood systems"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Photosynthesis",
+                  "subtopics": [
+                    "Importance of photosynthesis",
+                    "chloroplast structure",
+                    "raw materials and products",
+                    "light and dark phases at prescribed level",
+                    "factors affecting rate",
+                    "light intensity",
+                    "carbon dioxide",
+                    "temperature",
+                    "ATP"
+                  ]
+                },
+                {
+                  "title": "Cellular respiration",
+                  "subtopics": [
+                    "Aerobic respiration",
+                    "anaerobic respiration",
+                    "energy release",
+                    "ATP",
+                    "comparison with photosynthesis"
+                  ]
+                },
+                {
+                  "title": "Animal nutrition",
+                  "subtopics": [
+                    "Nutrients",
+                    "balanced diets",
+                    "digestive system",
+                    "mechanical and chemical digestion",
+                    "digestive enzymes",
+                    "absorption",
+                    "assimilation",
+                    "egestion",
+                    "liver and blood supply"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Gaseous exchange",
+                  "subtopics": [
+                    "Breathing",
+                    "cellular respiration",
+                    "gas exchange",
+                    "efficient exchange surfaces",
+                    "human respiratory system",
+                    "alveoli",
+                    "breathing mechanism",
+                    "oxygen and carbon dioxide transport",
+                    "altitude and exercise"
+                  ]
+                },
+                {
+                  "title": "Excretion in humans",
+                  "subtopics": [
+                    "Excretion and homeostasis",
+                    "urinary system",
+                    "kidneys",
+                    "nephron",
+                    "urine formation",
+                    "water and salt balance",
+                    "ADH",
+                    "aldosterone"
+                  ]
+                },
+                {
+                  "title": "Population ecology",
+                  "subtopics": [
+                    "Population size and density",
+                    "growth",
+                    "birth and death rates",
+                    "immigration",
+                    "emigration",
+                    "sampling",
+                    "quadrats",
+                    "mark-recapture",
+                    "carrying capacity",
+                    "growth curves",
+                    "organism interactions"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Human impact on the environment",
+                  "subtopics": [
+                    "Carbon footprint",
+                    "greenhouse effect",
+                    "global warming",
+                    "methane",
+                    "ozone depletion",
+                    "deforestation",
+                    "drought",
+                    "desertification",
+                    "water availability",
+                    "dams",
+                    "wetlands",
+                    "aquifers",
+                    "water pollution",
+                    "eutrophication",
+                    "food security",
+                    "soil degradation",
+                    "biodiversity loss",
+                    "conservation",
+                    "waste management",
+                    "recycling"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "12": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "DNA: the code of life",
+                  "subtopics": [
+                    "DNA structure",
+                    "nucleotides",
+                    "nitrogenous bases",
+                    "DNA replication",
+                    "DNA profiling",
+                    "RNA",
+                    "transcription",
+                    "translation",
+                    "protein synthesis",
+                    "genes and proteins"
+                  ]
+                },
+                {
+                  "title": "Meiosis",
+                  "subtopics": [
+                    "Chromosomes",
+                    "chromatin",
+                    "stages of meiosis",
+                    "haploid cells",
+                    "crossing-over",
+                    "genetic variation",
+                    "non-disjunction",
+                    "Down syndrome",
+                    "comparison with mitosis"
+                  ]
+                },
+                {
+                  "title": "Reproduction in vertebrates",
+                  "subtopics": [
+                    "External and internal fertilisation",
+                    "ovipary",
+                    "ovovivipary",
+                    "vivipary",
+                    "amniotic eggs",
+                    "precocial and altricial development",
+                    "parental care",
+                    "reproductive strategies"
+                  ]
+                },
+                {
+                  "title": "Human reproduction",
+                  "subtopics": [
+                    "Male and female reproductive systems",
+                    "puberty",
+                    "spermatogenesis",
+                    "oogenesis",
+                    "menstrual cycle",
+                    "hormonal control",
+                    "fertilisation",
+                    "implantation",
+                    "gestation",
+                    "placenta",
+                    "foetal development"
+                  ]
+                },
+                {
+                  "title": "Genetics and inheritance",
+                  "subtopics": [
+                    "Chromosomes",
+                    "genes",
+                    "alleles",
+                    "dominant and recessive characteristics",
+                    "genetic crosses",
+                    "monohybrid and dihybrid crosses",
+                    "Mendel's principles",
+                    "genotypes",
+                    "phenotypes"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Genetics and inheritance: extension",
+                  "subtopics": [
+                    "Pedigree diagrams",
+                    "mutations",
+                    "gene and chromosomal mutations",
+                    "haemophilia",
+                    "colour blindness",
+                    "genetic engineering",
+                    "GMOs",
+                    "cloning",
+                    "stem-cell research",
+                    "paternity testing",
+                    "DNA profiles"
+                  ]
+                },
+                {
+                  "title": "Responding to the environment: humans",
+                  "subtopics": [
+                    "Nervous system",
+                    "central and peripheral nervous systems",
+                    "brain",
+                    "spinal cord",
+                    "neurons",
+                    "reflex arcs",
+                    "eye",
+                    "accommodation",
+                    "pupillary mechanism",
+                    "visual defects",
+                    "ear",
+                    "hearing",
+                    "balance"
+                  ]
+                },
+                {
+                  "title": "Endocrine system and homeostasis",
+                  "subtopics": [
+                    "Endocrine and exocrine glands",
+                    "hormones",
+                    "pituitary",
+                    "thyroid",
+                    "adrenal glands",
+                    "pancreas",
+                    "reproductive glands",
+                    "negative feedback",
+                    "blood glucose",
+                    "thyroxin",
+                    "water and salt balance",
+                    "thermoregulation",
+                    "skin"
+                  ]
+                },
+                {
+                  "title": "Responding to the environment: plants",
+                  "subtopics": [
+                    "Plant hormones",
+                    "auxins",
+                    "gibberellins",
+                    "abscisic acid",
+                    "phototropism",
+                    "geotropism",
+                    "plant defence",
+                    "weed control"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Evolution",
+                  "subtopics": [
+                    "Evolutionary evidence",
+                    "fossils",
+                    "biogeography",
+                    "homologous structures",
+                    "variation",
+                    "natural selection",
+                    "Lamarckism",
+                    "Darwinism",
+                    "punctuated equilibrium",
+                    "artificial selection",
+                    "speciation",
+                    "reproductive isolation",
+                    "resistance",
+                    "phylogenetic trees",
+                    "human evolution",
+                    "African hominins",
+                    "bipedalism",
+                    "fossil and genetic evidence",
+                    "Out of Africa hypothesis"
+                  ]
+                },
+                {
+                  "title": "Examination preparation",
+                  "subtopics": [
+                    "Revision",
+                    "trial examinations",
+                    "data interpretation",
+                    "graphs",
+                    "tables",
+                    "scientific investigations",
+                    "diagrams",
+                    "genetic calculations",
+                    "application and analysis questions"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Final NSC preparation",
+                  "subtopics": [
+                    "Comprehensive revision of examinable content",
+                    "past examination papers",
+                    "data interpretation",
+                    "scientific investigations",
+                    "diagrams and labelling",
+                    "genetic calculations",
+                    "final NSC examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        }
+      }
+    },
+    "IEB": {
+      "MATHEMATICS": {
+        "10": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Algebraic expressions and exponents",
+                  "subtopics": [
+                    "Real number system",
+                    "rational and irrational numbers",
+                    "simplifying expressions",
+                    "expansion",
+                    "factorisation",
+                    "algebraic fractions",
+                    "substitution",
+                    "laws of exponents",
+                    "integer and rational exponents",
+                    "exponential equations"
+                  ]
+                },
+                {
+                  "title": "Number patterns and equations",
+                  "subtopics": [
+                    "Arithmetic patterns",
+                    "geometric patterns",
+                    "general terms",
+                    "linear equations",
+                    "quadratic equations",
+                    "simultaneous equations",
+                    "literal equations",
+                    "word problems",
+                    "linear inequalities"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Trigonometric ratios",
+                    "special angles",
+                    "reduction of angles",
+                    "prescribed identities",
+                    "right-angled triangles",
+                    "angles from 0° to 360°"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Functions",
+                  "subtopics": [
+                    "Domain and range",
+                    "independent and dependent variables",
+                    "linear, quadratic, exponential and hyperbolic functions",
+                    "graph interpretation",
+                    "intercepts",
+                    "turning points",
+                    "transformations"
+                  ]
+                },
+                {
+                  "title": "Trigonometric functions",
+                  "subtopics": [
+                    "Sine, cosine and tangent graphs",
+                    "period",
+                    "amplitude",
+                    "domain",
+                    "range"
+                  ]
+                },
+                {
+                  "title": "Euclidean geometry",
+                  "subtopics": [
+                    "Angles and parallel lines",
+                    "triangles",
+                    "congruency",
+                    "similarity",
+                    "quadrilaterals",
+                    "geometric reasoning and proof"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Analytical geometry",
+                  "subtopics": [
+                    "Cartesian coordinates",
+                    "distance",
+                    "midpoint",
+                    "gradient",
+                    "straight-line equations",
+                    "parallel and perpendicular lines"
+                  ]
+                },
+                {
+                  "title": "Finance and growth",
+                  "subtopics": [
+                    "Simple interest",
+                    "compound interest",
+                    "depreciation",
+                    "inflation",
+                    "growth and decay"
+                  ]
+                },
+                {
+                  "title": "Statistics",
+                  "subtopics": [
+                    "Data collection",
+                    "classification",
+                    "frequency distributions",
+                    "mean",
+                    "median",
+                    "mode",
+                    "range",
+                    "quartiles",
+                    "percentiles",
+                    "histograms"
+                  ]
+                },
+                {
+                  "title": "Trigonometry and measurement",
+                  "subtopics": [
+                    "Two-dimensional trigonometry",
+                    "geometric applications",
+                    "perimeter",
+                    "area",
+                    "surface area",
+                    "volume",
+                    "unit conversions"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Probability and revision",
+                  "subtopics": [
+                    "Sample spaces",
+                    "probability of events",
+                    "revision",
+                    "end-of-year examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "11": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Exponents, surds and equations",
+                  "subtopics": [
+                    "Laws of exponents",
+                    "rational exponents",
+                    "simplifying surds",
+                    "operations with surds",
+                    "rationalising denominators",
+                    "quadratic equations",
+                    "completing the square",
+                    "quadratic formula",
+                    "nature of roots",
+                    "quadratic inequalities",
+                    "simultaneous equations"
+                  ]
+                },
+                {
+                  "title": "Number patterns",
+                  "subtopics": [
+                    "Arithmetic sequences",
+                    "geometric sequences",
+                    "quadratic patterns",
+                    "first and second differences",
+                    "general terms"
+                  ]
+                },
+                {
+                  "title": "Analytical geometry",
+                  "subtopics": [
+                    "Gradient",
+                    "distance",
+                    "midpoint",
+                    "straight-line equations",
+                    "parallel and perpendicular lines"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Functions",
+                  "subtopics": [
+                    "Linear, quadratic, hyperbolic and exponential functions",
+                    "graph transformations",
+                    "domain and range",
+                    "intersections",
+                    "average gradient",
+                    "graph interpretation"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Reduction formulae",
+                    "identities",
+                    "trigonometric graphs",
+                    "equations",
+                    "general solutions",
+                    "applications"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Measurement and Euclidean geometry",
+                  "subtopics": [
+                    "Surface area",
+                    "volume",
+                    "circle geometry",
+                    "chords",
+                    "tangents",
+                    "angles in circles",
+                    "cyclic quadrilaterals",
+                    "geometric proofs"
+                  ]
+                },
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Sine rule",
+                    "cosine rule",
+                    "area rule",
+                    "two- and three-dimensional applications"
+                  ]
+                },
+                {
+                  "title": "Probability",
+                  "subtopics": [
+                    "Probability rules",
+                    "independent and dependent events",
+                    "mutually exclusive events",
+                    "tree diagrams",
+                    "Venn diagrams"
+                  ]
+                },
+                {
+                  "title": "Finance, growth and decay",
+                  "subtopics": [
+                    "Compound interest",
+                    "depreciation",
+                    "effective and nominal interest rates",
+                    "financial applications"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Statistics",
+                  "subtopics": [
+                    "Histograms",
+                    "frequency polygons",
+                    "ogives",
+                    "central tendency",
+                    "dispersion",
+                    "variance",
+                    "standard deviation",
+                    "symmetric and skewed distributions",
+                    "outliers"
+                  ]
+                },
+                {
+                  "title": "Revision and examination",
+                  "subtopics": [
+                    "Algebra",
+                    "functions",
+                    "patterns",
+                    "geometry",
+                    "trigonometry",
+                    "finance",
+                    "probability",
+                    "statistics"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "12": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Sequences and series",
+                  "subtopics": [
+                    "Arithmetic and geometric sequences",
+                    "arithmetic and geometric series",
+                    "general terms",
+                    "finite sums",
+                    "sum to infinity",
+                    "sigma notation"
+                  ]
+                },
+                {
+                  "title": "Functions and inverse functions",
+                  "subtopics": [
+                    "Formal definition",
+                    "domain",
+                    "range",
+                    "inverse functions",
+                    "restricted domains",
+                    "transformations",
+                    "intersections",
+                    "composite functions where prescribed"
+                  ]
+                },
+                {
+                  "title": "Exponential and logarithmic functions",
+                  "subtopics": [
+                    "Exponential functions",
+                    "logarithmic functions",
+                    "laws of logarithms",
+                    "solving exponential and logarithmic equations",
+                    "graph interpretation"
+                  ]
+                },
+                {
+                  "title": "Finance, growth and decay",
+                  "subtopics": [
+                    "Simple and compound interest",
+                    "depreciation",
+                    "nominal and effective rates",
+                    "present and future value",
+                    "annuities",
+                    "loans",
+                    "investments",
+                    "financial modelling"
+                  ]
+                },
+                {
+                  "title": "Compound-angle trigonometry",
+                  "subtopics": [
+                    "Compound-angle identities",
+                    "double-angle identities",
+                    "equations",
+                    "proofs",
+                    "applications"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Trigonometry",
+                  "subtopics": [
+                    "Two-dimensional and three-dimensional applications",
+                    "identities",
+                    "equations"
+                  ]
+                },
+                {
+                  "title": "Polynomial functions",
+                  "subtopics": [
+                    "Polynomial equations",
+                    "roots",
+                    "factors",
+                    "factor theorem",
+                    "remainder theorem",
+                    "graphs",
+                    "intersections",
+                    "turning points"
+                  ]
+                },
+                {
+                  "title": "Differential calculus",
+                  "subtopics": [
+                    "Average rate of change",
+                    "gradient of a curve",
+                    "limits",
+                    "first principles",
+                    "derivative notation",
+                    "differentiation rules",
+                    "polynomial derivatives",
+                    "tangents",
+                    "increasing and decreasing intervals",
+                    "stationary points",
+                    "maxima and minima",
+                    "optimisation"
+                  ]
+                },
+                {
+                  "title": "Analytical geometry",
+                  "subtopics": [
+                    "Equations of circles",
+                    "centre",
+                    "radius",
+                    "distance",
+                    "tangents",
+                    "coordinate geometry proofs"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Euclidean geometry",
+                  "subtopics": [
+                    "Similarity",
+                    "proportionality",
+                    "circle geometry",
+                    "geometric theorems",
+                    "formal proofs"
+                  ]
+                },
+                {
+                  "title": "Statistics",
+                  "subtopics": [
+                    "Scatter plots",
+                    "correlation",
+                    "regression",
+                    "line of best fit",
+                    "interpretation",
+                    "predictions and limitations"
+                  ]
+                },
+                {
+                  "title": "Counting and probability",
+                  "subtopics": [
+                    "Fundamental counting principle",
+                    "permutations and combinations where prescribed",
+                    "probability rules",
+                    "conditional probability",
+                    "independent and dependent events",
+                    "Venn diagrams",
+                    "tree diagrams",
+                    "contingency tables"
+                  ]
+                },
+                {
+                  "title": "Examination preparation",
+                  "subtopics": [
+                    "Paper 1 and Paper 2 preparation",
+                    "complex problem-solving",
+                    "trial examinations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Final NSC preparation",
+                  "subtopics": [
+                    "Complete Grade 12 revision",
+                    "selected Grade 10 and 11 consolidation",
+                    "examination techniques",
+                    "time management",
+                    "final NSC examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": "The supplied IEB document lists a 150-mark, three-hour Paper 1 and Paper 2, plus 100 marks school-based assessment. Verify the current IEB subject assessment guideline before using this as a live marking scheme."
+        }
+      },
+      "PHYSICAL_SCIENCES": {
+        "10": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Physics: waves and electrostatics",
+                  "subtopics": [
+                    "Transverse and longitudinal pulses and waves",
+                    "wavelength",
+                    "frequency",
+                    "amplitude",
+                    "period",
+                    "wave speed",
+                    "superposition",
+                    "sound",
+                    "pitch",
+                    "loudness",
+                    "echoes",
+                    "electromagnetic spectrum",
+                    "photon energy",
+                    "electric charge"
+                  ]
+                },
+                {
+                  "title": "Chemistry: matter",
+                  "subtopics": [
+                    "Pure substances",
+                    "mixtures",
+                    "elements",
+                    "compounds",
+                    "metals",
+                    "non-metals",
+                    "homogeneous and heterogeneous mixtures",
+                    "states of matter",
+                    "kinetic molecular theory"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Physics: magnetism and circuits",
+                  "subtopics": [
+                    "Magnetic poles",
+                    "magnetic fields",
+                    "Earth's magnetic field",
+                    "electrostatic charging",
+                    "conservation of charge",
+                    "electric current",
+                    "potential difference",
+                    "resistance",
+                    "series and parallel circuits"
+                  ]
+                },
+                {
+                  "title": "Chemistry: atomic structure",
+                  "subtopics": [
+                    "Atomic models",
+                    "protons",
+                    "neutrons",
+                    "electrons",
+                    "atomic and mass numbers",
+                    "isotopes",
+                    "electron arrangement",
+                    "periodic table",
+                    "groups",
+                    "periods",
+                    "periodic properties"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Physics: motion and energy",
+                  "subtopics": [
+                    "Scalars",
+                    "vectors",
+                    "position",
+                    "displacement",
+                    "distance",
+                    "speed",
+                    "velocity",
+                    "acceleration",
+                    "motion graphs",
+                    "equations of motion",
+                    "gravitational potential energy",
+                    "kinetic energy",
+                    "conservation of mechanical energy"
+                  ]
+                },
+                {
+                  "title": "Chemistry: bonding and chemical change",
+                  "subtopics": [
+                    "Ionic",
+                    "covalent and metallic bonding",
+                    "Lewis structures",
+                    "physical and chemical changes",
+                    "conservation of atoms and mass",
+                    "chemical equations",
+                    "balancing equations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Quantitative chemistry and hydrosphere",
+                  "subtopics": [
+                    "Mole concept",
+                    "relative atomic and molecular masses",
+                    "chemical formulae",
+                    "quantitative chemistry",
+                    "hydrosphere",
+                    "water as a resource",
+                    "revision and examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": "The supplied IEB file describes this as a teaching sequence. Check the current IEB assessment guideline for examinable scope."
+        },
+        "11": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Physics: mechanics",
+                  "subtopics": [
+                    "Scalars and vectors",
+                    "resultant vectors",
+                    "vector components",
+                    "position",
+                    "displacement",
+                    "speed",
+                    "velocity",
+                    "acceleration",
+                    "motion graphs",
+                    "equations of motion",
+                    "vertical projectile motion"
+                  ]
+                },
+                {
+                  "title": "Chemistry: bonding and molecular structure",
+                  "subtopics": [
+                    "Ionic and covalent bonding",
+                    "electronegativity",
+                    "molecular polarity",
+                    "Lewis structures",
+                    "molecular geometry",
+                    "intermolecular forces",
+                    "London forces",
+                    "dipole–dipole forces",
+                    "hydrogen bonding",
+                    "physical properties"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Physics: forces and fields",
+                  "subtopics": [
+                    "Newton's laws",
+                    "universal gravitation",
+                    "free-body diagrams",
+                    "normal force",
+                    "friction",
+                    "tension",
+                    "applied forces",
+                    "inclined planes",
+                    "electrostatics",
+                    "Coulomb's law",
+                    "electric fields",
+                    "field strength"
+                  ]
+                },
+                {
+                  "title": "Chemistry: quantitative chemistry",
+                  "subtopics": [
+                    "Mole concept",
+                    "molar mass",
+                    "Avogadro's constant",
+                    "formulae",
+                    "balancing equations",
+                    "stoichiometry",
+                    "limiting reagents",
+                    "percentage composition",
+                    "energy changes"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Physics: work, energy, momentum and circuits",
+                  "subtopics": [
+                    "Work",
+                    "kinetic energy",
+                    "gravitational potential energy",
+                    "conservation of mechanical energy",
+                    "power",
+                    "momentum",
+                    "impulse",
+                    "conservation of momentum",
+                    "Ohm's law",
+                    "series and parallel circuits",
+                    "electrical power and energy"
+                  ]
+                },
+                {
+                  "title": "Chemistry: chemical systems",
+                  "subtopics": [
+                    "Reaction rates",
+                    "collision theory",
+                    "activation energy",
+                    "chemical equilibrium",
+                    "dynamic equilibrium",
+                    "Le Chatelier's principle",
+                    "equilibrium constants",
+                    "acids",
+                    "bases",
+                    "pH"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Revision and practical investigations",
+                  "subtopics": [
+                    "Full-year Physics and Chemistry revision",
+                    "practical investigations",
+                    "controlled examinations",
+                    "Grade 12 preparation"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "12": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Physics: mechanics",
+                  "subtopics": [
+                    "Kinematics",
+                    "motion in one dimension",
+                    "vectors",
+                    "vector components",
+                    "vertical projectile motion",
+                    "Newton's laws",
+                    "momentum",
+                    "impulse",
+                    "conservation of momentum",
+                    "work",
+                    "energy",
+                    "power"
+                  ]
+                },
+                {
+                  "title": "Chemistry: organic chemistry",
+                  "subtopics": [
+                    "Organic molecular structures",
+                    "hydrocarbons",
+                    "alkanes",
+                    "alkenes",
+                    "functional groups",
+                    "homologous series",
+                    "IUPAC nomenclature",
+                    "structural isomers",
+                    "physical properties",
+                    "organic reactions",
+                    "addition",
+                    "substitution",
+                    "elimination",
+                    "esterification"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Physics: fields, circuits and electrodynamics",
+                  "subtopics": [
+                    "Gravitational fields",
+                    "electric fields",
+                    "Coulomb's law",
+                    "field strength",
+                    "electric potential energy",
+                    "internal resistance",
+                    "electromotive force",
+                    "series and parallel circuits",
+                    "electrical energy",
+                    "power",
+                    "motors",
+                    "generators",
+                    "electromagnetic induction",
+                    "transformers",
+                    "photons",
+                    "electrons",
+                    "photoelectric effect"
+                  ]
+                },
+                {
+                  "title": "Chemistry: quantitative and chemical systems",
+                  "subtopics": [
+                    "Mole calculations",
+                    "chemical bonding",
+                    "intermolecular forces",
+                    "energy changes",
+                    "reaction rates",
+                    "activation energy",
+                    "equilibrium",
+                    "equilibrium constants",
+                    "Le Chatelier's principle",
+                    "acids and bases",
+                    "pH",
+                    "titrations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Chemistry: electrochemistry",
+                  "subtopics": [
+                    "Oxidation",
+                    "reduction",
+                    "oxidising and reducing agents",
+                    "oxidation numbers",
+                    "electron transfer",
+                    "half-reactions",
+                    "balancing redox equations",
+                    "galvanic cells",
+                    "electrolytic cells",
+                    "electrode potentials",
+                    "cell voltage",
+                    "electrolysis"
+                  ]
+                },
+                {
+                  "title": "Physics consolidation and examination preparation",
+                  "subtopics": [
+                    "Mechanics",
+                    "gravitational and electric fields",
+                    "circuits",
+                    "electrodynamics",
+                    "photons and electrons",
+                    "multi-step calculations",
+                    "graph interpretation",
+                    "practical investigations",
+                    "unfamiliar contexts",
+                    "trial examinations"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Final NSC preparation",
+                  "subtopics": [
+                    "Physics Paper 1",
+                    "Chemistry Paper 2",
+                    "final revision",
+                    "NSC examination preparation"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": "The supplied IEB document gives approximate Grade 12 weighting and a 200-mark paper scaled to 150 for each subject paper, plus 100 SBA marks. These are guidance only; verify the current IEB guideline."
+        }
+      },
+      "LIFE_SCIENCES": {
+        "10": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Chemistry of Life, cells and mitosis",
+                  "subtopics": [
+                    "Inorganic and organic compounds",
+                    "carbohydrates",
+                    "lipids",
+                    "proteins",
+                    "nucleic acids",
+                    "cell structure",
+                    "organelles",
+                    "plant and animal cells",
+                    "mitosis",
+                    "specialised tissues"
+                  ]
+                },
+                {
+                  "title": "Plant and animal tissues",
+                  "subtopics": [
+                    "Plant tissues",
+                    "plant organs",
+                    "leaf structure and function",
+                    "transpiration",
+                    "water and mineral uptake",
+                    "xylem",
+                    "phloem",
+                    "animal tissues",
+                    "skeleton and joints"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Plant support and transport",
+                  "subtopics": [
+                    "Plant support",
+                    "water transport",
+                    "transpiration",
+                    "xylem and phloem",
+                    "animal support systems"
+                  ]
+                },
+                {
+                  "title": "Animal transport systems",
+                  "subtopics": [
+                    "Mammalian circulatory system",
+                    "heart",
+                    "blood vessels",
+                    "blood components"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Biosphere and ecosystems",
+                  "subtopics": [
+                    "Levels of ecological organisation",
+                    "biotic and abiotic factors",
+                    "food chains",
+                    "food webs",
+                    "energy flow",
+                    "nutrient cycles"
+                  ]
+                },
+                {
+                  "title": "Biodiversity and classification",
+                  "subtopics": [
+                    "Classification systems",
+                    "five kingdoms",
+                    "major groups",
+                    "fossils",
+                    "geological time",
+                    "changes in life and environment"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Consolidation and examination",
+                  "subtopics": [
+                    "Revision",
+                    "scientific skills",
+                    "practical preparation",
+                    "examinations"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "11": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "Biodiversity and classification",
+                  "subtopics": [
+                    "Microorganisms",
+                    "bacteria",
+                    "viruses",
+                    "protists",
+                    "fungi",
+                    "plant diversity",
+                    "bryophytes",
+                    "pteridophytes",
+                    "gymnosperms",
+                    "angiosperms",
+                    "animal diversity and classification"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Energy transformations and animal nutrition",
+                  "subtopics": [
+                    "Photosynthesis",
+                    "factors affecting photosynthesis",
+                    "cellular respiration",
+                    "human nutrition",
+                    "digestive system",
+                    "digestion",
+                    "absorption",
+                    "assimilation"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Gas exchange, excretion and population ecology",
+                  "subtopics": [
+                    "Gas exchange",
+                    "respiratory structures",
+                    "human excretory system",
+                    "kidney function",
+                    "population size",
+                    "population growth",
+                    "population interactions"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Human impact on the environment",
+                  "subtopics": [
+                    "Biodiversity loss",
+                    "pollution",
+                    "climate change",
+                    "conservation",
+                    "sustainable resource use",
+                    "environmental crises",
+                    "plant reproduction including flowers, pollination, fertilisation and seed formation"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        "12": {
+          "terms": [
+            {
+              "term": 1,
+              "topics": [
+                {
+                  "title": "DNA, meiosis and reproduction",
+                  "subtopics": [
+                    "DNA structure and replication",
+                    "RNA",
+                    "protein synthesis",
+                    "meiosis",
+                    "gamete formation",
+                    "vertebrate reproduction",
+                    "human reproductive systems",
+                    "menstrual cycle",
+                    "fertilisation",
+                    "development",
+                    "Mendelian genetics",
+                    "monohybrid and dihybrid crosses",
+                    "sex-linked inheritance"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 2,
+              "topics": [
+                {
+                  "title": "Genetics and responding to the environment",
+                  "subtopics": [
+                    "Pedigrees",
+                    "genetic engineering",
+                    "biotechnology",
+                    "nervous system",
+                    "brain and spinal cord",
+                    "eye",
+                    "ear",
+                    "hormones",
+                    "negative feedback",
+                    "homeostasis",
+                    "plant hormones and responses"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 3,
+              "topics": [
+                {
+                  "title": "Evolution and examination preparation",
+                  "subtopics": [
+                    "Evidence for evolution",
+                    "Lamarckism",
+                    "Darwinism",
+                    "natural selection",
+                    "variation",
+                    "speciation",
+                    "human evolution",
+                    "fossil, genetic and cultural evidence",
+                    "phylogenetic trees",
+                    "revision"
+                  ]
+                }
+              ]
+            },
+            {
+              "term": 4,
+              "topics": [
+                {
+                  "title": "Final NSC preparation",
+                  "subtopics": [
+                    "Consolidation",
+                    "practical and data-based questions",
+                    "case studies",
+                    "source-based essays",
+                    "examination preparation"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": "The supplied IEB Life Sciences document describes the CAPS-aligned teaching sequence and an IEB assessment model with Paper I, Paper II and a practical assessment task. The Paper II knowledge strand rotates annually; confirm the applicable guideline."
+        }
+      }
+    }
+  }
+}
