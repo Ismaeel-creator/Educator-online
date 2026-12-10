@@ -194,3 +194,10 @@ test('tutor dashboard requests only API routes implemented by the server', async
   assert.match(page, /api\('\/v1\/tutor\/dashboard'\)/);
   assert.doesNotMatch(page, /\/v1\/tutor\/approved-scopes/);
 });
+
+
+test('tutor dashboard renders approved scopes from the tutor profile response', async () => {
+  const page = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(page, /\(p\.teachingScopes\|\|\[\]\)\.filter\(x=>x\.status==='APPROVED'\)/);
+  assert.doesNotMatch(page, /\blist\(s\.items/);
+});
