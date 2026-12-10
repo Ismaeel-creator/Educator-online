@@ -382,8 +382,8 @@ export const assessmentKeys = {
       "circ3-q4": 0,
       "circ3-q5": 1
     }
-  }
-  "g10-maths-probability": {
+  },
+  g10-maths-probability": {
     "grade": 10,
     "subject": "MATHEMATICS",
     "topicSlug": "probability",
@@ -454,8 +454,8 @@ export const assessmentKeys = {
       "g11-life-biodiversity-classification-q4": 2,
       "g11-life-biodiversity-classification-q5": 1
     }
-  }
-  "g11-maths-functions-trigonometry": {
+  },
+  g11-maths-functions-trigonometry": {
     "grade": 11,
     "subject": "MATHEMATICS",
     "topicSlug": "functions-trigonometry-grade11",
@@ -526,8 +526,8 @@ export const assessmentKeys = {
       "g12-life-dna-meiosis-genetics-q4": 1,
       "g12-life-dna-meiosis-genetics-q5": 1
     }
-  }
-  "g11-maths-geometry-probability-finance": {
+  },
+  g11-maths-geometry-probability-finance": {
     "grade": 11,
     "subject": "MATHEMATICS",
     "topicSlug": "measurement-euclidean-trigonometry-probability-finance",
@@ -598,8 +598,8 @@ export const assessmentKeys = {
       "g12-life-genetics-homeostasis-response-q4": 1,
       "g12-life-genetics-homeostasis-response-q5": 1
     }
-  }
-  "g11-maths-statistics-consolidation": {
+  },
+  g11-maths-statistics-consolidation": {
     "grade": 11,
     "subject": "MATHEMATICS",
     "topicSlug": "statistics-data-distributions-grade11",
@@ -670,8 +670,8 @@ export const assessmentKeys = {
       "g12-life-evolution-q4": 0,
       "g12-life-evolution-q5": 1
     }
-  }
-  "g12-maths-final-nsc-revision": {
+  },
+  g12-maths-final-nsc-revision": {
     "grade": 12,
     "subject": "MATHEMATICS",
     "topicSlug": "final-nsc-comprehensive-revision",
@@ -706,8 +706,8 @@ export const assessmentKeys = {
       "g12-life-final-nsc-revision-q4": 1,
       "g12-life-final-nsc-revision-q5": 0
     }
-  }
-  "g10-physical-sciences-quantitative-chemistry-hydrosphere": {
+  },
+  g10-physical-sciences-quantitative-chemistry-hydrosphere": {
     "grade": 10,
     "subject": "PHYSICAL_SCIENCES",
     "topicSlug": "quantitative-chemistry-and-hydrosphere",
@@ -730,8 +730,8 @@ export const assessmentKeys = {
       "g10-life-sciences-consolidation-investigations-q4": 0,
       "g10-life-sciences-consolidation-investigations-q5": 0
     }
-  }
-  "g11-maths-number-patterns-analytical-geometry": {
+  },
+  g11-maths-number-patterns-analytical-geometry": {
     "grade": 11,
     "subject": "MATHEMATICS",
     "topicSlug": "quadratic-patterns-and-analytical-geometry",
@@ -754,8 +754,8 @@ export const assessmentKeys = {
       "g11-physics-motion-gravitation-force-systems-q4": 1,
       "g11-physics-motion-gravitation-force-systems-q5": 0
     }
-  }
-  "g11-maths-functions-transformations-gradient": {
+  },
+  g11-maths-functions-transformations-gradient": {
     "grade": 11,
     "subject": "MATHEMATICS",
     "topicSlug": "functions-transformations-and-gradient",
@@ -813,6 +813,78 @@ export const assessmentKeys = {
       "g11-life-photosynthesis-respiration-nutrition-q3": 1,
       "g11-life-photosynthesis-respiration-nutrition-q4": 1,
       "g11-life-photosynthesis-respiration-nutrition-q5": 2
+    }
+  },
+  "g11-maths-circle-geometry-proofs": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "circle-geometry-chords-tangents-proofs",
+    "answers": {
+      "g11-maths-circle-geometry-proofs-q1": 0,
+      "g11-maths-circle-geometry-proofs-q2": 0,
+      "g11-maths-circle-geometry-proofs-q3": 0,
+      "g11-maths-circle-geometry-proofs-q4": 1,
+      "g11-maths-circle-geometry-proofs-q5": 0
+    }
+  },
+  "g11-maths-finance-probability": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "compound-decay-effective-interest-probability",
+    "answers": {
+      "g11-maths-finance-probability-q1": 0,
+      "g11-maths-finance-probability-q2": 0,
+      "g11-maths-finance-probability-q3": 0,
+      "g11-maths-finance-probability-q4": 1,
+      "g11-maths-finance-probability-q5": 1
+    }
+  },
+  "g11-physics-electromagnetic-induction-circuits": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "electromagnetic-induction-circuits-electrical-power",
+    "answers": {
+      "g11-physics-electromagnetic-induction-circuits-q1": 0,
+      "g11-physics-electromagnetic-induction-circuits-q2": 1,
+      "g11-physics-electromagnetic-induction-circuits-q3": 0,
+      "g11-physics-electromagnetic-induction-circuits-q4": 2,
+      "g11-physics-electromagnetic-induction-circuits-q5": 1
+    }
+  },
+  "g11-physics-gas-laws-stoichiometry": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "ideal-gas-laws-moles-stoichiometry",
+    "answers": {
+      "g11-physics-gas-laws-stoichiometry-q1": 1,
+      "g11-physics-gas-laws-stoichiometry-q2": 0,
+      "g11-physics-gas-laws-stoichiometry-q3": 1,
+      "g11-physics-gas-laws-stoichiometry-q4": 1,
+      "g11-physics-gas-laws-stoichiometry-q5": 2
+    }
+  },
+  "g11-life-gas-exchange-transport": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "alveoli-gas-transport-and-respiratory-physiology",
+    "answers": {
+      "g11-life-gas-exchange-transport-q1": 2,
+      "g11-life-gas-exchange-transport-q2": 1,
+      "g11-life-gas-exchange-transport-q3": 0,
+      "g11-life-gas-exchange-transport-q4": 0,
+      "g11-life-gas-exchange-transport-q5": 1
+    }
+  },
+  "g11-life-kidney-population-data": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "nephron-homeostasis-population-sampling",
+    "answers": {
+      "g11-life-kidney-population-data-q1": 1,
+      "g11-life-kidney-population-data-q2": 1,
+      "g11-life-kidney-population-data-q3": 0,
+      "g11-life-kidney-population-data-q4": 1,
+      "g11-life-kidney-population-data-q5": 2
     }
   }
 };
