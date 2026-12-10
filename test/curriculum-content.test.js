@@ -6,7 +6,7 @@ import { assessmentKeys } from "../src/content/assessment-keys.js";
 const curriculum = JSON.parse(await readFile(new URL("../public/curriculum-lessons.json", import.meta.url), "utf8"));
 
 test("every curriculum module has a private answer key for each checkpoint question", () => {
-  assert.equal(curriculum.modules.length, 20);
+  assert.equal(curriculum.modules.length, 32);
   const ids = new Set();
   for (const module of curriculum.modules) {
     assert.ok(!ids.has(module.id), `duplicate module id: ${module.id}`);
@@ -33,6 +33,14 @@ test("every curriculum module has a private answer key for each checkpoint quest
 test("Grade 10 Term 2 includes the supplied subject coverage without misplacing IEB Life Sciences topics", () => {
   const termTwo = curriculum.modules.filter(module => module.grade === 10 && module.term === 2);
   assert.equal(termTwo.length, 12);
+  const termThree = curriculum.modules.filter(module => module.grade === 10 && module.term === 3);
+  assert.equal(termThree.length, 12);
+  assert.ok(termThree.some(module => module.subject === "MATHEMATICS" && module.topicSlug === "analytical-geometry"));
+  assert.ok(termThree.some(module => module.subject === "MATHEMATICS" && module.topicSlug === "finance-growth-decay"));
+  assert.ok(termThree.some(module => module.subject === "PHYSICAL_SCIENCES" && module.topicSlug === "chemical-bonding"));
+  assert.ok(termThree.some(module => module.subject === "LIFE_SCIENCES" && module.topicSlug === "biosphere-ecosystems"));
+  assert.equal(termThree.find(module => module.topicSlug === "history-life-earth").curricula.includes("IEB"), false);
+  assert.equal(termThree.find(module => module.topicSlug === "mammalian-circulatory-system").curricula.includes("CAPS"), false);
   assert.ok(termTwo.some(module => module.subject === "MATHEMATICS" && module.topicSlug === "functions"));
   assert.ok(termTwo.some(module => module.subject === "MATHEMATICS" && module.topicSlug === "trigonometric-functions"));
   assert.ok(termTwo.some(module => module.subject === "MATHEMATICS" && module.topicSlug === "euclidean-geometry"));
