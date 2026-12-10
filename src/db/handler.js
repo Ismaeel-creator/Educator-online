@@ -21,11 +21,12 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     const grade = Number(input.grade);
     const guardians = Array.isArray(input.guardians) ? input.guardians : [];
     const scopes = Array.isArray(input.teachingScopes) ? input.teachingScopes : [];
+    const tutorCurricula = Array.isArray(input.curricula) ? [...new Set(input.curricula)] : (curricula.includes(input.curriculum) ? [input.curriculum] : []);
     if (!validEmail(email) || name.length < 2 || name.length > 100 || typeof input.password !== 'string' || input.password.length < 12 || input.password.length > 128 || !roles.includes(input.role)) return send(res,400,{error:'VALIDATION_ERROR'});
     if (input.role === 'LEARNER' && (!grades.includes(grade) || !curricula.includes(input.curriculum) || guardians.length < 1 || guardians.length > 3 || guardians.some(g=>typeof g.name!=='string'||g.name.trim().length<2||g.name.trim().length>100||!validEmail(g.email)||typeof g.relationship!=='string'||g.relationship.trim().length<2||g.relationship.trim().length>60))) return send(res,400,{error:'INVALID_LEARNER_DETAILS',message:'Enter the learner grade, curriculum and at least one valid parent or guardian contact.'});
     if (input.role === 'TUTOR') {
-      if (!curricula.includes(input.curriculum) || scopes.length < 1 || scopes.length > 9 || scopes.some(s=>!grades.includes(Number(s.grade))||!subjects.includes(s.subject))) return send(res,400,{error:'INVALID_TEACHING_SCOPES',message:'Choose a curriculum and at least one valid grade and subject combination.'});
-      if (typeof input.cvFileName!=='string'||input.cvFileName.length<5||input.cvFileName.length>180||typeof input.cvMimeType!=='string'||!['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(input.cvMimeType)||typeof input.cvBase64!=='string'||input.cvBase64.length<20||input.cvBase64.length>4200000) return send(res,400,{error:'CV_REQUIRED',message:'Upload a PDF, DOC or DOCX CV smaller than 4 MB.'});
+      if (tutorCurricula.length < 1 || tutorCurricula.some(c=>!curricula.includes(c)) || scopes.length < 1 || scopes.length > 18 || scopes.some(s=>!tutorCurricula.includes(s.curriculum)||!grades.includes(Number(s.grade))||!subjects.includes(s.subject))) return send(res,400,{error:'INVALID_TEACHING_SCOPES',message:'Choose CAPS, IEB or both, and at least one valid grade and subject combination for each selected curriculum.'});
+      if (typeof input.cvFileName!=='string'||input.cvFileName.length<5||input.cvFileName.length>180||typeof input.cvMimeType!=='string'||!['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(input.cvMimeType)||typeof input.cvBase64!=='string'||input.cvBase64.length<20||input.cvBase64.length>4200000) return send(res,400,{error:'CV_REQUIRED',message:'Upload a PDF, DOC or DOCX CV smaller than 3 MB.'});
       if (!((input.cvMimeType==='application/pdf'&&input.cvFileName.toLowerCase().endsWith('.pdf'))||(input.cvMimeType==='application/msword'&&input.cvFileName.toLowerCase().endsWith('.doc'))||(input.cvMimeType==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'&&input.cvFileName.toLowerCase().endsWith('.docx')))) return send(res,400,{error:'INVALID_CV_TYPE'});
     }
     const passwordHash=await encodePassword(input.password); const client=await pool.connect();
@@ -41,7 +42,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
         if(!cv.length||cv.length>3*1024*1024) throw Object.assign(new Error('CV exceeds the 3 MB limit.'),{code:'INVALID_CV_SIZE'});
         await client.query('INSERT INTO tutor_profiles(user_id,qualifications_submitted,cv_file_name,cv_mime_type,cv_data) VALUES($1,true,$2,$3,$4)',[user.id,input.cvFileName.replace(/[\\\\/]/g,'_'),input.cvMimeType,cv]);
         const app=(await client.query("INSERT INTO tutor_applications(tutor_id) VALUES($1) RETURNING id",[user.id])).rows[0];
-        for(const scope of scopes) await client.query('INSERT INTO tutor_scope_approvals(tutor_id,application_id,curriculum,grade,subject) VALUES($1,$2,$3,$4,$5)',[user.id,app.id,input.curriculum,Number(scope.grade),scope.subject]);
+        for(const scope of scopes) await client.query('INSERT INTO tutor_scope_approvals(tutor_id,application_id,curriculum,grade,subject) VALUES($1,$2,$3,$4,$5)',[user.id,app.id,scope.curriculum,Number(scope.grade),scope.subject]);
       }
       await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[user.id,'USER_REGISTERED','USER',user.id,JSON.stringify({role:user.role,status:'PENDING',guardianContacts:guardians.length,teachingScopes:scopes.length})]);
       await client.query('COMMIT');
@@ -115,10 +116,28 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       if(req.method==='GET') return send(res,200,{profile:r.rows[0]||{}});
       return send(res,400,{error:'NO_EDITABLE_FIELDS'});
     }
-    if (req.method==='GET') { const r=await pool.query('SELECT biography,qualifications_submitted,created_at,updated_at FROM tutor_profiles WHERE user_id=$1',[authUser.id]); return send(res,200,{profile:r.rows[0]||{}}); }
-    const input=await body(req); if(input.biography!==undefined && (typeof input.biography!=='string'||input.biography.trim().length>2000)) return send(res,400,{error:'INVALID_BIOGRAPHY'});
-    const r=await pool.query('UPDATE tutor_profiles SET biography=COALESCE($2,biography),updated_at=now() WHERE user_id=$1 RETURNING biography,qualifications_submitted,updated_at',[authUser.id,input.biography?.trim()??null]);
-    await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_PROFILE_UPDATED','TUTOR_PROFILE',authUser.id,JSON.stringify({biographyUpdated:input.biography!==undefined})]); return send(res,200,{profile:r.rows[0]});
+    if (req.method==='GET') {
+      const [profile,scopeRows]=await Promise.all([
+        pool.query('SELECT biography,qualifications_submitted,created_at,updated_at FROM tutor_profiles WHERE user_id=$1',[authUser.id]),
+        pool.query('SELECT curriculum,grade,subject,status,decided_at FROM tutor_scope_approvals WHERE tutor_id=$1 ORDER BY curriculum,grade,subject',[authUser.id])
+      ]);
+      return send(res,200,{profile:profile.rows[0]||{},teachingScopes:scopeRows.rows,curricula:[...new Set(scopeRows.rows.map(x=>x.curriculum))]});
+    }
+    const input=await body(req);
+    if(input.biography!==undefined && (typeof input.biography!=='string'||input.biography.trim().length>2000)) return send(res,400,{error:'INVALID_BIOGRAPHY'});
+    const scopes=input.teachingScopes;
+    if(scopes!==undefined && (!Array.isArray(scopes)||scopes.length<1||scopes.length>18||scopes.some(s=>!curricula.includes(s.curriculum)||!grades.includes(Number(s.grade))||!subjects.includes(s.subject)))) return send(res,400,{error:'INVALID_TEACHING_SCOPES'});
+    const client=await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const updated=await client.query('UPDATE tutor_profiles SET biography=COALESCE($2,biography),updated_at=now() WHERE user_id=$1 RETURNING biography,qualifications_submitted,updated_at',[authUser.id,input.biography?.trim()??null]);
+      if(scopes!==undefined) {
+        for(const scope of scopes) await client.query("INSERT INTO tutor_scope_approvals(tutor_id,curriculum,grade,subject,status,decided_at,decision_reason) VALUES($1,$2,$3,$4,'APPROVED',now(),'Selected by an active tutor in profile settings') ON CONFLICT(tutor_id,curriculum,grade,subject) DO UPDATE SET status='APPROVED',decided_at=now(),decision_reason='Confirmed by tutor in profile settings'",[authUser.id,scope.curriculum,Number(scope.grade),scope.subject]);
+      }
+      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_PROFILE_UPDATED','TUTOR_PROFILE',authUser.id,JSON.stringify({biographyUpdated:input.biography!==undefined,teachingScopesUpdated:scopes!==undefined,teachingScopes:scopes?.length||0})]);
+      await client.query('COMMIT');
+      return send(res,200,{profile:updated.rows[0],teachingScopes:scopes||undefined});
+    } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   }
   if (path === '/v1/guardian/learners' && (req.method==='GET'||req.method==='POST')) {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'});
