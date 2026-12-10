@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
+import { assessmentKeys } from '../src/content/assessment-keys.js';
 import assert from 'node:assert/strict';
 import { encodePassword, verifyPassword, hashToken } from '../src/db/pool.js';
 import { migrate } from '../src/db/migrate.js';
@@ -150,4 +152,25 @@ test('tutor can only view assessment progress for an actively assigned learner',
   assert.equal(response.status,200);
   assert.equal(response.payload.items[0].score,4);
   assert.ok(calls.some(sql=>sql.startsWith('SELECT 1 FROM tutor_learner_assignments')));
+});
+
+test('published lesson modules have complete private answer keys', async () => {
+  const lessons = JSON.parse(await readFile(new URL('../public/curriculum-lessons.json', import.meta.url), 'utf8'));
+  assert.equal(lessons.modules.length, 8);
+  const ids = new Set();
+  for (const module of lessons.modules) {
+    assert.ok(module.curricula.includes('CAPS') && module.curricula.includes('IEB'));
+    assert.equal(module.grade, 10);
+    assert.equal(module.term, 1);
+    assert.ok(assessmentKeys[module.id], 'Missing private answer key for '+module.id);
+    const questionIds = module.assessment.questions.map(question => question.id);
+    assert.equal(new Set(questionIds).size, questionIds.length);
+    assert.deepEqual(Object.keys(assessmentKeys[module.id].answers).sort(), [...questionIds].sort());
+    for (const question of module.assessment.questions) {
+      const correctIndex = assessmentKeys[module.id].answers[question.id];
+      assert.ok(Number.isInteger(correctIndex) && correctIndex >= 0 && correctIndex < question.options.length);
+    }
+    ids.add(module.id);
+  }
+  assert.equal(ids.size, 8);
 });
