@@ -328,6 +328,15 @@ const server = http.createServer(async (req, res) => {
     }
     return send(res, 404, { error: 'NOT_FOUND', message: 'Route not found.' });
   } catch (e) {
+    if (!e.status) {
+      console.error('API request failed:', {
+        method: req.method,
+        path: url.pathname,
+        name: e.name || 'Error',
+        message: e.message || 'Unknown error',
+        code: e.code || null
+      });
+    }
     return send(res, e.status || 500, { error: e.status ? 'REQUEST_ERROR' : 'INTERNAL_ERROR', message: e.status ? e.message : 'An unexpected error occurred.' });
   }
 });
