@@ -377,8 +377,8 @@ async function tutorView(){
   form('#tutor-profile-form',async(d,f,m)=>{
     const teachingScopes=[...f.querySelectorAll('input[data-curriculum]:checked')].map(x=>({curriculum:x.dataset.curriculum,grade:Number(x.dataset.grade),subject:x.dataset.subject}));
     if(!teachingScopes.length)throw new Error('Select at least one grade and subject under CAPS or IEB.');
-    await api('/v1/tutor/profile',{method:'PUT',body:{teachingScopes}});
-    ok(m,'Teaching details saved. New curriculum and subject selections are awaiting administrator review.');
+    const saved=await api('/v1/tutor/profile',{method:'PUT',body:{teachingScopes}});
+    ok(m,saved.pendingScopes?'Teaching details saved. '+saved.pendingScopes+' new subject selection(s) have been sent to the administrator for review.':'Teaching details saved. Your selected subjects are already on record.');
     setProfileNotice(false);
     await tutorView();
   });
