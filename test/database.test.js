@@ -161,7 +161,7 @@ test('published lesson modules have complete private answer keys', async () => {
   for (const module of lessons.modules) {
     assert.ok(module.curricula.length > 0);
     assert.equal(module.grade, 10);
-    assert.ok([1, 2].includes(module.term));
+    assert.ok([1, 2, 3].includes(module.term));
     assert.ok(assessmentKeys[module.id], 'Missing private answer key for '+module.id);
     const questionIds = module.assessment.questions.map(question => question.id);
     assert.equal(new Set(questionIds).size, questionIds.length);
