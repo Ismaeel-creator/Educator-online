@@ -334,7 +334,7 @@ async function guardianView(){
     ok(m,r.message||'Request received.');f.reset();$('#ll').innerHTML=rows((await api('/v1/guardian/learners')).items)});
 }
 async function tutorView(){
-  const[p,s,d]=await Promise.all([api('/v1/tutor/profile'),api('/v1/tutor/approved-scopes'),api('/v1/tutor/dashboard')]);
+  const[p,d]=await Promise.all([api('/v1/tutor/profile'),api('/v1/tutor/dashboard')]);
   const pr=p.profile||{}, learners=d.learners||[], sessions=d.sessions||[];
   const existingScopes=p.teachingScopes||[];
   const selectedScope=(curriculum,grade,subject)=>existingScopes.some(s=>s.curriculum===curriculum&&Number(s.grade)===grade&&s.subject===subject);
