@@ -7,7 +7,7 @@ export const assessmentKeys = {
       "math-q1": 1,
       "math-q2": 1,
       "math-q3": 0,
-      "math-q4": 0,
+      "math-q4": 1,
       "math-q5": 0
     }
   },
