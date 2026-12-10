@@ -2450,8 +2450,7 @@
       "topicSlug": "animal-tissues",
       "topicTitle": "Animal tissues: epithelial, connective, muscle and nervous tissue",
       "curricula": [
-        "CAPS",
-        "IEB"
+        "CAPS"
       ],
       "durationMinutes": 45,
       "objectives": [
@@ -2579,7 +2578,7 @@
       },
       "pathwayNotes": {
         "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 2 scope includes epithelial, connective, muscle and nervous tissues and their structure-function relationships.",
-        "IEB": "The supplied IEB Grade 10 Life Sciences Term 2 scope includes animal tissues and their structure-function relationships. This is original teaching material."
+        "IEB": "The supplied IEB Grade 10 Life Sciences sequence places animal tissues in Term 1, not Term 2. This module is therefore shown in the CAPS Term 2 pathway only; the IEB Term 1 pathway should carry the corresponding lesson."
       }
     },
     {
@@ -2730,8 +2729,7 @@
       "topicSlug": "transport-systems-animals",
       "topicTitle": "Transport systems in animals: blood, heart and circulation",
       "curricula": [
-        "CAPS",
-        "IEB"
+        "CAPS"
       ],
       "durationMinutes": 50,
       "objectives": [
@@ -2863,7 +2861,7 @@
       },
       "pathwayNotes": {
         "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 2 scope includes animal support systems and transport systems, including blood, heart, cardiac cycle, pulmonary/systemic circulation and blood vessels.",
-        "IEB": "The supplied IEB Grade 10 Life Sciences term plan places the mammalian circulatory system, heart, blood vessels and blood components in Grade 10. The suggested sequence places these topics in Term 3, so this module is available as a Grade 10 extension and should be assigned according to the learner's school plan."
+        "IEB": "The supplied IEB Grade 10 Life Sciences sequence places the mammalian circulatory system in Term 3, not Term 2. This module is therefore shown in the CAPS Term 2 pathway only; the IEB pathway should present it in Term 3."
       }
     }
   ]
