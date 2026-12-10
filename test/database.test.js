@@ -75,7 +75,7 @@ test('database tutor application approval activates account and approved scopes 
   const pool={query:async(sql,params)=>{calls.push({sql,params}); return {rows:[],rowCount:1};},connect:async()=>client};
   await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer admin-secret'}},res:{},url:new URL('http://local/v1/admin/tutor-applications/app-1/decision'),send:(_r,status,payload)=>response={status,payload},body:async()=>({status:'APPROVED',reason:'Credentials reviewed and accepted.'}),adminToken:'admin-secret'});
   assert.equal(response.status,200);
-  assert.ok(calls.some(c=>c.sql.startsWith('UPDATE users SET status=$1') && c.params[0]==='ACTIVE'));
+  assert.ok(calls.some(c=>c.sql.includes("UPDATE users SET status=CASE WHEN status='ACTIVE' THEN 'ACTIVE' ELSE $1 END") && c.params[0]==='ACTIVE'));
 });
 
 test('guardian relationship can only be activated through protected administrator review', async () => {
