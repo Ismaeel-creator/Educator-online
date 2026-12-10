@@ -1,6 +1,6 @@
 {
-  "version": "2026.8",
-  "description": "Original CAPS and IEB-aligned lessons with detailed topic-level instruction, worked examples, activities and private server-side formative assessment keys.",
+  "version": "2026.9",
+  "description": "Expanded Grade 10–12 curriculum library. Grade 11 Term 2 now includes focused lessons on function transformations and gradients, trigonometric reduction/identities/equations, optics/diffraction/electrostatics, intermolecular forces/states of matter, and photosynthesis/respiration/animal nutrition. All checkpoints are original and marked server-side.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -9101,6 +9101,777 @@
       "pathwayNotes": {
         "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 1 topic outline. These are original learning notes and formative questions, not official DBE examination material.",
         "IEB": "Mapped to the supplied 2026 IEB Grade 11 Term 1 teaching-planning summary. The source describes this as a recommended sequence; individual IEB schools may arrange content differently. Confirm formal assessment scope against the current official IEB Subject Assessment Guidelines."
+      }
+    },
+    {
+      "id": "g11-maths-functions-transformations-gradient",
+      "grade": 11,
+      "term": 2,
+      "subject": "MATHEMATICS",
+      "topicSlug": "functions-transformations-and-gradient",
+      "topicTitle": "Functions: transformations, domain, range and gradient",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Recognise quadratic, hyperbolic and exponential function forms.",
+        "Describe horizontal and vertical translations and reflections.",
+        "Determine domain, range, intercepts and turning points or asymptotes.",
+        "Calculate average gradient over an interval and interpret gradient at a point conceptually.",
+        "Use graph intersections to solve equations and compare functions."
+      ],
+      "prerequisites": [
+        "Grade 10 function notation and graphs",
+        "Coordinate geometry and straight-line gradients",
+        "Quadratic equations and exponent laws"
+      ],
+      "sections": [
+        {
+          "heading": "1. Function families and characteristics",
+          "body": "A function assigns exactly one output to each permitted input. The domain is the set of allowed x-values and the range is the set of resulting y-values. A quadratic function has the form y=a(x−p)²+q, with turning point (p,q). A hyperbola such as y=a/(x−p)+q has vertical and horizontal asymptotes x=p and y=q. An exponential function y=abˣ+q changes by a constant multiplicative factor for equal increases in x.",
+          "keyPoints": [
+            "Read intercepts and turning points from the graph or equation.",
+            "For a quadratic, the sign of a determines whether it opens upward or downward.",
+            "For a translated hyperbola, identify excluded x-values from the denominator.",
+            "For an exponential with b>1, the unshifted function increases; for 0<b<1 it decreases."
+          ]
+        },
+        {
+          "heading": "2. Graph transformations",
+          "body": "For y=f(x)+q, the graph shifts q units vertically. For y=f(x−p), it shifts p units to the right. A negative multiplier outside the function reflects the graph in the x-axis; replacing x by −x reflects it in the y-axis. A multiplier a in y=af(x) stretches vertically when |a|>1 and compresses vertically when 0<|a|<1.",
+          "keyPoints": [
+            "Outside changes affect y-values; inside changes affect x-values in the opposite direction.",
+            "The turning point and asymptotes move with the graph.",
+            "State transformations relative to a clearly identified base graph.",
+            "Check a transformed point by substituting its new coordinates into the equation."
+          ]
+        },
+        {
+          "heading": "3. Average gradient and graph interpretation",
+          "body": "The average gradient between x=a and x=b is [f(b)−f(a)]/(b−a). It is the gradient of the secant line joining the two points. The gradient at a point describes the local steepness of a curve and is interpreted using a tangent. A graph's intersections represent equal function values and can therefore solve equations graphically.",
+          "keyPoints": [
+            "Average gradient is calculated over an interval, not at a single point.",
+            "A positive gradient indicates increasing behaviour over the interval; a negative gradient indicates decreasing behaviour.",
+            "A zero average gradient does not prove that a curve is constant throughout the interval.",
+            "Use graph intersections to estimate solutions, then verify algebraically where possible."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Describe the transformation from y=x² to y=−2(x−3)²+4.",
+          "steps": [
+            "x−3 shifts the graph 3 units right.",
+            "The factor −2 reflects it in the x-axis and stretches it vertically by factor 2.",
+            "+4 shifts it 4 units upward."
+          ],
+          "answer": "Turning point (3,4); parabola opens downward."
+        },
+        {
+          "question": "For f(x)=x²−1, calculate the average gradient from x=1 to x=3.",
+          "steps": [
+            "f(1)=0 and f(3)=8.",
+            "Average gradient=(8−0)/(3−1)=8/2."
+          ],
+          "answer": "Average gradient = 4."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and practical preparation",
+        "instructions": "Use scientific terminology, show all working and identify variables when planning investigations.",
+        "tasks": [
+          "Sketch y=(x−2)²−3 and state its turning point, axis of symmetry, intercepts and range.",
+          "Describe the transformations from y=1/x to y=−3/(x+2)+1 and state its asymptotes.",
+          "For f(x)=2ˣ, calculate the average gradient between x=0 and x=2.",
+          "Explain how the intersection of y=x² and y=2x+3 can be used to solve an equation.",
+          "A graph has a positive average gradient between two points. Explain what this says and what it does not prove about every point in between."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-functions-transformations-gradient-q1",
+            "prompt": "The turning point of y=(x−4)²+2 is…",
+            "options": [
+              "(−4,2)",
+              "(4,2)",
+              "(2,4)",
+              "(4,−2)"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-transformations-gradient-q2",
+            "prompt": "The graph y=f(x)+3 is shifted…",
+            "options": [
+              "3 units left",
+              "3 units right",
+              "3 units up",
+              "3 units down"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-transformations-gradient-q3",
+            "prompt": "The vertical asymptote of y=2/(x+5)−1 is…",
+            "options": [
+              "x=−5",
+              "x=5",
+              "y=−1",
+              "y=2"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-transformations-gradient-q4",
+            "prompt": "The average gradient between (1,2) and (3,10) is…",
+            "options": [
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-transformations-gradient-q5",
+            "prompt": "An intersection of y=f(x) and y=g(x) represents…",
+            "options": [
+              "f(x)>g(x)",
+              "f(x)=g(x)",
+              "f(x)=0 only",
+              "g(x)=0 only"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 2 topic outline. Practical and assessment activities are original learning material, not official DBE assessment items.",
+        "IEB": "The supplied IEB document describes the IEB as using the CAPS subject-content foundation with IEB-specific assessment requirements and school-specific pacing. These original formative lessons follow the listed topic scope; verify formal assessment coverage against the current official IEB Subject Assessment Guidelines and the learner's school plan."
+      }
+    },
+    {
+      "id": "g11-maths-trigonometry-identities-equations",
+      "grade": 11,
+      "term": 2,
+      "subject": "MATHEMATICS",
+      "topicSlug": "trigonometric-reduction-identities-and-equations",
+      "topicTitle": "Trigonometry: reduction formulae, identities and equations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Use reduction formulae to express trigonometric ratios of related angles.",
+        "Apply prescribed trigonometric identities to simplify expressions.",
+        "Interpret sine, cosine and tangent graphs using period, amplitude and asymptotes.",
+        "Solve trigonometric equations over a stated interval.",
+        "Check solutions against the original equation and interval."
+      ],
+      "prerequisites": [
+        "Grade 10 trigonometric ratios and special angles",
+        "Angles from 0° to 360°",
+        "Basic algebraic factorisation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Reduction formulae",
+          "body": "Reduction formulae relate trigonometric ratios of angles such as 180°−θ, 180°+θ, 360°−θ and 90°±θ to ratios of θ. The sign depends on the quadrant and the ratio. First identify the related acute reference angle, then determine the sign using the quadrant.",
+          "keyPoints": [
+            "Use the CAST sign convention to identify positive ratios in each quadrant.",
+            "sin(180°−θ)=sinθ; cos(180°−θ)=−cosθ; tan(180°−θ)=−tanθ.",
+            "sin(180°+θ)=−sinθ; cos(180°+θ)=−cosθ; tan(180°+θ)=tanθ.",
+            "Keep the angle unit consistent throughout a question."
+          ]
+        },
+        {
+          "heading": "2. Trigonometric identities",
+          "body": "An identity is true for every value in its domain. The fundamental identity sin²θ+cos²θ=1 can be rearranged to obtain equivalent expressions. Also, tanθ=sinθ/cosθ where cosθ is non-zero. Simplify one side of an identity using algebra and valid substitutions until it matches the other side.",
+          "keyPoints": [
+            "Do not divide by an expression that could be zero without considering its domain.",
+            "Convert tan to sin/cos when it helps combine terms.",
+            "Factorise before cancelling common factors.",
+            "A proof must show equivalent steps, not verify only one numerical angle."
+          ]
+        },
+        {
+          "heading": "3. Trigonometric graphs and equations",
+          "body": "The basic sine and cosine graphs have period 360° and range [−1,1]. The tangent graph has period 180° and vertical asymptotes where cosine is zero. For y=a sin(bx)+q or y=a cos(bx)+q, amplitude is |a|, period is 360°/|b| and the midline is y=q. Solve equations by finding all angles in the stated interval that satisfy the required ratio.",
+          "keyPoints": [
+            "Amplitude measures distance from the midline to a maximum or minimum.",
+            "A horizontal shift changes phase; a vertical shift changes the midline.",
+            "Use reference angles and quadrant signs to obtain all solutions.",
+            "Check every solution in the original equation and remove values outside the interval."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Simplify sin(180°−θ)+cos(180°−θ).",
+          "steps": [
+            "sin(180°−θ)=sinθ.",
+            "cos(180°−θ)=−cosθ."
+          ],
+          "answer": "The expression becomes sinθ−cosθ."
+        },
+        {
+          "question": "Solve 2sinθ=1 for 0°≤θ≤360°.",
+          "steps": [
+            "sinθ=1/2; the reference angle is 30°.",
+            "Sine is positive in quadrants I and II."
+          ],
+          "answer": "θ=30° or 150°."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and practical preparation",
+        "instructions": "Use scientific terminology, show all working and identify variables when planning investigations.",
+        "tasks": [
+          "Evaluate cos(180°−35°) using a reduction formula.",
+          "Prove (1−cos²θ)/sinθ = sinθ, stating any restriction on θ.",
+          "State the amplitude and period of y=3sin(2x)−1.",
+          "Solve cosθ=−√3/2 for 0°≤θ≤360°.",
+          "Explain why a trigonometric equation may have more than one solution in a full revolution."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-trigonometry-identities-equations-q1",
+            "prompt": "sin(180°−θ) is equal to…",
+            "options": [
+              "−sinθ",
+              "sinθ",
+              "cosθ",
+              "−cosθ"
+            ]
+          },
+          {
+            "id": "g11-maths-trigonometry-identities-equations-q2",
+            "prompt": "The fundamental trigonometric identity is…",
+            "options": [
+              "sinθ+cosθ=1",
+              "sin²θ+cos²θ=1",
+              "tanθ=cosθ/sinθ",
+              "sinθ=cos²θ"
+            ]
+          },
+          {
+            "id": "g11-maths-trigonometry-identities-equations-q3",
+            "prompt": "The period of y=sin(2x), in degrees, is…",
+            "options": [
+              "90°",
+              "180°",
+              "360°",
+              "720°"
+            ]
+          },
+          {
+            "id": "g11-maths-trigonometry-identities-equations-q4",
+            "prompt": "The amplitude of y=−4cosx+2 is…",
+            "options": [
+              "−4",
+              "2",
+              "4",
+              "6"
+            ]
+          },
+          {
+            "id": "g11-maths-trigonometry-identities-equations-q5",
+            "prompt": "For 0°≤θ≤360°, cosθ=−1/2 at…",
+            "options": [
+              "60° and 300°",
+              "120° and 240°",
+              "30° and 150°",
+              "90° and 270°"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 2 topic outline. Practical and assessment activities are original learning material, not official DBE assessment items.",
+        "IEB": "The supplied IEB document describes the IEB as using the CAPS subject-content foundation with IEB-specific assessment requirements and school-specific pacing. These original formative lessons follow the listed topic scope; verify formal assessment coverage against the current official IEB Subject Assessment Guidelines and the learner's school plan."
+      }
+    },
+    {
+      "id": "g11-physics-optics-diffraction-electrostatics",
+      "grade": 11,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "optics-diffraction-and-electrostatic-fields",
+      "topicTitle": "Geometrical optics, diffraction and electrostatic fields",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Apply Newton's laws to inclined planes and connected objects using free-body diagrams.",
+        "Describe refraction and calculate refractive index using Snell's law.",
+        "Determine critical angle and explain total internal reflection.",
+        "Describe diffraction in two- and three-dimensional wavefronts.",
+        "Apply Coulomb's law and interpret electric field representations."
+      ],
+      "prerequisites": [
+        "Grade 11 Newton's laws and force components",
+        "Wave properties and wavefronts",
+        "Grade 10 electrostatics and algebra"
+      ],
+      "sections": [
+        {
+          "heading": "1. Applying Newton's laws",
+          "body": "For an object on an inclined plane, resolve weight into components parallel and perpendicular to the surface. For an incline at angle θ to the horizontal, the parallel component is mg sinθ and the perpendicular component is mg cosθ. Draw a separate free-body diagram for each object in a connected system and apply ΣF=ma along a chosen axis.",
+          "keyPoints": [
+            "Choose axes parallel and perpendicular to the plane where useful.",
+            "Normal force is not automatically equal to weight on an incline.",
+            "Friction opposes relative motion or its tendency.",
+            "Connected ideal objects share the magnitude of acceleration; tensions act along the connecting string."
+          ]
+        },
+        {
+          "heading": "2. Refraction and Snell's law",
+          "body": "Refraction is the change in direction of a wave when its speed changes as it enters another medium. Light entering a medium with a higher refractive index bends towards the normal; entering a lower refractive index it bends away from the normal. Snell's law is n₁sinθ₁=n₂sinθ₂, with angles measured from the normal.",
+          "keyPoints": [
+            "The normal is perpendicular to the boundary at the point of incidence.",
+            "Refractive index n=c/v for a transparent medium.",
+            "Frequency remains unchanged at a boundary while speed and wavelength change.",
+            "Use the correct medium index with its corresponding angle."
+          ]
+        },
+        {
+          "heading": "3. Critical angle and total internal reflection",
+          "body": "Total internal reflection occurs when light travels from an optically denser medium to a less optically dense medium and the angle of incidence exceeds the critical angle. At the critical angle, the refracted ray travels along the boundary. For n₁>n₂, sin C=n₂/n₁.",
+          "keyPoints": [
+            "Total internal reflection requires travel from higher n to lower n.",
+            "At i=C, the angle of refraction is 90°.",
+            "For i>C, the ray is reflected internally.",
+            "Optical fibres use total internal reflection to guide light."
+          ]
+        },
+        {
+          "heading": "4. Diffraction and electrostatics",
+          "body": "Diffraction is the spreading of waves as they pass through an opening or around an obstacle. It is most noticeable when the opening or obstacle size is comparable to the wavelength. Coulomb's law gives the magnitude of the electrostatic force between point charges: F=k|q₁q₂|/r². Like charges repel and unlike charges attract. An electric field describes the force per unit positive test charge.",
+          "keyPoints": [
+            "Smaller openings relative to wavelength generally produce greater spreading.",
+            "Electric field direction is the direction of force on a positive test charge.",
+            "Field lines point away from positive charges and towards negative charges.",
+            "Use SI units and square the separation distance in Coulomb calculations."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Light travels from air (n₁=1.00) into glass (n₂=1.50) at 30° to the normal. Find the refracted angle.",
+          "steps": [
+            "n₁sinθ₁=n₂sinθ₂.",
+            "sinθ₂=(1.00×sin30°)/1.50=0.3333.",
+            "θ₂=sin⁻¹(0.3333)."
+          ],
+          "answer": "θ₂≈19.5°."
+        },
+        {
+          "question": "Find the critical angle for a glass-air boundary with n_glass=1.50 and n_air=1.00.",
+          "steps": [
+            "sinC=n₂/n₁=1.00/1.50.",
+            "C=sin⁻¹(0.6667)."
+          ],
+          "answer": "C≈41.8°."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and practical preparation",
+        "instructions": "Use scientific terminology, show all working and identify variables when planning investigations.",
+        "tasks": [
+          "Draw a free-body diagram for a block on a rough 25° incline and resolve its weight into components.",
+          "A ray enters water (n=1.33) from air at 40°. Calculate the refracted angle.",
+          "Explain the two conditions required for total internal reflection.",
+          "Describe why diffraction is more noticeable through a narrow gap than a wide gap.",
+          "Two charges are separated by 0.20 m. State how the electrostatic force changes if their separation is doubled, keeping charges constant."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-optics-diffraction-electrostatics-q1",
+            "prompt": "The component of weight parallel to an incline at angle θ is…",
+            "options": [
+              "mg cosθ",
+              "mg sinθ",
+              "mg tanθ",
+              "mg"
+            ]
+          },
+          {
+            "id": "g11-physics-optics-diffraction-electrostatics-q2",
+            "prompt": "In Snell's law, angles are measured from the…",
+            "options": [
+              "surface",
+              "normal",
+              "incident ray",
+              "refracted ray"
+            ]
+          },
+          {
+            "id": "g11-physics-optics-diffraction-electrostatics-q3",
+            "prompt": "Total internal reflection occurs when light travels…",
+            "options": [
+              "from lower to higher refractive index",
+              "from higher to lower refractive index with incidence above critical angle",
+              "through a vacuum only",
+              "at normal incidence"
+            ]
+          },
+          {
+            "id": "g11-physics-optics-diffraction-electrostatics-q4",
+            "prompt": "Diffraction is strongest when an opening is…",
+            "options": [
+              "much larger than wavelength",
+              "comparable to wavelength",
+              "perfectly opaque",
+              "unrelated to wavelength"
+            ]
+          },
+          {
+            "id": "g11-physics-optics-diffraction-electrostatics-q5",
+            "prompt": "If charge separation doubles, Coulomb force magnitude becomes…",
+            "options": [
+              "twice as large",
+              "four times as large",
+              "half as large",
+              "one quarter as large"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 2 topic outline. Practical and assessment activities are original learning material, not official DBE assessment items.",
+        "IEB": "The supplied IEB document describes the IEB as using the CAPS subject-content foundation with IEB-specific assessment requirements and school-specific pacing. These original formative lessons follow the listed topic scope; verify formal assessment coverage against the current official IEB Subject Assessment Guidelines and the learner's school plan."
+      }
+    },
+    {
+      "id": "g11-chemistry-intermolecular-forces-states",
+      "grade": 11,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "intermolecular-forces-and-states-of-matter",
+      "topicTitle": "Intermolecular forces and states of matter",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Distinguish intramolecular bonds from intermolecular forces.",
+        "Describe London forces, dipole–dipole attractions and hydrogen bonding.",
+        "Relate intermolecular force strength to boiling point and physical properties.",
+        "Explain particle behaviour in solids, liquids and gases.",
+        "Interpret the three phases of water using molecular structure and hydrogen bonding."
+      ],
+      "prerequisites": [
+        "Grade 11 Lewis structures and molecular polarity",
+        "Electronegativity and bond polarity",
+        "Grade 10 kinetic molecular theory"
+      ],
+      "sections": [
+        {
+          "heading": "1. Bonds within molecules and forces between molecules",
+          "body": "Intramolecular bonds hold atoms together within a molecule or compound. Intermolecular forces are attractions between separate particles. Intermolecular forces are generally weaker than covalent bonds, but they strongly influence boiling point, melting point, viscosity and volatility.",
+          "keyPoints": [
+            "Do not confuse a polar covalent bond with an intermolecular force.",
+            "A molecule may contain polar bonds but be non-polar overall if its geometry is symmetrical.",
+            "Physical changes usually overcome or weaken intermolecular attractions without breaking covalent bonds."
+          ]
+        },
+        {
+          "heading": "2. Types of intermolecular forces",
+          "body": "London dispersion forces arise from temporary fluctuations in electron distribution and occur in all atoms and molecules. Dipole–dipole forces act between permanent polar molecules. Hydrogen bonding is a particularly strong type of dipole attraction when hydrogen is covalently bonded to nitrogen, oxygen or fluorine and is attracted to a lone pair on N, O or F in a neighbouring molecule.",
+          "keyPoints": [
+            "London forces occur in polar and non-polar particles.",
+            "Larger electron clouds are generally more polarizable and can have stronger London forces.",
+            "Dipole–dipole attractions require permanent molecular dipoles.",
+            "Hydrogen bonding requires the appropriate H–N, H–O or H–F bond and a neighbouring lone pair."
+          ]
+        },
+        {
+          "heading": "3. Intermolecular forces and physical properties",
+          "body": "Stronger intermolecular attractions generally require more energy to separate particles, leading to higher boiling points and lower volatility for comparable substances. Molecular size and shape also affect London forces, so comparisons should consider all relevant factors rather than assuming polarity alone determines boiling point.",
+          "keyPoints": [
+            "Higher boiling point often indicates stronger overall intermolecular attractions for comparable substances.",
+            "Volatility is the tendency to evaporate; stronger attractions generally reduce volatility.",
+            "Viscosity can increase when particles attract strongly or molecules are large and entangled."
+          ]
+        },
+        {
+          "heading": "4. States of matter and water",
+          "body": "In a solid, particles vibrate about fixed positions; in a liquid, particles remain close but can move past one another; in a gas, particles are far apart and move rapidly and randomly. Water molecules form hydrogen bonds. These attractions help explain water's relatively high boiling point and unusual density behaviour: ice has an open structure and is less dense than liquid water.",
+          "keyPoints": [
+            "Temperature relates to average kinetic energy of particles.",
+            "During a phase change, energy changes particle potential energy as attractions are overcome or formed.",
+            "Water's hydrogen bonding contributes to its high specific heat capacity and surface tension.",
+            "Density is mass divided by volume; do not assume solids are always denser than liquids."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why water has a higher boiling point than a similar-sized molecule that cannot form hydrogen bonds.",
+          "steps": [
+            "Water molecules form hydrogen bonds with neighbouring molecules.",
+            "More energy is required to separate the molecules during boiling."
+          ],
+          "answer": "Water has a relatively high boiling point because its intermolecular hydrogen bonding is strong."
+        },
+        {
+          "question": "Compare London forces in two non-polar molecules, one with a much larger electron cloud.",
+          "steps": [
+            "The larger molecule is generally more polarizable.",
+            "Its temporary dipoles can induce stronger attractions."
+          ],
+          "answer": "The larger molecule generally has stronger London dispersion forces, assuming comparable shape."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and practical preparation",
+        "instructions": "Use scientific terminology, show all working and identify variables when planning investigations.",
+        "tasks": [
+          "Classify the dominant intermolecular force between non-polar iodine molecules.",
+          "Explain why hydrogen chloride molecules experience dipole–dipole attractions but do not form the same type of hydrogen bonding as water.",
+          "Predict which of two comparable substances with stronger intermolecular attractions is likely to have the higher boiling point.",
+          "Use kinetic molecular theory to compare particle arrangement and movement in a solid, liquid and gas.",
+          "Explain why ice can float on liquid water using the molecular structure of ice."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-chemistry-intermolecular-forces-states-q1",
+            "prompt": "London dispersion forces occur…",
+            "options": [
+              "only in polar molecules",
+              "in all atoms and molecules",
+              "only in water",
+              "only in ionic solids"
+            ]
+          },
+          {
+            "id": "g11-chemistry-intermolecular-forces-states-q2",
+            "prompt": "Hydrogen bonding commonly requires hydrogen bonded to…",
+            "options": [
+              "carbon, silicon or sulfur",
+              "nitrogen, oxygen or fluorine",
+              "any metal",
+              "a noble gas"
+            ]
+          },
+          {
+            "id": "g11-chemistry-intermolecular-forces-states-q3",
+            "prompt": "Stronger intermolecular attractions generally lead to…",
+            "options": [
+              "lower boiling points",
+              "higher boiling points",
+              "no change in phase behaviour",
+              "zero kinetic energy"
+            ]
+          },
+          {
+            "id": "g11-chemistry-intermolecular-forces-states-q4",
+            "prompt": "Particles in a liquid…",
+            "options": [
+              "are fixed in a lattice",
+              "are far apart with negligible attraction",
+              "remain close and move past one another",
+              "do not move"
+            ]
+          },
+          {
+            "id": "g11-chemistry-intermolecular-forces-states-q5",
+            "prompt": "Ice is less dense than liquid water mainly because…",
+            "options": [
+              "its molecules disappear",
+              "hydrogen bonds create an open structure",
+              "it contains no hydrogen bonds",
+              "its mass becomes zero"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 2 topic outline. Practical and assessment activities are original learning material, not official DBE assessment items.",
+        "IEB": "The supplied IEB document describes the IEB as using the CAPS subject-content foundation with IEB-specific assessment requirements and school-specific pacing. These original formative lessons follow the listed topic scope; verify formal assessment coverage against the current official IEB Subject Assessment Guidelines and the learner's school plan."
+      }
+    },
+    {
+      "id": "g11-life-photosynthesis-respiration-nutrition",
+      "grade": 11,
+      "term": 2,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "photosynthesis-cellular-respiration-and-animal-nutrition",
+      "topicTitle": "Photosynthesis, cellular respiration and animal nutrition",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 60,
+      "objectives": [
+        "Explain the role of photosynthesis in energy transfer and ecosystem productivity.",
+        "Relate chloroplast structure to photosynthesis and describe factors affecting its rate.",
+        "Compare aerobic and anaerobic cellular respiration and the role of ATP.",
+        "Describe the human digestive system and the roles of digestive enzymes.",
+        "Explain absorption, assimilation and the importance of a balanced diet."
+      ],
+      "prerequisites": [
+        "Grade 10 chemistry of life and cell organelles",
+        "Plant tissues and leaf structure",
+        "Basic human organ systems and biological molecules"
+      ],
+      "sections": [
+        {
+          "heading": "1. Photosynthesis and chloroplast structure",
+          "body": "Photosynthesis converts light energy into chemical energy stored in organic molecules. In green plants it occurs mainly in chloroplasts. Chlorophyll in the thylakoid membranes absorbs light energy. Carbon dioxide and water are used to produce glucose, with oxygen released. The simplified balanced equation is 6CO₂+6H₂O → C₆H₁₂O₆+6O₂, in the presence of light and chlorophyll.",
+          "keyPoints": [
+            "Chloroplasts contain internal membranes that increase the surface area for light-dependent reactions.",
+            "Light energy is converted into chemical energy carriers including ATP.",
+            "The products of photosynthesis support plant growth and food chains.",
+            "Oxygen released during photosynthesis comes from water splitting in the light-dependent stage."
+          ]
+        },
+        {
+          "heading": "2. Factors affecting photosynthesis",
+          "body": "The rate of photosynthesis can be affected by light intensity, carbon dioxide concentration and temperature. If one factor is in short supply, it may limit the rate even when other factors are abundant. At very high temperatures, enzymes involved in photosynthesis may lose their functional shape.",
+          "keyPoints": [
+            "A limiting factor restricts the rate when other conditions are favourable.",
+            "Increasing light intensity may increase rate until another factor becomes limiting.",
+            "Increasing carbon dioxide can raise rate up to a saturation point.",
+            "Temperature has an optimum range for enzyme-controlled reactions."
+          ]
+        },
+        {
+          "heading": "3. Cellular respiration and ATP",
+          "body": "Cellular respiration releases energy from organic molecules and transfers some of it to ATP, which powers cellular processes. Aerobic respiration uses oxygen and releases more energy per glucose molecule than anaerobic pathways. In human muscle cells, anaerobic respiration produces lactic acid when oxygen supply cannot meet demand; in yeast, anaerobic respiration produces ethanol and carbon dioxide.",
+          "keyPoints": [
+            "Aerobic respiration occurs mainly in mitochondria after glycolysis in the cytoplasm.",
+            "ATP is an immediate energy carrier used by cells.",
+            "Photosynthesis stores energy in organic compounds; respiration releases energy from them.",
+            "Do not confuse breathing (ventilation) with cellular respiration."
+          ]
+        },
+        {
+          "heading": "4. Animal nutrition and digestion",
+          "body": "A balanced diet supplies carbohydrates, proteins, lipids, vitamins, minerals, fibre and water in suitable amounts. Digestion mechanically and chemically breaks large food molecules into smaller soluble molecules that can be absorbed. The alimentary canal includes the mouth, oesophagus, stomach, small intestine, large intestine, rectum and anus. The liver produces bile, which emulsifies fats; bile is not an enzyme.",
+          "keyPoints": [
+            "Amylase digests starch into smaller carbohydrates.",
+            "Proteases break proteins into peptides and amino acids.",
+            "Lipases break lipids into fatty acids and glycerol.",
+            "Most nutrient absorption occurs through villi in the small intestine.",
+            "Assimilation is the use of absorbed nutrients by cells and tissues."
+          ]
+        },
+        {
+          "heading": "5. Absorption and practical investigation",
+          "body": "Villi and microvilli increase the surface area of the small intestine. Their thin epithelial lining and rich blood supply support efficient absorption. Practical work can investigate food nutrients using suitable reagents and controls. Results should be recorded clearly, interpreted against expected colour changes and evaluated for reliability and validity.",
+          "keyPoints": [
+            "Glucose can be tested using Benedict's solution with heating.",
+            "Starch can be tested using iodine solution.",
+            "Protein can be tested using Biuret reagent.",
+            "A positive test must be interpreted with the correct reagent and procedure.",
+            "Use controls and repeat tests where appropriate."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A plant is placed in bright light, but carbon dioxide concentration is very low. Explain why photosynthesis may remain slow.",
+          "steps": [
+            "Carbon dioxide is a raw material for photosynthesis.",
+            "A shortage of carbon dioxide can become the limiting factor even when light is abundant."
+          ],
+          "answer": "The rate remains limited by carbon dioxide availability."
+        },
+        {
+          "question": "A learner tests a food sample with iodine and observes a blue-black colour. Interpret the result.",
+          "steps": [
+            "Iodine solution changes from brown/yellow to blue-black when starch is present."
+          ],
+          "answer": "The food sample contains starch."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and practical preparation",
+        "instructions": "Use scientific terminology, show all working and identify variables when planning investigations.",
+        "tasks": [
+          "Write the balanced word equation for photosynthesis and identify the energy input.",
+          "Design an investigation to test how light intensity affects photosynthesis, identifying independent, dependent and controlled variables.",
+          "Compare aerobic respiration with anaerobic respiration in human muscle cells.",
+          "Explain why bile is important in fat digestion even though it is not an enzyme.",
+          "Describe how villi are adapted for absorption and name the products of protein digestion."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-photosynthesis-respiration-nutrition-q1",
+            "prompt": "The organelle where photosynthesis occurs is the…",
+            "options": [
+              "mitochondrion",
+              "chloroplast",
+              "ribosome",
+              "nucleus"
+            ]
+          },
+          {
+            "id": "g11-life-photosynthesis-respiration-nutrition-q2",
+            "prompt": "Which factor can limit photosynthesis when light is abundant?",
+            "options": [
+              "carbon dioxide concentration",
+              "the colour of the pot",
+              "soil texture only",
+              "wind direction only"
+            ]
+          },
+          {
+            "id": "g11-life-photosynthesis-respiration-nutrition-q3",
+            "prompt": "The main immediate energy carrier in cells is…",
+            "options": [
+              "DNA",
+              "ATP",
+              "starch",
+              "cellulose"
+            ]
+          },
+          {
+            "id": "g11-life-photosynthesis-respiration-nutrition-q4",
+            "prompt": "Bile assists digestion by…",
+            "options": [
+              "breaking proteins into amino acids",
+              "emulsifying fats",
+              "digesting starch",
+              "absorbing glucose"
+            ]
+          },
+          {
+            "id": "g11-life-photosynthesis-respiration-nutrition-q5",
+            "prompt": "Most absorption of digested nutrients occurs in the…",
+            "options": [
+              "stomach",
+              "oesophagus",
+              "small intestine",
+              "large intestine"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 2 topic outline. Practical and assessment activities are original learning material, not official DBE assessment items.",
+        "IEB": "The supplied IEB document describes the IEB as using the CAPS subject-content foundation with IEB-specific assessment requirements and school-specific pacing. These original formative lessons follow the listed topic scope; verify formal assessment coverage against the current official IEB Subject Assessment Guidelines and the learner's school plan."
       }
     }
   ]
