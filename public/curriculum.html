@@ -40,21 +40,21 @@ footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-
 @media(max-width:680px){.lesson-cols{grid-template-columns:1fr}.lesson-library{padding:16px}.lesson-card{padding:16px}}
 
 /* Learning dashboard and focused lesson reader */
-.topic-dashboard{margin:22px 0 30px}
-.topic-dashboard-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.topic-dashboard{margin:8px 0 30px}
+.topic-dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;padding:4px 2px}.topic-dashboard-head h2{font:800 clamp(1.55rem,3vw,2.1rem) "Bricolage Grotesque",sans-serif;margin:0;color:#26364f}.topic-dashboard-head p{margin:6px 0 0;color:#68768b;font-size:.98rem}
 .topic-dashboard-head h2{font:800 clamp(1.5rem,3vw,2rem) "Bricolage Grotesque",sans-serif;margin:0}
 .topic-dashboard-head p{margin:4px 0 0;color:var(--muted)}
-.term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.term-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(27,48,85,.04)}
+.term-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.term-panel{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}.term-panel-head{padding:0 3px 10px;border-bottom:1px solid #e6eaf0;margin-bottom:13px}.term-panel-head h3{font:700 1rem "IBM Plex Sans",sans-serif;color:#59677d}.term-panel-head .chip{background:transparent;color:#7b8799;padding:0;font-weight:600}
 .term-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
 .term-panel-head h3{font:800 1.1rem "Bricolage Grotesque",sans-serif;margin:0}
-.topic-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.topic-tile{width:100%;min-height:126px;text-align:left;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f7f9ff);padding:14px;cursor:pointer;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s}
-.topic-tile:hover,.topic-tile:focus-visible{transform:translateY(-2px);border-color:#9eb8f4;box-shadow:0 12px 26px rgba(36,87,214,.12);outline:0}
-.tile-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#eaf0ff;color:var(--primary);font-size:1.15rem;margin-bottom:11px}
-.topic-tile strong{display:block;font-size:.96rem;line-height:1.3}
-.tile-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px;color:var(--muted);font-size:.78rem}
-.tile-arrow{color:var(--primary);font-weight:800}
+.topic-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topic-tile{width:100%;min-height:154px;text-align:left;border:1px solid #e7eaf0;border-radius:17px;background:#fff;padding:18px;cursor:pointer;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 5px 16px rgba(31,48,75,.035);display:flex;flex-direction:column;align-items:flex-start}
+.topic-tile:hover,.topic-tile:focus-visible{transform:translateY(-2px);border-color:#c5d3e8;box-shadow:0 12px 25px rgba(31,48,75,.09);outline:0}.topic-tile:nth-child(4n+1) .tile-icon{background:#fff1df;color:#9b672c}.topic-tile:nth-child(4n+2) .tile-icon{background:#e8f4ec;color:#397451}.topic-tile:nth-child(4n+3) .tile-icon{background:#edf0ff;color:#5867a8}.topic-tile:nth-child(4n) .tile-icon{background:#f9eaf0;color:#a45d79}
+.tile-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#edf3ff;color:#365da8;font-size:1.2rem;margin-bottom:14px}
+.topic-tile strong{display:block;font-size:1.02rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.tile-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding-top:14px;color:#788498;font-size:.82rem;width:100%;font-weight:500}
+.tile-arrow{color:#345b9c;font-weight:700}
 .lesson-reader{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start;margin:26px 0}
 .lesson-sidebar{position:sticky;top:82px;background:#111f40;color:#fff;border-radius:18px;padding:18px;max-height:calc(100vh - 105px);overflow:auto;box-shadow:var(--shadow)}
 .sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
@@ -85,8 +85,8 @@ footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-
  .reader-mobile-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
  .reader-mobile-nav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;color:var(--ink);font-weight:700}
  .reader-examples,.reader-main .lesson-cols{grid-template-columns:1fr}
- .topic-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
- .topic-tile{min-height:118px;padding:12px}
+ .topic-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .topic-tile{min-height:145px;padding:14px}
  .reader-block{padding:17px}
 }
 @media(max-width:390px){.topic-tiles{grid-template-columns:1fr}}
@@ -139,16 +139,16 @@ footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-
    library.innerHTML='<div class="eyebrow">Original learning content</div><h2>Lesson studio</h2><p>Detailed lesson modules for this selection are being developed in sequence.</p>';
    return;
   }
-  const topicIcon=subject==='MATHEMATICS'?'∑':subject==='PHYSICAL_SCIENCES'?'⚛':'♧';
+  const topicIcon=subject==='MATHEMATICS'?'＋':subject==='PHYSICAL_SCIENCES'?'⚗':'🌱';
   const selected=matching.find(m=>m.id===selectedModuleId);
   if(!selected){
    const terms=[...new Set(matching.map(m=>m.term))].sort((a,b)=>a-b);
-   library.innerHTML='<div class="topic-dashboard"><div class="topic-dashboard-head"><div><div class="eyebrow">Your learning space</div><h2>Choose a topic to begin</h2><p>Open a topic to view its lesson, examples and activities.</p></div><span class="chip">'+matching.length+' lessons</span></div><div class="term-grid">'+terms.map(term=>{
+   library.innerHTML='<div class="topic-dashboard"><div class="topic-dashboard-head"><div><div class="eyebrow" style="color:#8a96a8;letter-spacing:.08em">YOUR SUBJECT</div><h2>What would you like to work on?</h2><p>Choose a topic below. You can take it one step at a time.</p></div><span class="chip">'+matching.length+' topics</span></div><div class="term-grid">'+terms.map(term=>{
     const items=matching.filter(m=>m.term===term);
     return '<section class="term-panel"><div class="term-panel-head"><h3>Term '+term+'</h3><span class="chip">'+items.length+' topics</span></div><div class="topic-tiles">'+items.map(module=>{
      const prior=attempts.filter(a=>a.topic_slug===module.topicSlug&&a.curriculum===path&&Number(a.grade)===Number(grade));
      const best=prior.reduce((max,a)=>Math.max(max,Number(a.score||0)/Math.max(1,Number(a.max_score||1))*100),0);
-     return '<button type="button" class="topic-tile" data-open-module="'+esc(module.id)+'"><span class="tile-icon">'+topicIcon+'</span><strong>'+esc(module.topicTitle)+'</strong><span class="tile-foot"><span>'+module.durationMinutes+' min · '+(prior.length?Math.round(best)+'% best':'Not started')+'</span><span class="tile-arrow">Open →</span></span></button>';
+     return '<button type="button" class="topic-tile" data-open-module="'+esc(module.id)+'"><span class="tile-icon" aria-hidden="true">'+topicIcon+'</span><strong>'+esc(module.topicTitle)+'</strong><span class="tile-foot"><span>'+(prior.length?'Your best: '+Math.round(best)+'%':module.durationMinutes+' min · Start when ready')+'</span><span class="tile-arrow">Start topic →</span></span></button>';
     }).join('')+'</div></section>';
    }).join('')+'</div></div>';
    library.querySelectorAll('[data-open-module]').forEach(button=>button.addEventListener('click',()=>{
@@ -192,9 +192,9 @@ footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-
   const path=$('curriculum').value,grade=$('grade').value,subject=$('subject').value;
   const record=curriculum.pathways[path]?.[subject]?.[grade],chipClass=path==='IEB'?'chip ieb':'chip';
   if(!record){content.innerHTML='<div class="empty">No curriculum record is available for this selection.</div>';renderLessons(path,grade,subject);return}
-  const terms=record.terms.map(term=>'<section class="term"><div class="term-head"><h3>Term '+term.term+'</h3><span class="'+chipClass+'">'+term.topics.length+' topic groups</span></div><div class="term-body">'+term.topics.map(topic=>'<details class="topic"><summary><span>'+esc(topic.title)+'</span><span class="chip">'+topic.subtopics.length+' subtopics</span></summary><ul class="subtopics">'+topic.subtopics.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></details>').join('')+'</div></section>').join('');
-  const note=record.note?'<div class="note">'+esc(record.note)+'</div>':'';
-  content.innerHTML='<div class="summary"><h2>'+esc(labels[subject])+' · Grade '+grade+'</h2><span class="'+chipClass+'">'+path+' pathway</span></div><div class="note">'+esc(path==='IEB'?curriculum.sourceNotes.IEB:curriculum.sourceNotes.CAPS)+'</div>'+note+terms;
+  content.hidden=true;
+  content.innerHTML='';
+  library.setAttribute('aria-label',esc(labels[subject])+' Grade '+grade+' lessons');
   renderLessons(path,grade,subject);
  }
  ['curriculum','grade','subject'].forEach(id=>$(id).addEventListener('change',render));
