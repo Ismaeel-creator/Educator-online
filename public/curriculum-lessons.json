@@ -1,6 +1,6 @@
 {
-  "version": "2026.7",
-  "description": "Original lessons aligned to supplied 2026 CAPS and IEB planning summaries. Includes Grade 10 Term 4 quantitative chemistry, hydrosphere and Life Sciences consolidation/investigation practice, with further topic-level expansion continuing.",
+  "version": "2026.8",
+  "description": "Original CAPS and IEB-aligned lessons with detailed topic-level instruction, worked examples, activities and private server-side formative assessment keys.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -8784,6 +8784,323 @@
       "pathwayNotes": {
         "CAPS": "Aligned to the supplied 2026 CAPS Grade 10 Term 4 outline. This is original formative learning material, not an official DBE assessment.",
         "IEB": "The supplied IEB planning summary follows the CAPS subject-content foundation while applying IEB-specific assessment requirements. Confirm school pacing and current official IEB assessment guidance before formal assessment use."
+      }
+    },
+    {
+      "id": "g11-maths-number-patterns-analytical-geometry",
+      "grade": 11,
+      "term": 1,
+      "subject": "MATHEMATICS",
+      "topicSlug": "quadratic-patterns-and-analytical-geometry",
+      "topicTitle": "Quadratic number patterns and analytical geometry",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Identify arithmetic, geometric and quadratic sequences from their differences or ratios.",
+        "Determine a general term for a quadratic pattern using constant second differences.",
+        "Use the distance, midpoint and gradient formulae in coordinate geometry.",
+        "Determine equations of straight lines and test parallel or perpendicular relationships.",
+        "Communicate algebraic reasoning clearly and verify results."
+      ],
+      "prerequisites": [
+        "Grade 10 linear and quadratic patterns",
+        "Coordinate plane, gradient and straight-line equations",
+        "Factorisation and algebraic manipulation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Quadratic number patterns",
+          "body": "A sequence is quadratic when its first differences are not constant but its second differences are constant. For consecutive terms, calculate the first differences by subtracting each term from the next. Then calculate the differences between those first differences. If the second differences are constant, the general term can be written as Tₙ = an² + bn + c. The constant second difference equals 2a.",
+          "keyPoints": [
+            "First difference: subtract consecutive terms.",
+            "Second difference: subtract consecutive first differences.",
+            "For Tₙ = an² + bn + c, the second difference is 2a.",
+            "Substitute known term values to determine b and c.",
+            "Check the rule against more than the first two terms."
+          ]
+        },
+        {
+          "heading": "2. Finding a quadratic general term",
+          "body": "Use the constant second difference to find a. Substitute n=1, n=2 and another known position into Tₙ = an² + bn + c. Solve the resulting equations for b and c. A correct rule must generate every listed term, not just fit one pair.",
+          "keyPoints": [
+            "Find a from half the constant second difference.",
+            "Use two terms to form simultaneous equations for b and c.",
+            "Substitute the final rule into the original sequence.",
+            "State the position n clearly; n begins at 1 unless defined otherwise."
+          ]
+        },
+        {
+          "heading": "3. Coordinate geometry tools",
+          "body": "For A(x₁,y₁) and B(x₂,y₂), gradient m = (y₂−y₁)/(x₂−x₁), midpoint M = ((x₁+x₂)/2,(y₁+y₂)/2), and distance AB = √((x₂−x₁)²+(y₂−y₁)²). A straight line can be written as y=mx+c. Parallel non-vertical lines have equal gradients; perpendicular non-vertical lines have gradients whose product is −1.",
+          "keyPoints": [
+            "Keep coordinate order consistent when subtracting.",
+            "Distance is non-negative and includes square roots.",
+            "The midpoint lies halfway between the endpoints.",
+            "Use y−y₁=m(x−x₁) when a point and gradient are known.",
+            "Check perpendicularity using m₁m₂=−1 where both gradients are defined."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the general term for 3, 8, 15, 24, 35, …",
+          "steps": [
+            "First differences: 5, 7, 9, 11.",
+            "Second differences: 2, 2, 2, so 2a=2 and a=1.",
+            "Tₙ=n²+bn+c. Using n=1: b+c=2. Using n=2: 2b+c=4.",
+            "Subtract to get b=2, then c=0."
+          ],
+          "answer": "Tₙ=n²+2n."
+        },
+        {
+          "question": "Find the gradient, midpoint and distance between A(1,2) and B(5,5).",
+          "steps": [
+            "m=(5−2)/(5−1)=3/4.",
+            "M=((1+5)/2,(2+5)/2)=(3,7/2).",
+            "AB=√((5−1)²+(5−2)²)=√(16+9)=5."
+          ],
+          "answer": "Gradient 3/4; midpoint (3, 7/2); distance 5 units."
+        }
+      ],
+      "activity": {
+        "title": "Structured practice",
+        "instructions": "Show every step, include units in Physics calculations, and explain mathematical reasoning where requested.",
+        "tasks": [
+          "Determine whether 2, 6, 12, 20, 30, … is quadratic. Show both difference rows.",
+          "Find the general term for 4, 9, 16, 25, 36, … and verify the sixth term.",
+          "For P(−2,3) and Q(4,−1), calculate the gradient, midpoint and distance.",
+          "Find the equation of the line with gradient 2 passing through (3,−1).",
+          "A line has gradient −1/3. Determine the gradient of a line perpendicular to it and explain your reasoning."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-number-patterns-analytical-geometry-q1",
+            "prompt": "The second differences of a quadratic sequence are…",
+            "options": [
+              "always zero",
+              "constant",
+              "always negative",
+              "equal to the first term"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-analytical-geometry-q2",
+            "prompt": "If the constant second difference is 6, the coefficient a in Tₙ=an²+bn+c is…",
+            "options": [
+              "6",
+              "3",
+              "12",
+              "−3"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-analytical-geometry-q3",
+            "prompt": "The gradient between (2,1) and (6,9) is…",
+            "options": [
+              "1/2",
+              "2",
+              "4",
+              "8"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-analytical-geometry-q4",
+            "prompt": "The midpoint of (−2,4) and (6,2) is…",
+            "options": [
+              "(4,6)",
+              "(2,3)",
+              "(2,1)",
+              "(−4,2)"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-analytical-geometry-q5",
+            "prompt": "A line perpendicular to a line with gradient 4 has gradient…",
+            "options": [
+              "4",
+              "−4",
+              "1/4",
+              "−1/4"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 1 topic outline. These are original learning notes and formative questions, not official DBE examination material.",
+        "IEB": "Mapped to the supplied 2026 IEB Grade 11 Term 1 teaching-planning summary. The source describes this as a recommended sequence; individual IEB schools may arrange content differently. Confirm formal assessment scope against the current official IEB Subject Assessment Guidelines."
+      }
+    },
+    {
+      "id": "g11-physics-motion-gravitation-force-systems",
+      "grade": 11,
+      "term": 1,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "motion-gravitation-and-force-systems",
+      "topicTitle": "Motion, gravitation and force systems",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Distinguish position, displacement, distance, speed, velocity and acceleration.",
+        "Interpret displacement-time and velocity-time graphs.",
+        "Apply constant-acceleration equations to vertical motion where appropriate.",
+        "Explain Newton's universal law of gravitation and distinguish mass from weight.",
+        "Draw free-body diagrams and resolve forces into components."
+      ],
+      "prerequisites": [
+        "Grade 10 motion in one dimension",
+        "Grade 10 vectors and energy",
+        "Grade 10 algebra and graph interpretation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Describing motion",
+          "body": "Distance is the total path length travelled and is a scalar. Displacement is the change in position and is a vector. Average speed is distance divided by elapsed time; average velocity is displacement divided by elapsed time. Acceleration is the rate of change of velocity. Use SI units: metres, seconds, metres per second and metres per second squared.",
+          "keyPoints": [
+            "Displacement includes direction; distance does not.",
+            "Velocity can be positive or negative relative to a chosen direction.",
+            "Acceleration describes change in velocity, not simply movement.",
+            "Choose a positive direction before solving a one-dimensional problem."
+          ]
+        },
+        {
+          "heading": "2. Motion graphs and equations",
+          "body": "The gradient of a displacement-time graph gives velocity. The gradient of a velocity-time graph gives acceleration, while the signed area under a velocity-time graph gives displacement. For constant acceleration, the equations include v_f=v_i+at, Δx=v_i t+½at² and v_f²=v_i²+2aΔx. Select an equation that contains the known values and the required unknown.",
+          "keyPoints": [
+            "A horizontal displacement-time graph indicates zero velocity.",
+            "A horizontal velocity-time graph indicates zero acceleration.",
+            "Area below the time axis is negative displacement.",
+            "Use a consistent sign convention for vertical motion.",
+            "The constant-acceleration equations do not apply unchanged when acceleration varies."
+          ]
+        },
+        {
+          "heading": "3. Gravitation and weight",
+          "body": "Newton's law of universal gravitation states that two masses attract with force F=Gm₁m₂/r², where r is the distance between their centres. Near Earth's surface, weight is the gravitational force on an object and is calculated using W=mg. Mass is measured in kilograms and does not depend on location; weight is a force measured in newtons and depends on gravitational field strength.",
+          "keyPoints": [
+            "Gravitational force acts along the line joining the centres of the masses.",
+            "Increasing separation reduces gravitational force according to the inverse-square relationship.",
+            "Weight is not the same quantity as mass.",
+            "Use g≈9.8 m·s⁻² near Earth's surface unless another value is supplied."
+          ]
+        },
+        {
+          "heading": "4. Free-body diagrams and force components",
+          "body": "A free-body diagram shows the forces acting on one selected object. Common forces include weight, normal force, friction, tension and an applied force. Resolve angled forces into perpendicular components before applying Newton's second law, ΣF=ma. In equilibrium, the resultant force is zero; otherwise the object accelerates in the direction of the resultant force.",
+          "keyPoints": [
+            "Draw only forces acting on the chosen object.",
+            "Weight acts vertically downward near Earth's surface.",
+            "Normal force acts perpendicular to a contact surface.",
+            "Friction acts parallel to the surface and opposes relative motion or its tendency.",
+            "Resolve a force F at angle θ into Fx=Fcosθ and Fy=Fsinθ when θ is measured from the horizontal."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A cyclist changes velocity from 4 m·s⁻¹ to 16 m·s⁻¹ in 6 s. Find the average acceleration.",
+          "steps": [
+            "a=(v_f−v_i)/t.",
+            "a=(16−4)/6=12/6."
+          ],
+          "answer": "a=2 m·s⁻²."
+        },
+        {
+          "question": "A 5 kg object is near Earth's surface. Calculate its weight using g=9.8 m·s⁻².",
+          "steps": [
+            "W=mg.",
+            "W=5×9.8."
+          ],
+          "answer": "W=49 N downward."
+        },
+        {
+          "question": "A 20 N force acts at 30° above the horizontal. Find its horizontal and vertical components.",
+          "steps": [
+            "Fx=20cos30°≈17.3 N.",
+            "Fy=20sin30°=10 N."
+          ],
+          "answer": "Horizontal component ≈17.3 N; vertical component =10 N."
+        }
+      ],
+      "activity": {
+        "title": "Structured practice",
+        "instructions": "Show every step, include units in Physics calculations, and explain mathematical reasoning where requested.",
+        "tasks": [
+          "A vehicle accelerates uniformly from rest to 20 m·s⁻¹ in 5 s. Calculate its acceleration and displacement.",
+          "Describe what the gradient and area of a velocity-time graph represent.",
+          "Explain why an astronaut's mass remains the same on the Moon while their weight changes.",
+          "Draw a free-body diagram for a box pulled horizontally across a rough floor. Label all forces.",
+          "Resolve a 50 N force acting at 37° above the horizontal into horizontal and vertical components."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-motion-gravitation-force-systems-q1",
+            "prompt": "The gradient of a displacement-time graph represents…",
+            "options": [
+              "acceleration",
+              "velocity",
+              "force",
+              "distance"
+            ]
+          },
+          {
+            "id": "g11-physics-motion-gravitation-force-systems-q2",
+            "prompt": "The area under a velocity-time graph represents…",
+            "options": [
+              "acceleration",
+              "force",
+              "displacement",
+              "mass"
+            ]
+          },
+          {
+            "id": "g11-physics-motion-gravitation-force-systems-q3",
+            "prompt": "An object's weight near Earth's surface is calculated using…",
+            "options": [
+              "W=m/g",
+              "W=mg",
+              "W=ma²",
+              "W=g/m"
+            ]
+          },
+          {
+            "id": "g11-physics-motion-gravitation-force-systems-q4",
+            "prompt": "The SI unit of acceleration is…",
+            "options": [
+              "m·s⁻¹",
+              "m·s⁻²",
+              "N·kg",
+              "kg·m"
+            ]
+          },
+          {
+            "id": "g11-physics-motion-gravitation-force-systems-q5",
+            "prompt": "A 10 N force at 60° above the horizontal has a vertical component of…",
+            "options": [
+              "5 N",
+              "8.66 N",
+              "10 N",
+              "17.32 N"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS Grade 11 Term 1 topic outline. These are original learning notes and formative questions, not official DBE examination material.",
+        "IEB": "Mapped to the supplied 2026 IEB Grade 11 Term 1 teaching-planning summary. The source describes this as a recommended sequence; individual IEB schools may arrange content differently. Confirm formal assessment scope against the current official IEB Subject Assessment Guidelines."
       }
     }
   ]
