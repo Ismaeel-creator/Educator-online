@@ -156,7 +156,7 @@ test('tutor can only view assessment progress for an actively assigned learner',
 
 test('published lesson modules have complete private answer keys', async () => {
   const lessons = JSON.parse(await readFile(new URL('../public/curriculum-lessons.json', import.meta.url), 'utf8'));
-  assert.equal(lessons.modules.length, 20);
+  assert.equal(lessons.modules.length, 32);
   const ids = new Set();
   for (const module of lessons.modules) {
     assert.ok(module.curricula.length > 0);
@@ -172,9 +172,10 @@ test('published lesson modules have complete private answer keys', async () => {
     }
     ids.add(module.id);
   }
-  assert.equal(ids.size, 20);
+  assert.equal(ids.size, 32);
   assert.equal(lessons.modules.filter(module => module.term === 1).length, 8);
   assert.equal(lessons.modules.filter(module => module.term === 2).length, 12);
+  assert.equal(lessons.modules.filter(module => module.term === 3).length, 12);
 });
 
 test('unknown assessment module IDs are rejected without exposing prototype properties', async () => {
