@@ -229,7 +229,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
   }
   if (req.method==='GET' && path==='/v1/learner/guardians') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'}); if(authUser.role!=='LEARNER') return send(res,403,{error:'FORBIDDEN'});
-    const r=await pool.query("SELECT l.id,l.status,l.relationship,l.created_at,u.display_name AS guardian_name,u.email AS guardian_email FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 UNION ALL SELECT c.id,'CONTACT' AS status,c.relationship,c.created_at,c.guardian_name,c.guardian_email FROM learner_guardian_contacts c WHERE c.learner_id=$1 ORDER BY created_at DESC",[authUser.id]); return send(res,200,{items:r.rows});
+    const r=await pool.query("SELECT l.id,l.status::text AS status,l.relationship,l.created_at,u.display_name AS guardian_name,u.email AS guardian_email FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 UNION ALL SELECT c.id,'CONTACT' AS status,c.relationship,c.created_at,c.guardian_name,c.guardian_email FROM learner_guardian_contacts c WHERE c.learner_id=$1 ORDER BY created_at DESC",[authUser.id]); return send(res,200,{items:r.rows});
   }
   if (req.method==='GET' && path==='/v1/tutor/dashboard') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'});
