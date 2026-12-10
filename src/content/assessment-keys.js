@@ -671,4 +671,40 @@ export const assessmentKeys = {
       "g12-life-evolution-q5": 1
     }
   }
+  "g12-maths-final-nsc-revision": {
+    "grade": 12,
+    "subject": "MATHEMATICS",
+    "topicSlug": "final-nsc-comprehensive-revision",
+    "answers": {
+      "g12-maths-final-nsc-revision-q1": 1,
+      "g12-maths-final-nsc-revision-q2": 1,
+      "g12-maths-final-nsc-revision-q3": 0,
+      "g12-maths-final-nsc-revision-q4": 1,
+      "g12-maths-final-nsc-revision-q5": 1
+    }
+  },
+  "g12-physics-paper1-final-revision": {
+    "grade": 12,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "physics-paper1-final-nsc-preparation",
+    "answers": {
+      "g12-physics-paper1-final-revision-q1": 0,
+      "g12-physics-paper1-final-revision-q2": 1,
+      "g12-physics-paper1-final-revision-q3": 0,
+      "g12-physics-paper1-final-revision-q4": 1,
+      "g12-physics-paper1-final-revision-q5": 0
+    }
+  },
+  "g12-life-final-nsc-revision": {
+    "grade": 12,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "life-sciences-final-nsc-revision",
+    "answers": {
+      "g12-life-final-nsc-revision-q1": 0,
+      "g12-life-final-nsc-revision-q2": 0,
+      "g12-life-final-nsc-revision-q3": 1,
+      "g12-life-final-nsc-revision-q4": 1,
+      "g12-life-final-nsc-revision-q5": 0
+    }
+  }
 };
