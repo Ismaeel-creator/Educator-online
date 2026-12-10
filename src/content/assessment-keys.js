@@ -527,4 +527,76 @@ export const assessmentKeys = {
       "g12-life-dna-meiosis-genetics-q5": 1
     }
   }
+  "g11-maths-geometry-probability-finance": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "measurement-euclidean-trigonometry-probability-finance",
+    "answers": {
+      "g11-maths-geometry-probability-finance-q1": 1,
+      "g11-maths-geometry-probability-finance-q2": 2,
+      "g11-maths-geometry-probability-finance-q3": 0,
+      "g11-maths-geometry-probability-finance-q4": 1,
+      "g11-maths-geometry-probability-finance-q5": 2
+    }
+  },
+  "g11-physics-electricity-gases-stoichiometry": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "electricity-faraday-ideal-gases-energy-stoichiometry",
+    "answers": {
+      "g11-physics-electricity-gases-stoichiometry-q1": 0,
+      "g11-physics-electricity-gases-stoichiometry-q2": 1,
+      "g11-physics-electricity-gases-stoichiometry-q3": 0,
+      "g11-physics-electricity-gases-stoichiometry-q4": 1,
+      "g11-physics-electricity-gases-stoichiometry-q5": 1
+    }
+  },
+  "g11-life-gas-excretion-population": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "gaseous-exchange-excretion-population-ecology",
+    "answers": {
+      "g11-life-gas-excretion-population-q1": 2,
+      "g11-life-gas-excretion-population-q2": 1,
+      "g11-life-gas-excretion-population-q3": 2,
+      "g11-life-gas-excretion-population-q4": 0,
+      "g11-life-gas-excretion-population-q5": 1
+    }
+  },
+  "g12-maths-calculus-trigonometry-circles": {
+    "grade": 12,
+    "subject": "MATHEMATICS",
+    "topicSlug": "calculus-trigonometry-analytical-geometry-grade12",
+    "answers": {
+      "g12-maths-calculus-trigonometry-circles-q1": 1,
+      "g12-maths-calculus-trigonometry-circles-q2": 1,
+      "g12-maths-calculus-trigonometry-circles-q3": 1,
+      "g12-maths-calculus-trigonometry-circles-q4": 1,
+      "g12-maths-calculus-trigonometry-circles-q5": 2
+    }
+  },
+  "g12-physics-doppler-circuits-equilibrium-acids": {
+    "grade": 12,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "doppler-electrodynamics-reaction-rates-equilibrium-acids",
+    "answers": {
+      "g12-physics-doppler-circuits-equilibrium-acids-q1": 1,
+      "g12-physics-doppler-circuits-equilibrium-acids-q2": 1,
+      "g12-physics-doppler-circuits-equilibrium-acids-q3": 1,
+      "g12-physics-doppler-circuits-equilibrium-acids-q4": 1,
+      "g12-physics-doppler-circuits-equilibrium-acids-q5": 1
+    }
+  },
+  "g12-life-genetics-homeostasis-response": {
+    "grade": 12,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "genetics-human-response-endocrine-homeostasis-plant-response",
+    "answers": {
+      "g12-life-genetics-homeostasis-response-q1": 1,
+      "g12-life-genetics-homeostasis-response-q2": 0,
+      "g12-life-genetics-homeostasis-response-q3": 0,
+      "g12-life-genetics-homeostasis-response-q4": 1,
+      "g12-life-genetics-homeostasis-response-q5": 1
+    }
+  }
 };

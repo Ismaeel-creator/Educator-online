@@ -1,6 +1,6 @@
 {
-  "version": "2026.3",
-  "description": "Original lessons aligned to supplied 2026 CAPS and IEB summaries. Grade 10 Term 1–4 selected modules, Grade 11 Terms 1–2 and Grade 12 Term 1 modules are included; remaining topic modules continue in subsequent releases.",
+  "version": "2026.4",
+  "description": "Original lessons aligned to the supplied 2026 CAPS and IEB planning summaries. Coverage includes selected Grade 10 Term 1–4 modules, Grade 11 Terms 1–3 and Grade 12 Terms 1–2; remaining topic modules continue in subsequent releases.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -6264,6 +6264,895 @@
       "pathwayNotes": {
         "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
         "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-maths-geometry-probability-finance",
+      "grade": 11,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "measurement-euclidean-trigonometry-probability-finance",
+      "topicTitle": "Grade 11 measurement, geometry, probability and finance",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Apply surface-area and volume formulae to three-dimensional objects.",
+        "Use circle theorems and logical steps in Euclidean geometry proofs.",
+        "Solve non-right-angled triangles using the sine, cosine and area rules.",
+        "Calculate compound decay and effective interest rates.",
+        "Use probability rules for dependent and independent events."
+      ],
+      "prerequisites": [
+        "Grade 10 measurement and geometry",
+        "Grade 10 trigonometric ratios",
+        "Basic percentages and probability"
+      ],
+      "sections": [
+        {
+          "heading": "1. Measurement and circle geometry",
+          "body": "Measurement problems require a clear sketch, correct units and the appropriate formula. For a cylinder, V = πr²h and curved surface area = 2πrh. For a sphere, V = 4/3πr³ and surface area = 4πr². Circle geometry uses relationships between angles, chords, tangents and cyclic quadrilaterals.",
+          "keyPoints": [
+            "Convert all measurements to consistent units before calculating.",
+            "A tangent is perpendicular to the radius at the point of contact.",
+            "Angles subtended by the same chord at the circumference are equal.",
+            "Opposite angles of a cyclic quadrilateral add to 180°."
+          ]
+        },
+        {
+          "heading": "2. Trigonometry in non-right-angled triangles",
+          "body": "The sine rule relates each side to the sine of its opposite angle. The cosine rule can find a side or angle when the sine rule is not directly suitable. The area rule calculates area when two sides and their included angle are known.",
+          "keyPoints": [
+            "Sine rule: a/sin A = b/sin B = c/sin C.",
+            "Cosine rule: c² = a² + b² − 2ab cos C.",
+            "Area = ½ab sin C.",
+            "Draw and label a diagram before choosing a rule."
+          ]
+        },
+        {
+          "heading": "3. Finance and probability",
+          "body": "Compound decay models a value that decreases by a fixed percentage each period. Effective interest compares the actual annual growth rate when interest is compounded more than once a year. Probability rules depend on whether events can occur together and whether one event changes the probability of another.",
+          "keyPoints": [
+            "Compound decay: A = P(1 − i)ⁿ.",
+            "Effective annual rate for nominal rate j compounded m times: (1 + j/m)ᵐ − 1.",
+            "For independent events, P(A and B) = P(A)P(B).",
+            "For mutually exclusive events, P(A or B) = P(A) + P(B)."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A cylinder has radius 3 cm and height 8 cm. Find its volume.",
+          "steps": [
+            "Use V = πr²h.",
+            "Substitute r = 3 and h = 8.",
+            "V = π(3)²(8) = 72π cm³."
+          ],
+          "answer": "The volume is 72π cm³, approximately 226.2 cm³."
+        },
+        {
+          "question": "A bag contains 3 red and 2 blue counters. Two counters are drawn without replacement. Find the probability that both are red.",
+          "steps": [
+            "P(first red) = 3/5.",
+            "After a red counter is removed, 2 red remain from 4 counters.",
+            "P(both red) = (3/5)(2/4) = 3/10."
+          ],
+          "answer": "The probability is 3/10."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and explain the reasoning behind each answer. Include units, labelled diagrams or scientific terms where appropriate.",
+        "tasks": [
+          "A sphere has radius 4 cm. Calculate its surface area in terms of π.",
+          "State the tangent-chord relationship at a point on a circle.",
+          "In a triangle, a = 8 cm, A = 40° and B = 65°. Use the sine rule to find b.",
+          "An investment loses 8% of its value each year. Write a formula for its value after n years.",
+          "Explain why drawing without replacement creates dependent events."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-geometry-probability-finance-q1",
+            "prompt": "The volume of a sphere is…",
+            "options": [
+              "4πr²",
+              "4/3πr³",
+              "πr²h",
+              "2πrh"
+            ]
+          },
+          {
+            "id": "g11-maths-geometry-probability-finance-q2",
+            "prompt": "A tangent to a circle is perpendicular to the…",
+            "options": [
+              "chord",
+              "diameter only",
+              "radius at the point of contact",
+              "circumference"
+            ]
+          },
+          {
+            "id": "g11-maths-geometry-probability-finance-q3",
+            "prompt": "Which rule is suitable when two sides and the included angle are known to calculate area?",
+            "options": [
+              "Area rule",
+              "Sine rule only",
+              "Gradient formula",
+              "Pythagorean theorem"
+            ]
+          },
+          {
+            "id": "g11-maths-geometry-probability-finance-q4",
+            "prompt": "A value decreases by 12% each year. The multiplier per year is…",
+            "options": [
+              "1.12",
+              "0.88",
+              "0.12",
+              "0.012"
+            ]
+          },
+          {
+            "id": "g11-maths-geometry-probability-finance-q5",
+            "prompt": "For independent events A and B, P(A and B) equals…",
+            "options": [
+              "P(A)+P(B)",
+              "P(A)−P(B)",
+              "P(A)P(B)",
+              "P(A)/P(B)"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations and school pacing. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-physics-electricity-gases-stoichiometry",
+      "grade": 11,
+      "term": 3,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "electricity-faraday-ideal-gases-energy-stoichiometry",
+      "topicTitle": "Grade 11 electricity, ideal gases and chemical calculations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Analyse magnetic fields around current-carrying conductors and describe electromagnetic induction.",
+        "Calculate electrical energy and power in simple circuits.",
+        "Apply gas laws to changes in pressure, volume and temperature.",
+        "Use balanced equations and mole relationships in stoichiometric calculations.",
+        "Distinguish exothermic and endothermic energy changes."
+      ],
+      "prerequisites": [
+        "Grade 10 electric circuits",
+        "Grade 10 atomic structure and chemical equations",
+        "Grade 11 molecular structure and intermolecular forces"
+      ],
+      "sections": [
+        {
+          "heading": "1. Electromagnetism and electrical power",
+          "body": "An electric current produces a magnetic field around a conductor. Electromagnetic induction occurs when a changing magnetic flux through a conductor induces an emf. Electrical power is the rate at which electrical energy is transferred.",
+          "keyPoints": [
+            "For a resistor: P = VI = I²R = V²/R.",
+            "Electrical energy: E = Pt.",
+            "A changing magnetic flux is required for electromagnetic induction.",
+            "Use the direction conventions given in a circuit or field diagram."
+          ]
+        },
+        {
+          "heading": "2. Ideal gases and kinetic theory",
+          "body": "The ideal-gas model relates pressure, volume, amount of gas and absolute temperature. Temperature must be expressed in kelvin. For a fixed amount of gas, the combined gas relationship can compare two states.",
+          "keyPoints": [
+            "PV = nRT.",
+            "For a fixed amount of gas: P₁V₁/T₁ = P₂V₂/T₂.",
+            "Convert °C to K by adding 273.",
+            "Gas particles are in continuous random motion and collisions are treated as elastic in the ideal model."
+          ]
+        },
+        {
+          "heading": "3. Energy and stoichiometry",
+          "body": "Chemical reactions may release energy to the surroundings or absorb energy from them. A balanced equation gives mole ratios. Stoichiometric calculations connect mass, molar mass and amount of substance.",
+          "keyPoints": [
+            "Exothermic reactions transfer energy to surroundings; ΔH is negative.",
+            "Endothermic reactions absorb energy; ΔH is positive.",
+            "n = m/M.",
+            "Balance the equation before calculating mole ratios."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 12 V supply drives a current of 2 A through a device. Calculate its power.",
+          "steps": [
+            "Use P = VI.",
+            "Substitute P = 12 × 2.",
+            "P = 24 W."
+          ],
+          "answer": "The power is 24 W."
+        },
+        {
+          "question": "A gas occupies 2.0 L at 100 kPa and 300 K. Find its volume at 150 kPa and 300 K.",
+          "steps": [
+            "Temperature is constant, so P₁V₁ = P₂V₂.",
+            "V₂ = P₁V₁/P₂.",
+            "V₂ = (100 × 2.0)/150 = 1.33 L."
+          ],
+          "answer": "The final volume is approximately 1.33 L."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and explain the reasoning behind each answer. Include units, labelled diagrams or scientific terms where appropriate.",
+        "tasks": [
+          "A 24 V appliance draws 3 A. Calculate its power.",
+          "Explain what must change for electromagnetic induction to occur.",
+          "Convert 27 °C to kelvin.",
+          "For 2H₂ + O₂ → 2H₂O, calculate the moles of water formed from 5 mol hydrogen when oxygen is in excess.",
+          "Describe the energy transfer in an endothermic reaction."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-electricity-gases-stoichiometry-q1",
+            "prompt": "Electrical power can be calculated using…",
+            "options": [
+              "P=VI",
+              "P=V/I²",
+              "P=IR",
+              "P=R/V"
+            ]
+          },
+          {
+            "id": "g11-physics-electricity-gases-stoichiometry-q2",
+            "prompt": "The SI unit for absolute temperature is…",
+            "options": [
+              "°C",
+              "K",
+              "°F",
+              "J"
+            ]
+          },
+          {
+            "id": "g11-physics-electricity-gases-stoichiometry-q3",
+            "prompt": "Which equation is the ideal-gas equation?",
+            "options": [
+              "PV=nRT",
+              "P=IV",
+              "F=ma",
+              "Q=mcΔT"
+            ]
+          },
+          {
+            "id": "g11-physics-electricity-gases-stoichiometry-q4",
+            "prompt": "An exothermic reaction…",
+            "options": [
+              "absorbs heat from surroundings",
+              "releases energy to surroundings",
+              "has no energy change",
+              "always requires light"
+            ]
+          },
+          {
+            "id": "g11-physics-electricity-gases-stoichiometry-q5",
+            "prompt": "In a balanced equation, coefficients give…",
+            "options": [
+              "molar masses",
+              "mole ratios",
+              "atomic numbers",
+              "densities"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations and school pacing. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-life-gas-excretion-population",
+      "grade": 11,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "gaseous-exchange-excretion-population-ecology",
+      "topicTitle": "Gaseous exchange, human excretion and population ecology",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Explain the structure and function of the human respiratory system.",
+        "Describe gas exchange at the alveoli and transport of respiratory gases.",
+        "Explain kidney and nephron structure in relation to urine formation.",
+        "Describe water and salt balance and the roles of ADH and aldosterone.",
+        "Interpret population size, growth curves and sampling data."
+      ],
+      "prerequisites": [
+        "Grade 10 transport systems in animals",
+        "Cellular respiration",
+        "Basic graph interpretation and percentages"
+      ],
+      "sections": [
+        {
+          "heading": "1. Gaseous exchange",
+          "body": "Breathing moves air into and out of the lungs; gas exchange is the diffusion of oxygen and carbon dioxide across a surface. Alveoli provide a large, moist surface with a rich capillary supply and thin walls.",
+          "keyPoints": [
+            "Oxygen diffuses from alveolar air into blood down its concentration gradient.",
+            "Carbon dioxide diffuses from blood into alveoli.",
+            "Ventilation maintains concentration gradients.",
+            "Exercise and altitude can affect gas exchange and oxygen supply."
+          ]
+        },
+        {
+          "heading": "2. Excretion and homeostasis",
+          "body": "The urinary system removes metabolic waste and helps regulate water and salt balance. Each kidney contains nephrons. Filtration begins at the glomerulus; selective reabsorption returns useful substances to the blood, while secretion adds selected substances to the filtrate.",
+          "keyPoints": [
+            "The nephron includes the glomerulus, Bowman's capsule and renal tubule.",
+            "ADH increases water reabsorption in the collecting ducts.",
+            "Aldosterone promotes sodium reabsorption and potassium secretion.",
+            "Homeostasis maintains a relatively stable internal environment."
+          ]
+        },
+        {
+          "heading": "3. Population ecology",
+          "body": "A population is a group of organisms of the same species living in the same area at the same time. Population size changes through births, deaths, immigration and emigration. Sampling methods estimate population characteristics without counting every organism.",
+          "keyPoints": [
+            "Population density = number of individuals per unit area or volume.",
+            "Quadrats are suitable for many stationary organisms.",
+            "Mark-recapture can estimate mobile animal populations.",
+            "Carrying capacity is the population size an environment can support over time."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why alveoli are effective gas-exchange surfaces.",
+          "steps": [
+            "They are numerous and provide a large surface area.",
+            "Their walls are thin and moist, shortening the diffusion distance.",
+            "A dense capillary network and ventilation maintain concentration gradients."
+          ],
+          "answer": "Large area, short diffusion distance and maintained gradients support rapid diffusion."
+        },
+        {
+          "question": "A population has 120 births and 40 deaths during a year. Ignoring migration, what is the net change?",
+          "steps": [
+            "Net change = births − deaths.",
+            "120 − 40 = 80."
+          ],
+          "answer": "The population increases by 80 individuals."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and explain the reasoning behind each answer. Include units, labelled diagrams or scientific terms where appropriate.",
+        "tasks": [
+          "Trace the path of air from the nose to an alveolus.",
+          "Explain how the structure of an alveolus supports diffusion.",
+          "Compare ultrafiltration with selective reabsorption.",
+          "Describe how ADH changes the volume and concentration of urine.",
+          "Give one strength and one limitation of quadrat sampling."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-gas-excretion-population-q1",
+            "prompt": "Gas exchange in the lungs occurs mainly in the…",
+            "options": [
+              "bronchi",
+              "trachea",
+              "alveoli",
+              "diaphragm"
+            ]
+          },
+          {
+            "id": "g11-life-gas-excretion-population-q2",
+            "prompt": "Which hormone increases water reabsorption in the kidneys?",
+            "options": [
+              "Insulin",
+              "ADH",
+              "Adrenaline",
+              "Thyroxine"
+            ]
+          },
+          {
+            "id": "g11-life-gas-excretion-population-q3",
+            "prompt": "The functional unit of the kidney is the…",
+            "options": [
+              "neuron",
+              "alveolus",
+              "nephron",
+              "villus"
+            ]
+          },
+          {
+            "id": "g11-life-gas-excretion-population-q4",
+            "prompt": "Which method is commonly used to sample stationary plants?",
+            "options": [
+              "Quadrat sampling",
+              "Mark-recapture only",
+              "Blood sampling",
+              "Random blood test"
+            ]
+          },
+          {
+            "id": "g11-life-gas-excretion-population-q5",
+            "prompt": "Population density is the number of individuals per…",
+            "options": [
+              "generation",
+              "unit area or volume",
+              "food chain",
+              "birth"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations and school pacing. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g12-maths-calculus-trigonometry-circles",
+      "grade": 12,
+      "term": 2,
+      "subject": "MATHEMATICS",
+      "topicSlug": "calculus-trigonometry-analytical-geometry-grade12",
+      "topicTitle": "Grade 12 calculus, trigonometry and analytical geometry",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Solve two- and three-dimensional trigonometric problems using suitable diagrams and ratios.",
+        "Understand the derivative as a gradient and rate of change.",
+        "Differentiate prescribed polynomial functions using differentiation rules.",
+        "Determine equations of tangents and identify stationary points.",
+        "Use the centre-radius form of a circle and solve coordinate geometry problems."
+      ],
+      "prerequisites": [
+        "Grade 11 functions and trigonometric identities",
+        "Coordinate geometry of straight lines",
+        "Algebraic factorisation and indices"
+      ],
+      "sections": [
+        {
+          "heading": "1. Trigonometry in two and three dimensions",
+          "body": "Three-dimensional trigonometry uses right-angled triangles within a solid. Identify the required horizontal or vertical plane, draw the relevant triangle and label the known sides and angles. The sine, cosine and tangent ratios then apply to the selected triangle.",
+          "keyPoints": [
+            "Mark the right angle and the angle of elevation or depression.",
+            "Use a consistent reference direction for bearings where applicable.",
+            "A diagram may contain more than one right-angled triangle.",
+            "Check whether the requested length is a horizontal, vertical or slant distance."
+          ]
+        },
+        {
+          "heading": "2. Differential calculus",
+          "body": "The derivative describes the instantaneous rate of change of a function. It can be introduced as the limit of the average gradient as the interval approaches zero. Differentiation rules provide efficient methods for prescribed functions.",
+          "keyPoints": [
+            "First principles: f′(x) = lim[h→0] (f(x+h)−f(x))/h.",
+            "Power rule: d/dx(axⁿ) = anxⁿ⁻¹.",
+            "The derivative gives the gradient of the tangent at a point.",
+            "A stationary point occurs where f′(x) = 0."
+          ]
+        },
+        {
+          "heading": "3. Tangents, turning points and circles",
+          "body": "A tangent to a curve at x = a has gradient f′(a). Use point-gradient form to find its equation. For a circle, the centre-radius equation is (x−a)² + (y−b)² = r². A tangent to a circle is perpendicular to the radius at the point of contact.",
+          "keyPoints": [
+            "Tangent: y − f(a) = f′(a)(x − a).",
+            "Solve f′(x) = 0 to find stationary-point candidates.",
+            "Circle centre is (a,b) and radius is r.",
+            "A tangent gradient is the negative reciprocal of the radius gradient when both are defined."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Differentiate f(x) = 3x² − 4x + 7.",
+          "steps": [
+            "Differentiate each term using the power rule.",
+            "d/dx(3x²) = 6x; d/dx(−4x) = −4.",
+            "The derivative of a constant is zero."
+          ],
+          "answer": "f′(x) = 6x − 4."
+        },
+        {
+          "question": "Find the centre and radius of (x−2)² + (y+3)² = 25.",
+          "steps": [
+            "Compare with (x−a)² + (y−b)² = r².",
+            "The centre is (2,−3).",
+            "The radius is √25 = 5."
+          ],
+          "answer": "Centre (2,−3), radius 5."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and explain the reasoning behind each answer. Include units, labelled diagrams or scientific terms where appropriate.",
+        "tasks": [
+          "Sketch a three-dimensional prism and identify a triangle that could be used to find its diagonal.",
+          "Use first principles to explain what a derivative measures.",
+          "Differentiate 5x³ − 2x² + 6.",
+          "Find the gradient of the tangent to y = x² + 1 at x = 2.",
+          "Write the centre and radius of (x+4)² + (y−1)² = 36."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-maths-calculus-trigonometry-circles-q1",
+            "prompt": "The derivative of x⁴ is…",
+            "options": [
+              "x³",
+              "4x³",
+              "4x",
+              "x⁵/5"
+            ]
+          },
+          {
+            "id": "g12-maths-calculus-trigonometry-circles-q2",
+            "prompt": "A stationary point is a point where…",
+            "options": [
+              "f(x)=0 always",
+              "f′(x)=0",
+              "f′′(x)=0 always",
+              "x=0"
+            ]
+          },
+          {
+            "id": "g12-maths-calculus-trigonometry-circles-q3",
+            "prompt": "The gradient of a tangent to y=f(x) at x=a is…",
+            "options": [
+              "f(a)",
+              "f′(a)",
+              "a²",
+              "1/f(a)"
+            ]
+          },
+          {
+            "id": "g12-maths-calculus-trigonometry-circles-q4",
+            "prompt": "The centre of (x−3)²+(y+2)²=16 is…",
+            "options": [
+              "(−3,2)",
+              "(3,−2)",
+              "(3,2)",
+              "(−3,−2)"
+            ]
+          },
+          {
+            "id": "g12-maths-calculus-trigonometry-circles-q5",
+            "prompt": "The radius of that circle is…",
+            "options": [
+              "16",
+              "8",
+              "4",
+              "2"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations and school pacing. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g12-physics-doppler-circuits-equilibrium-acids",
+      "grade": 12,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "doppler-electrodynamics-reaction-rates-equilibrium-acids",
+      "topicTitle": "Grade 12 Doppler effect, electrodynamics and chemical systems",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Explain the Doppler effect for moving sound sources and observers.",
+        "Describe red shift as evidence used in explaining the expansion of the universe.",
+        "Analyse internal resistance and series/parallel circuit behaviour.",
+        "Explain reaction rate using collision theory and factors affecting collisions.",
+        "Apply equilibrium principles and introductory acid-base calculations."
+      ],
+      "prerequisites": [
+        "Grade 11 wave concepts and electric circuits",
+        "Mole calculations and chemical bonding",
+        "Energy changes in chemical reactions"
+      ],
+      "sections": [
+        {
+          "heading": "1. Doppler effect and red shift",
+          "body": "The Doppler effect is the apparent change in observed frequency caused by relative motion between a source and an observer. When a sound source approaches, the observed frequency is higher; when it moves away, the observed frequency is lower. Red shift describes the movement of spectral lines towards longer wavelengths.",
+          "keyPoints": [
+            "Approaching source: observed sound frequency increases.",
+            "Receding source: observed sound frequency decreases.",
+            "Red shift in distant galaxies is interpreted as evidence that they are moving away.",
+            "Use the sign convention and formula supplied in the question."
+          ]
+        },
+        {
+          "heading": "2. Internal resistance and electrodynamics",
+          "body": "A real cell has internal resistance, so some potential difference is lost inside the source when current flows. Electrodynamics includes the interaction between current, magnetic fields and forces, including the operating principles of motors and generators.",
+          "keyPoints": [
+            "Terminal potential difference under discharge: V = ε − Ir.",
+            "For series resistors, resistances add.",
+            "For parallel resistors, 1/Rₚ = 1/R₁ + 1/R₂ + …",
+            "A motor converts electrical energy into mechanical energy; a generator converts mechanical energy into electrical energy."
+          ]
+        },
+        {
+          "heading": "3. Reaction rates, equilibrium and acids",
+          "body": "Reaction rate depends on the frequency of effective collisions. A catalyst provides an alternative pathway with lower activation energy. At dynamic equilibrium, forward and reverse reaction rates are equal in a closed system. Acids and bases are described by their behaviour in aqueous solution and by pH.",
+          "keyPoints": [
+            "Higher concentration or pressure (for gases) can increase collision frequency.",
+            "Increasing temperature increases the fraction of particles with sufficient energy.",
+            "A catalyst lowers activation energy but does not change the equilibrium position.",
+            "pH = −log[H₃O⁺] for the simplified concentration relationship."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A cell has emf 12 V, internal resistance 1 Ω and supplies 2 A. Calculate terminal potential difference.",
+          "steps": [
+            "Use V = ε − Ir.",
+            "V = 12 − (2 × 1).",
+            "V = 10 V."
+          ],
+          "answer": "Terminal potential difference is 10 V."
+        },
+        {
+          "question": "Explain the effect of a catalyst on a reversible reaction at equilibrium.",
+          "steps": [
+            "A catalyst lowers activation energy for both forward and reverse reactions.",
+            "Both reaction rates increase.",
+            "The rates remain equal at equilibrium, so the equilibrium position is unchanged."
+          ],
+          "answer": "A catalyst speeds up reaching equilibrium but does not shift its position."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and explain the reasoning behind each answer. Include units, labelled diagrams or scientific terms where appropriate.",
+        "tasks": [
+          "Describe the observed pitch of a siren as an ambulance approaches and then passes an observer.",
+          "Calculate terminal voltage for emf 9 V, internal resistance 0.5 Ω and current 2 A.",
+          "Explain why increasing temperature usually increases reaction rate.",
+          "State the effect of a catalyst on activation energy.",
+          "Distinguish a strong acid from a concentrated acid."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-physics-doppler-circuits-equilibrium-acids-q1",
+            "prompt": "An approaching sound source is generally heard at a…",
+            "options": [
+              "lower frequency",
+              "higher frequency",
+              "zero frequency",
+              "unchanged wavelength and frequency always"
+            ]
+          },
+          {
+            "id": "g12-physics-doppler-circuits-equilibrium-acids-q2",
+            "prompt": "Terminal voltage for a discharging cell is…",
+            "options": [
+              "ε+Ir",
+              "ε−Ir",
+              "Ir−ε",
+              "ε/I"
+            ]
+          },
+          {
+            "id": "g12-physics-doppler-circuits-equilibrium-acids-q3",
+            "prompt": "A generator converts…",
+            "options": [
+              "electrical to chemical energy",
+              "mechanical to electrical energy",
+              "heat to mass",
+              "sound to light"
+            ]
+          },
+          {
+            "id": "g12-physics-doppler-circuits-equilibrium-acids-q4",
+            "prompt": "A catalyst…",
+            "options": [
+              "increases activation energy",
+              "lowers activation energy",
+              "changes the equilibrium constant",
+              "is consumed completely"
+            ]
+          },
+          {
+            "id": "g12-physics-doppler-circuits-equilibrium-acids-q5",
+            "prompt": "At dynamic equilibrium, forward and reverse reaction rates are…",
+            "options": [
+              "both zero",
+              "equal",
+              "always increasing",
+              "unrelated"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations and school pacing. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g12-life-genetics-homeostasis-response",
+      "grade": 12,
+      "term": 2,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "genetics-human-response-endocrine-homeostasis-plant-response",
+      "topicTitle": "Grade 12 genetics, human responses and homeostasis",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Interpret pedigree diagrams and simple inheritance patterns.",
+        "Describe mutations and distinguish gene from chromosomal mutations.",
+        "Explain the organisation and function of the human nervous system.",
+        "Describe eye and ear mechanisms involved in vision, hearing and balance.",
+        "Explain hormonal regulation and negative feedback in homeostasis.",
+        "Describe plant responses to environmental stimuli at the prescribed level."
+      ],
+      "prerequisites": [
+        "Grade 12 DNA and meiosis",
+        "Grade 10 nervous tissue and cell structure",
+        "Grade 11 excretion and water balance"
+      ],
+      "sections": [
+        {
+          "heading": "1. Genetics and inheritance",
+          "body": "Pedigree diagrams show how a characteristic appears across generations. The pattern can help identify possible dominant or recessive inheritance, but conclusions must be supported by the family relationships and phenotype information shown. Mutations are changes in genetic material.",
+          "keyPoints": [
+            "A gene mutation changes the DNA base sequence within a gene.",
+            "A chromosomal mutation changes chromosome structure or number.",
+            "A pedigree square usually represents a male and a circle a female.",
+            "Do not infer a genotype unless the pedigree evidence supports it."
+          ]
+        },
+        {
+          "heading": "2. Responding to the environment: humans",
+          "body": "The nervous system detects stimuli, processes information and coordinates responses. The central nervous system consists of the brain and spinal cord; the peripheral nervous system connects the central system to the rest of the body. Receptors in the eye and ear detect specific stimuli.",
+          "keyPoints": [
+            "A reflex arc provides a rapid, involuntary response pathway.",
+            "The retina contains photoreceptors.",
+            "Accommodation changes lens shape to focus images on the retina.",
+            "The inner ear contributes to hearing and balance."
+          ]
+        },
+        {
+          "heading": "3. Endocrine system and homeostasis",
+          "body": "Endocrine glands release hormones into the bloodstream. Homeostasis maintains internal conditions within suitable limits. Negative feedback detects a change and activates responses that oppose the original change. Plants also respond to environmental stimuli through growth responses and plant hormones.",
+          "keyPoints": [
+            "Insulin lowers blood glucose by promoting uptake and storage.",
+            "Glucagon raises blood glucose by promoting release of glucose from stores.",
+            "Thermoregulation involves responses such as sweating, vasodilation and vasoconstriction.",
+            "Tropisms are directional growth responses to stimuli such as light or gravity."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A pedigree shows two unaffected parents with an affected child. What inheritance pattern may this suggest?",
+          "steps": [
+            "If both parents are unaffected, they may each carry a recessive allele.",
+            "An affected child may inherit one recessive allele from each parent.",
+            "Other pedigree evidence is needed before confirming the pattern."
+          ],
+          "answer": "This may suggest recessive inheritance, subject to the full pedigree evidence."
+        },
+        {
+          "question": "Explain negative feedback in blood-glucose regulation after a meal.",
+          "steps": [
+            "Blood glucose rises after absorption of nutrients.",
+            "The pancreas releases insulin.",
+            "Body cells take up more glucose and the liver stores glucose as glycogen.",
+            "Blood glucose returns towards its normal range."
+          ],
+          "answer": "Insulin-driven responses oppose the rise in blood glucose."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and explain the reasoning behind each answer. Include units, labelled diagrams or scientific terms where appropriate.",
+        "tasks": [
+          "Explain why a pedigree may not provide enough information to identify every genotype.",
+          "Trace a simple reflex arc from receptor to effector.",
+          "Describe the role of the lens during accommodation.",
+          "Compare the roles of insulin and glucagon.",
+          "Explain how a plant shoot responds directionally to light."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-life-genetics-homeostasis-response-q1",
+            "prompt": "A mutation is…",
+            "options": [
+              "a temporary behaviour",
+              "a change in genetic material",
+              "a type of hormone",
+              "a nerve impulse"
+            ]
+          },
+          {
+            "id": "g12-life-genetics-homeostasis-response-q2",
+            "prompt": "The central nervous system consists of the…",
+            "options": [
+              "brain and spinal cord",
+              "nerves and muscles",
+              "eye and ear",
+              "heart and lungs"
+            ]
+          },
+          {
+            "id": "g12-life-genetics-homeostasis-response-q3",
+            "prompt": "The retina contains…",
+            "options": [
+              "photoreceptors",
+              "nephrons",
+              "alveoli",
+              "villi"
+            ]
+          },
+          {
+            "id": "g12-life-genetics-homeostasis-response-q4",
+            "prompt": "Insulin generally…",
+            "options": [
+              "raises blood glucose",
+              "lowers blood glucose",
+              "stops digestion",
+              "increases body temperature"
+            ]
+          },
+          {
+            "id": "g12-life-genetics-homeostasis-response-q5",
+            "prompt": "A plant shoot growing towards light shows…",
+            "options": [
+              "negative geotropism",
+              "phototropism",
+              "hydrotropism only",
+              "no response"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations and school pacing. This original checkpoint is formative practice, not an IEB examination paper."
       }
     }
   ]
