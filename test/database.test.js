@@ -186,3 +186,11 @@ test('unknown assessment module IDs are rejected without exposing prototype prop
   assert.equal(response.status,400);
   assert.equal(response.payload.error,'INVALID_ASSESSMENT');
 });
+
+
+test('tutor dashboard requests only API routes implemented by the server', async () => {
+  const page = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(page, /api\('\/v1\/tutor\/profile'\)/);
+  assert.match(page, /api\('\/v1\/tutor\/dashboard'\)/);
+  assert.doesNotMatch(page, /\/v1\/tutor\/approved-scopes/);
+});
