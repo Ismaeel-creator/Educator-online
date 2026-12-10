@@ -1,6 +1,6 @@
 {
-  "version": "2026.4",
-  "description": "Original lessons aligned to the supplied 2026 CAPS and IEB planning summaries. Coverage includes selected Grade 10 Term 1–4 modules, Grade 11 Terms 1–3 and Grade 12 Terms 1–2; remaining topic modules continue in subsequent releases.",
+  "version": "2026.5",
+  "description": "Original lessons aligned to supplied 2026 CAPS and IEB planning summaries. Coverage includes selected Grade 10 Term 1–4 modules, Grade 11 Terms 1–4 and Grade 12 Terms 1–3; Grade 12 final revision and remaining Grade 10 topic modules continue in subsequent releases.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -7153,6 +7153,891 @@
       "pathwayNotes": {
         "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
         "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations and school pacing. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-maths-statistics-consolidation",
+      "grade": 11,
+      "term": 4,
+      "subject": "MATHEMATICS",
+      "topicSlug": "statistics-data-distributions-grade11",
+      "topicTitle": "Grade 11 statistics and year-end revision",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Interpret histograms, frequency polygons and ogives.",
+        "Calculate and interpret measures of central tendency and dispersion.",
+        "Explain variance and standard deviation as measures of spread.",
+        "Recognise symmetric and skewed distributions and identify outliers.",
+        "Select appropriate statistical methods when interpreting data."
+      ],
+      "prerequisites": [
+        "Grade 10 data handling",
+        "Mean, median, mode and quartiles",
+        "Frequency tables and graphs"
+      ],
+      "sections": [
+        {
+          "heading": "1. Representing grouped data",
+          "body": "Grouped data are organised into class intervals with frequencies. Histograms display frequencies using adjoining bars; when class widths differ, frequency density is used. Frequency polygons join plotted class-frequency points, while ogives show cumulative frequency.",
+          "keyPoints": [
+            "Check class intervals and boundaries before drawing a graph.",
+            "For unequal class widths, frequency density = frequency ÷ class width.",
+            "An ogive can be used to estimate medians and quartiles."
+          ]
+        },
+        {
+          "heading": "2. Measures of spread",
+          "body": "The range is the difference between the maximum and minimum values. Variance and standard deviation describe how spread out data values are around the mean. A larger standard deviation indicates greater spread in the same measurement context.",
+          "keyPoints": [
+            "Range = maximum − minimum.",
+            "Variance is based on squared deviations from the mean.",
+            "Standard deviation is the square root of variance.",
+            "Compare spread only when the data sets use compatible units and contexts."
+          ]
+        },
+        {
+          "heading": "3. Distribution shape and outliers",
+          "body": "A symmetric distribution has broadly balanced tails around its centre. A skewed distribution has a longer tail on one side. An outlier is a value unusually distant from the rest of the data and should be investigated rather than automatically removed.",
+          "keyPoints": [
+            "A positive skew has a longer right tail.",
+            "A negative skew has a longer left tail.",
+            "An outlier may result from a recording error or a genuine unusual observation.",
+            "Use context as well as a numerical rule when interpreting unusual values."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A data set has values 4, 5, 5, 6 and 10. Find its mean and range.",
+          "steps": [
+            "Mean = (4+5+5+6+10)/5 = 30/5 = 6.",
+            "Range = 10 − 4 = 6."
+          ],
+          "answer": "Mean = 6 and range = 6."
+        },
+        {
+          "question": "A distribution has a long tail extending to the right. Describe its skew.",
+          "steps": [
+            "Identify the direction of the longer tail.",
+            "A longer right tail indicates positive skew."
+          ],
+          "answer": "The distribution is positively skewed."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your reasoning and refer to evidence, calculations or scientific terminology where appropriate.",
+        "tasks": [
+          "Explain why a histogram has adjoining bars while a bar chart usually has gaps.",
+          "Describe what an ogive shows.",
+          "Calculate the range of 12, 15, 15, 18, 23.",
+          "Explain what a large standard deviation tells you about a data set.",
+          "Give one reason to investigate an outlier before removing it."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-statistics-consolidation-q1",
+            "prompt": "An ogive displays…",
+            "options": [
+              "cumulative frequency",
+              "only the mode",
+              "individual raw values only",
+              "a circle theorem"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-consolidation-q2",
+            "prompt": "For unequal class widths, histogram bar height is based on…",
+            "options": [
+              "class midpoint",
+              "frequency density",
+              "the mean",
+              "the median"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-consolidation-q3",
+            "prompt": "Standard deviation measures…",
+            "options": [
+              "central location only",
+              "spread around the mean",
+              "sample size only",
+              "the maximum value"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-consolidation-q4",
+            "prompt": "A distribution with a longer right tail is…",
+            "options": [
+              "negatively skewed",
+              "positively skewed",
+              "perfectly symmetric",
+              "uniform by definition"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-consolidation-q5",
+            "prompt": "The range is…",
+            "options": [
+              "maximum + minimum",
+              "maximum − minimum",
+              "mean − median",
+              "standard deviation squared"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. Confirm school pacing and current IEB examination requirements before formal assessment use."
+      }
+    },
+    {
+      "id": "g11-physics-year-end-consolidation",
+      "grade": 11,
+      "term": 4,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "grade11-physics-chemistry-consolidation",
+      "topicTitle": "Grade 11 Physical Sciences consolidation and exam practice",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Review vectors, Newton's laws, electrostatics, circuits, optics and electromagnetism.",
+        "Consolidate molecular structure and intermolecular forces.",
+        "Apply ideal-gas relationships and energy-change concepts.",
+        "Practise stoichiometric calculations using balanced equations.",
+        "Interpret practical investigation data and explain scientific conclusions."
+      ],
+      "prerequisites": [
+        "Grade 11 Term 1–3 Physics and Chemistry modules",
+        "Formula manipulation and unit conversions",
+        "Graph interpretation and experimental variables"
+      ],
+      "sections": [
+        {
+          "heading": "1. Physics concept review",
+          "body": "Physics revision should connect models, diagrams, equations and units. Resolve vectors into components where required. Draw free-body diagrams before applying Newton's laws, and identify the relevant circuit or field relationships before substituting values.",
+          "keyPoints": [
+            "Newton's second law: ΣF = ma.",
+            "Electric field strength is force per unit positive test charge.",
+            "For resistors in series, current is the same through each component.",
+            "For parallel branches, potential difference across each branch is the same."
+          ]
+        },
+        {
+          "heading": "2. Chemistry concept review",
+          "body": "Molecular shape and polarity influence intermolecular forces and physical properties. Ideal-gas calculations use absolute temperature. Energy profiles show activation energy and the overall energy change of a reaction.",
+          "keyPoints": [
+            "Intermolecular forces include London forces, dipole–dipole attractions and hydrogen bonding.",
+            "PV = nRT with T in kelvin.",
+            "Exothermic reactions have products at lower potential energy than reactants.",
+            "A balanced equation is essential for stoichiometry."
+          ]
+        },
+        {
+          "heading": "3. Practical and examination skills",
+          "body": "A scientific investigation should identify a testable question, independent and dependent variables, controlled variables, a repeatable method and suitable data recording. Graphs should have labelled axes and units; conclusions must refer to the evidence.",
+          "keyPoints": [
+            "Repeat measurements where appropriate and identify anomalies transparently.",
+            "Use a suitable scale and plot points accurately.",
+            "Distinguish a trend from a causal conclusion.",
+            "Show formula, substitution, answer and unit in calculations."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 4 kg object accelerates at 2.5 m·s⁻². Find the net force.",
+          "steps": [
+            "Use ΣF = ma.",
+            "ΣF = 4 × 2.5.",
+            "ΣF = 10 N."
+          ],
+          "answer": "The net force is 10 N."
+        },
+        {
+          "question": "A sample contains 0.5 mol of a substance with molar mass 40 g·mol⁻¹. Find its mass.",
+          "steps": [
+            "Use n = m/M.",
+            "Rearrange m = nM.",
+            "m = 0.5 × 40 = 20 g."
+          ],
+          "answer": "The mass is 20 g."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your reasoning and refer to evidence, calculations or scientific terminology where appropriate.",
+        "tasks": [
+          "Draw a free-body diagram for a stationary book resting on a table.",
+          "Explain why a voltmeter is connected in parallel.",
+          "Distinguish a polar molecule from a non-polar molecule.",
+          "Convert 25 °C to kelvin before using a gas equation.",
+          "List the independent, dependent and two controlled variables for an investigation of how wire length affects resistance."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-year-end-consolidation-q1",
+            "prompt": "The net force on an object at constant velocity is…",
+            "options": [
+              "zero",
+              "equal to its mass",
+              "always increasing",
+              "equal to its weight only"
+            ]
+          },
+          {
+            "id": "g11-physics-year-end-consolidation-q2",
+            "prompt": "A voltmeter is connected…",
+            "options": [
+              "in series",
+              "in parallel",
+              "without a circuit",
+              "across the battery only in every case"
+            ]
+          },
+          {
+            "id": "g11-physics-year-end-consolidation-q3",
+            "prompt": "Which force is an intermolecular attraction?",
+            "options": [
+              "Gravitational force only",
+              "Hydrogen bonding",
+              "Nuclear force",
+              "Friction"
+            ]
+          },
+          {
+            "id": "g11-physics-year-end-consolidation-q4",
+            "prompt": "The ideal gas equation is…",
+            "options": [
+              "PV=nRT",
+              "F=ma",
+              "V=IR",
+              "E=Pt"
+            ]
+          },
+          {
+            "id": "g11-physics-year-end-consolidation-q5",
+            "prompt": "A dependent variable is the variable that is…",
+            "options": [
+              "deliberately changed",
+              "measured or observed",
+              "kept constant",
+              "not recorded"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. Confirm school pacing and current IEB examination requirements before formal assessment use."
+      }
+    },
+    {
+      "id": "g11-life-environmental-impact",
+      "grade": 11,
+      "term": 4,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "human-impact-environment-grade11",
+      "topicTitle": "Human impact on the environment",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Explain how human activities affect ecosystems and biodiversity.",
+        "Describe the greenhouse effect and links to climate change.",
+        "Evaluate impacts of water pollution, eutrophication and waste.",
+        "Discuss food security, land use and sustainable resource management.",
+        "Use evidence to assess conservation strategies."
+      ],
+      "prerequisites": [
+        "Grade 10 ecosystems and biodiversity",
+        "Grade 11 population ecology",
+        "Food chains, nutrient cycles and population growth"
+      ],
+      "sections": [
+        {
+          "heading": "1. Climate and atmospheric impacts",
+          "body": "Human activities can change atmospheric composition and ecosystem conditions. Greenhouse gases absorb and re-emit infrared radiation, contributing to warming. Deforestation reduces carbon storage and can affect rainfall, soil stability and habitats.",
+          "keyPoints": [
+            "Distinguish the natural greenhouse effect from the enhanced greenhouse effect.",
+            "Carbon dioxide and methane are important greenhouse gases.",
+            "Ozone depletion and climate change are different environmental issues.",
+            "Use evidence when linking a local environmental change to a wider trend."
+          ]
+        },
+        {
+          "heading": "2. Water, food security and waste",
+          "body": "Water quality may be affected by sewage, fertilisers, mining and industrial pollutants. Excess nutrients can cause eutrophication. Food security depends on availability, access, utilisation and stability; agricultural choices can affect soil, water and biodiversity.",
+          "keyPoints": [
+            "Eutrophication can cause algal blooms and reduced dissolved oxygen.",
+            "Groundwater and wetlands are important water resources.",
+            "Soil degradation can reduce long-term agricultural productivity.",
+            "Waste reduction, reuse, recycling and safe disposal limit environmental harm."
+          ]
+        },
+        {
+          "heading": "3. Biodiversity and sustainable management",
+          "body": "Biodiversity supports ecosystem functioning and resilience. Habitat destruction, invasive alien species, overexploitation and pollution can reduce biodiversity. Conservation combines protection, restoration, monitoring and sustainable use.",
+          "keyPoints": [
+            "Protected areas can conserve habitats and species.",
+            "Rehabilitation aims to restore degraded ecosystems.",
+            "Indigenous knowledge and local participation can support sustainable management.",
+            "Evaluate conservation using ecological, social and economic evidence."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain how fertiliser runoff can reduce oxygen availability in a lake.",
+          "steps": [
+            "Nutrients enter the water and may stimulate excessive algal growth.",
+            "Algae die and are decomposed by microorganisms.",
+            "Decomposition increases oxygen demand, lowering dissolved oxygen."
+          ],
+          "answer": "Nutrient enrichment can cause eutrophication and oxygen depletion."
+        },
+        {
+          "question": "Give two reasons why biodiversity conservation may require local community involvement.",
+          "steps": [
+            "Local communities often depend on nearby natural resources.",
+            "Their knowledge and participation can improve monitoring, compliance and sustainable use."
+          ],
+          "answer": "Community involvement can improve both practical conservation and long-term stewardship."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your reasoning and refer to evidence, calculations or scientific terminology where appropriate.",
+        "tasks": [
+          "Explain one way deforestation can affect both biodiversity and the carbon cycle.",
+          "Describe the sequence of events in eutrophication.",
+          "Give one example of how farming practices can protect soil.",
+          "Compare recycling with safe disposal of hazardous waste.",
+          "Suggest two indicators that could be monitored to assess the success of a wetland rehabilitation project."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-environmental-impact-q1",
+            "prompt": "Eutrophication is commonly linked to an increase in…",
+            "options": [
+              "nutrient levels in water",
+              "oxygen production at all depths",
+              "salinity only",
+              "water hardness only"
+            ]
+          },
+          {
+            "id": "g11-life-environmental-impact-q2",
+            "prompt": "Which gas is a greenhouse gas?",
+            "options": [
+              "Oxygen",
+              "Nitrogen",
+              "Methane",
+              "Argon"
+            ]
+          },
+          {
+            "id": "g11-life-environmental-impact-q3",
+            "prompt": "A major consequence of habitat destruction is…",
+            "options": [
+              "increased habitat availability",
+              "loss of biodiversity",
+              "automatic ecosystem stability",
+              "reduced competition in every case"
+            ]
+          },
+          {
+            "id": "g11-life-environmental-impact-q4",
+            "prompt": "Which practice supports sustainable waste management?",
+            "options": [
+              "Open dumping",
+              "Reducing and recycling waste",
+              "Burning all waste",
+              "Discharging waste into rivers"
+            ]
+          },
+          {
+            "id": "g11-life-environmental-impact-q5",
+            "prompt": "A conservation strategy should be evaluated using…",
+            "options": [
+              "evidence and measurable outcomes",
+              "only its name",
+              "one opinion",
+              "the number of posters produced"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. Confirm school pacing and current IEB examination requirements before formal assessment use."
+      }
+    },
+    {
+      "id": "g12-maths-geometry-statistics-probability",
+      "grade": 12,
+      "term": 3,
+      "subject": "MATHEMATICS",
+      "topicSlug": "euclidean-statistics-counting-probability-grade12",
+      "topicTitle": "Grade 12 Euclidean geometry, statistics and probability",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Apply similarity and proportionality in geometric proofs.",
+        "Use midpoint and Pythagorean relationships in geometric reasoning.",
+        "Interpret scatter plots, correlation and regression.",
+        "Use counting principles and probability rules in multi-step problems.",
+        "Prepare structured solutions for trial examinations."
+      ],
+      "prerequisites": [
+        "Grade 11 Euclidean geometry and probability",
+        "Coordinate geometry and algebra",
+        "Data representation and measures of central tendency"
+      ],
+      "sections": [
+        {
+          "heading": "1. Euclidean geometry and proportionality",
+          "body": "Similarity establishes equal corresponding angles and proportional corresponding sides. The midpoint theorem links the segment joining midpoints of two sides of a triangle to the third side. Geometric proofs require stated reasons for each deduction.",
+          "keyPoints": [
+            "Similar triangles have equal corresponding angles and proportional sides.",
+            "The midpoint theorem states that the segment joining midpoints of two sides is parallel to the third side and half its length.",
+            "Use the Pythagorean theorem only in right-angled triangles.",
+            "A proof must connect each statement to a known result or given fact."
+          ]
+        },
+        {
+          "heading": "2. Statistics and correlation",
+          "body": "A scatter plot displays paired numerical data. Correlation describes the direction and strength of a linear relationship; it does not by itself prove causation. A regression line can model a trend and support cautious predictions within an appropriate data range.",
+          "keyPoints": [
+            "Positive correlation: variables tend to increase together.",
+            "Negative correlation: one tends to decrease as the other increases.",
+            "No clear linear correlation does not rule out every possible relationship.",
+            "Avoid extrapolating far beyond the observed data."
+          ]
+        },
+        {
+          "heading": "3. Counting and probability",
+          "body": "The fundamental counting principle multiplies the number of choices at successive stages. Permutations count ordered arrangements; combinations count selections where order does not matter. Probability may be represented with Venn diagrams, tree diagrams or contingency tables.",
+          "keyPoints": [
+            "For independent events, multiply probabilities along a tree branch.",
+            "For mutually exclusive outcomes, add their probabilities.",
+            "Use conditional probability when the sample space changes after information is known.",
+            "Check that all probabilities lie between zero and one."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A line segment joins the midpoints of two sides of a triangle. The third side is 14 cm. Find the segment length.",
+          "steps": [
+            "Apply the midpoint theorem.",
+            "The joining segment is half the length of the third side.",
+            "14 ÷ 2 = 7 cm."
+          ],
+          "answer": "The segment is 7 cm."
+        },
+        {
+          "question": "A fair coin is tossed twice. Find the probability of exactly one head.",
+          "steps": [
+            "Possible outcomes are HH, HT, TH and TT.",
+            "Exactly one head occurs in HT and TH.",
+            "Probability = 2/4 = 1/2."
+          ],
+          "answer": "The probability is 1/2."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your reasoning and refer to evidence, calculations or scientific terminology where appropriate.",
+        "tasks": [
+          "State the midpoint theorem in your own words.",
+          "Explain why correlation does not prove causation.",
+          "How many different two-letter arrangements can be made from A, B and C without repetition?",
+          "Draw a tree diagram for two independent events with probabilities 0.4 and 0.6.",
+          "Explain why a regression prediction far outside the data range may be unreliable."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-maths-geometry-statistics-probability-q1",
+            "prompt": "Similar triangles have…",
+            "options": [
+              "equal areas always",
+              "equal corresponding angles and proportional sides",
+              "all sides equal",
+              "parallel sides only"
+            ]
+          },
+          {
+            "id": "g12-maths-geometry-statistics-probability-q2",
+            "prompt": "The midpoint segment in a triangle is…",
+            "options": [
+              "equal to the third side",
+              "twice the third side",
+              "half the third side and parallel to it",
+              "perpendicular to the third side"
+            ]
+          },
+          {
+            "id": "g12-maths-geometry-statistics-probability-q3",
+            "prompt": "Correlation alone establishes…",
+            "options": [
+              "causation",
+              "a relationship, not necessarily causation",
+              "proof of a mechanism",
+              "a guaranteed prediction"
+            ]
+          },
+          {
+            "id": "g12-maths-geometry-statistics-probability-q4",
+            "prompt": "A combination differs from a permutation because order…",
+            "options": [
+              "always matters",
+              "does not matter",
+              "is counted twice",
+              "must be reversed"
+            ]
+          },
+          {
+            "id": "g12-maths-geometry-statistics-probability-q5",
+            "prompt": "The probability of an event must be between…",
+            "options": [
+              "−1 and 1",
+              "0 and 1 inclusive",
+              "1 and 10",
+              "0 and 1000"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. Confirm school pacing and current IEB examination requirements before formal assessment use."
+      }
+    },
+    {
+      "id": "g12-physics-consolidation-exam",
+      "grade": 12,
+      "term": 3,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "grade12-physics-chemistry-consolidation",
+      "topicTitle": "Grade 12 Physical Sciences consolidation and trial examination practice",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Consolidate mechanics, waves, electricity and electrodynamics for Physics Paper 1.",
+        "Consolidate organic chemistry, reaction rates, equilibrium and acids for Chemistry Paper 2.",
+        "Integrate selected Grade 10 and 11 prerequisite concepts.",
+        "Interpret practical investigation results and experimental data.",
+        "Plan structured responses for multi-step examination questions."
+      ],
+      "prerequisites": [
+        "Grade 12 Term 1 and Term 2 Physical Sciences",
+        "Selected Grade 10 and 11 mechanics, circuits and chemistry",
+        "Formulae, units and graph interpretation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Physics Paper 1 revision",
+          "body": "Physics revision integrates momentum, projectiles, work and energy, Doppler effect, internal resistance and electrodynamics. Identify the principle being tested before selecting an equation, and maintain a consistent sign convention.",
+          "keyPoints": [
+            "Momentum is conserved in an isolated system.",
+            "For vertical motion, choose a positive direction and use consistent signs.",
+            "Work-energy relationships connect net work with change in kinetic energy.",
+            "Circuit questions may combine emf, internal resistance and external resistance."
+          ]
+        },
+        {
+          "heading": "2. Chemistry Paper 2 revision",
+          "body": "Chemistry revision connects organic structures and reactions with reaction rates, chemical equilibrium and acid-base concepts. Balanced equations, correct units and clear mole ratios are essential for quantitative questions.",
+          "keyPoints": [
+            "Identify functional groups before naming or predicting organic reactions.",
+            "Collision theory explains how concentration, temperature and catalysts affect rates.",
+            "At dynamic equilibrium, forward and reverse rates are equal.",
+            "Use the appropriate acid-base relationship and state assumptions."
+          ]
+        },
+        {
+          "heading": "3. Examination and practical-data skills",
+          "body": "Trial preparation should include structured calculations, multiple-choice reasoning, explanations of scientific principles and practical-data interpretation. In investigations, evaluate the method and evidence rather than simply repeating the expected result.",
+          "keyPoints": [
+            "Show the formula, substitution, working, answer and unit.",
+            "Read graph axes, scales and units before interpreting trends.",
+            "Identify anomalies and consider measurement uncertainty.",
+            "A conclusion should answer the research question and refer to the data."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 0.5 kg object moving at 8 m·s⁻¹ is brought to rest. Calculate its change in momentum.",
+          "steps": [
+            "Choose the initial direction as positive.",
+            "Initial momentum = 0.5 × 8 = 4 kg·m·s⁻¹.",
+            "Final momentum is zero, so Δp = 0 − 4 = −4 kg·m·s⁻¹."
+          ],
+          "answer": "Change in momentum is −4 kg·m·s⁻¹; the negative sign indicates the opposite direction."
+        },
+        {
+          "question": "A reaction has a high activation energy. Explain how a catalyst affects its rate.",
+          "steps": [
+            "A catalyst provides an alternative reaction pathway.",
+            "The pathway has lower activation energy.",
+            "A greater fraction of particles can undergo effective collisions at the same temperature."
+          ],
+          "answer": "The catalyst increases reaction rate by lowering activation energy."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your reasoning and refer to evidence, calculations or scientific terminology where appropriate.",
+        "tasks": [
+          "Explain why total momentum is conserved in an isolated collision.",
+          "Distinguish elastic and inelastic collisions.",
+          "Describe how internal resistance affects terminal potential difference.",
+          "Explain the effect of temperature on the rate of reaction using collision theory.",
+          "List three checks to make before submitting a multi-step calculation."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-physics-consolidation-exam-q1",
+            "prompt": "In an isolated system, total momentum…",
+            "options": [
+              "is conserved",
+              "always becomes zero",
+              "is destroyed",
+              "equals kinetic energy"
+            ]
+          },
+          {
+            "id": "g12-physics-consolidation-exam-q2",
+            "prompt": "The work-energy theorem links net work to change in…",
+            "options": [
+              "temperature",
+              "kinetic energy",
+              "charge",
+              "mass"
+            ]
+          },
+          {
+            "id": "g12-physics-consolidation-exam-q3",
+            "prompt": "A catalyst increases reaction rate by…",
+            "options": [
+              "raising activation energy",
+              "lowering activation energy",
+              "changing the products",
+              "being used up"
+            ]
+          },
+          {
+            "id": "g12-physics-consolidation-exam-q4",
+            "prompt": "At dynamic equilibrium…",
+            "options": [
+              "both reactions stop",
+              "forward and reverse rates are equal",
+              "only products remain",
+              "the concentrations must be equal"
+            ]
+          },
+          {
+            "id": "g12-physics-consolidation-exam-q5",
+            "prompt": "A good experimental conclusion should…",
+            "options": [
+              "ignore the data",
+              "refer to the evidence and research question",
+              "state only the hypothesis",
+              "remove all anomalies without explanation"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. Confirm school pacing and current IEB examination requirements before formal assessment use."
+      }
+    },
+    {
+      "id": "g12-life-evolution",
+      "grade": 12,
+      "term": 3,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "evolution-grade12",
+      "topicTitle": "Evolution and evidence for change over time",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 55,
+      "objectives": [
+        "Explain evolution as change in inherited characteristics of populations over generations.",
+        "Describe natural selection and the role of variation.",
+        "Interpret fossil, anatomical, embryological and molecular evidence.",
+        "Explain speciation in relation to isolation and accumulated differences.",
+        "Discuss human evolution using evidence and appropriate scientific language."
+      ],
+      "prerequisites": [
+        "Grade 10 history of life and classification",
+        "Grade 11 biodiversity and population ecology",
+        "Grade 12 DNA and inheritance"
+      ],
+      "sections": [
+        {
+          "heading": "1. Variation and natural selection",
+          "body": "Individuals in a population vary. Some variation is inherited. When environmental conditions create selection pressures, individuals with inherited characteristics that improve reproductive success may leave more offspring. Over generations, allele frequencies can change.",
+          "keyPoints": [
+            "Variation can arise through mutation and genetic recombination.",
+            "Natural selection acts on phenotypes, while inherited genetic differences are passed to offspring.",
+            "Populations evolve over generations; individuals do not evolve during their lifetime.",
+            "Selection depends on environmental conditions."
+          ]
+        },
+        {
+          "heading": "2. Evidence for evolution",
+          "body": "Evidence includes fossils, comparative anatomy, embryology, biogeography and molecular similarities. Different evidence sources can support related explanations about common ancestry and changes in populations over time.",
+          "keyPoints": [
+            "Fossils provide evidence of organisms from earlier geological periods.",
+            "Homologous structures share an underlying pattern that may reflect common ancestry.",
+            "DNA and protein similarities can be used to compare evolutionary relationships.",
+            "Scientific explanations are strengthened when independent evidence sources agree."
+          ]
+        },
+        {
+          "heading": "3. Speciation and human evolution",
+          "body": "Speciation may occur when populations become reproductively isolated and accumulate genetic differences over many generations. Human evolution is studied using fossil evidence, anatomical comparisons, molecular evidence and archaeological findings.",
+          "keyPoints": [
+            "Geographical isolation can reduce gene flow between populations.",
+            "Different selection pressures and genetic drift can contribute to divergence.",
+            "Human evolutionary evidence includes fossils, toolmaking and molecular comparisons.",
+            "The Out of Africa hypothesis is an evidence-based model of modern human origins."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain how a population of insects could become resistant to an insecticide over generations.",
+          "steps": [
+            "Some insects may already carry inherited variation that gives greater resistance.",
+            "The insecticide kills more susceptible individuals.",
+            "Resistant individuals survive and reproduce more successfully.",
+            "The resistance trait becomes more common over generations."
+          ],
+          "answer": "Natural selection increases the frequency of inherited resistance in the population."
+        },
+        {
+          "question": "Why is molecular evidence useful when comparing evolutionary relationships?",
+          "steps": [
+            "DNA sequences can be compared across species.",
+            "Shared sequence patterns can indicate inherited similarities.",
+            "The evidence can be compared with fossils and anatomical features."
+          ],
+          "answer": "Molecular comparisons provide an independent line of evidence for relatedness."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your reasoning and refer to evidence, calculations or scientific terminology where appropriate.",
+        "tasks": [
+          "Distinguish inherited variation from variation caused only by the environment.",
+          "Describe the role of selection pressure in natural selection.",
+          "Give one example of fossil evidence and one example of molecular evidence.",
+          "Explain how geographical isolation may contribute to speciation.",
+          "State why multiple evidence sources are important when evaluating human evolutionary explanations."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-life-evolution-q1",
+            "prompt": "Natural selection acts directly on…",
+            "options": [
+              "the phenotype",
+              "the fossil record",
+              "the geological timescale",
+              "the age of the Earth"
+            ]
+          },
+          {
+            "id": "g12-life-evolution-q2",
+            "prompt": "For evolution by natural selection, a variation must be…",
+            "options": [
+              "always acquired during life",
+              "inherited to affect future generations",
+              "identical in all individuals",
+              "unrelated to reproduction"
+            ]
+          },
+          {
+            "id": "g12-life-evolution-q3",
+            "prompt": "Fossils provide evidence of…",
+            "options": [
+              "only living organisms",
+              "organisms from earlier geological periods",
+              "future mutations",
+              "current population size only"
+            ]
+          },
+          {
+            "id": "g12-life-evolution-q4",
+            "prompt": "Geographical isolation may reduce…",
+            "options": [
+              "gene flow",
+              "all mutations",
+              "all variation immediately",
+              "the age of fossils"
+            ]
+          },
+          {
+            "id": "g12-life-evolution-q5",
+            "prompt": "Evolution is best described as change in inherited characteristics of…",
+            "options": [
+              "individuals during one day",
+              "populations over generations",
+              "one cell only",
+              "the environment itself"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Mapped to the supplied 2026 CAPS term sequence. This original lesson and checkpoint are formative learning material, not a formal DBE assessment.",
+        "IEB": "The supplied IEB summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. Confirm school pacing and current IEB examination requirements before formal assessment use."
       }
     }
   ]
