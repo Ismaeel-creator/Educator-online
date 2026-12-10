@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
+import { assessmentKeys } from '../content/assessment-keys.js';
 import { encodePassword, verifyPassword, hashToken, safeEqual } from './pool.js';
 const roles = ['LEARNER', 'TUTOR'];
 const curricula = ['CAPS', 'IEB'];
@@ -159,6 +160,61 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     const learner=await pool.query("SELECT u.id FROM users u JOIN learner_profiles p ON p.user_id=u.id WHERE u.email=$1 AND u.role='LEARNER' AND u.status='ACTIVE'",[email]);
     if(learner.rowCount) { try { const link=await pool.query('INSERT INTO guardian_learner_links(guardian_id,learner_id,relationship) VALUES($1,$2,$3) ON CONFLICT(guardian_id,learner_id) DO NOTHING RETURNING id,status,relationship,created_at',[authUser.id,learner.rows[0].id,relationship]); if(link.rowCount) await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'GUARDIAN_LINK_REQUESTED','GUARDIAN_LEARNER_LINK',link.rows[0].id,JSON.stringify({status:'PENDING_VERIFICATION'})]); } catch(e) { if(e.code!=='23503') throw e; } }
     return send(res,202,{status:'request_received',message:'If the learner account is eligible, a link request has been recorded and will require verification.'});
+  }
+  if (path==='/v1/learner/assessment-attempts' && req.method==='GET') {
+    if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='LEARNER')return send(res,403,{error:'FORBIDDEN'});
+    const r=await pool.query(`SELECT id,curriculum,grade,subject,topic_slug,assessment_level,score,max_score,submitted_at,tutor_feedback,marked_at
+      FROM assessment_attempts WHERE learner_id=$1 ORDER BY submitted_at DESC LIMIT 100`,[authUser.id]);
+    return send(res,200,{items:r.rows});
+  }
+  if (path==='/v1/learner/assessment-attempts' && req.method==='POST') {
+    if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='LEARNER')return send(res,403,{error:'FORBIDDEN'});
+    const input=await body(req);
+    const moduleId=typeof input.moduleId==='string'?input.moduleId:'';
+    const answers=input.answers;
+    const definition=assessmentKeys[moduleId];
+    if(!definition||!answers||typeof answers!=='object'||Array.isArray(answers))return send(res,400,{error:'INVALID_ASSESSMENT'});
+    const expectedIds=Object.keys(definition.answers);
+    if(Object.keys(answers).length!==expectedIds.length||expectedIds.some(id=>!Number.isInteger(answers[id])||answers[id]<0||answers[id]>3))return send(res,400,{error:'INCOMPLETE_ASSESSMENT'});
+    const profile=await pool.query('SELECT grade,curriculum FROM learner_profiles WHERE user_id=$1',[authUser.id]);
+    if(!profile.rowCount||Number(profile.rows[0].grade)!==definition.grade||!profile.rows[0].curriculum)return send(res,403,{error:'LEARNER_PATHWAY_MISMATCH'});
+    const score=expectedIds.reduce((total,id)=>total+(answers[id]===definition.answers[id]?1:0),0);
+    const maxScore=expectedIds.length;
+    const saved=await pool.query(`INSERT INTO assessment_attempts(learner_id,curriculum,grade,subject,topic_slug,assessment_level,answers,score,max_score)
+      VALUES($1,$2,$3,$4,$5,'KNOWLEDGE_CHECKPOINT',$6::jsonb,$7,$8)
+      RETURNING id,curriculum,grade,subject,topic_slug,assessment_level,score,max_score,submitted_at`,
+      [authUser.id,profile.rows[0].curriculum,definition.grade,definition.subject,definition.topicSlug,JSON.stringify(answers),score,maxScore]);
+    await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',
+      [authUser.id,'ASSESSMENT_SUBMITTED','ASSESSMENT_ATTEMPT',saved.rows[0].id,JSON.stringify({moduleId,score,maxScore})]);
+    return send(res,201,{attempt:saved.rows[0]});
+  }
+  const learnerProgressMatch=path.match(/^\\/v1\\/tutor\\/learners\\/([\\w-]+)\\/progress$/);
+  if(req.method==='GET'&&learnerProgressMatch){
+    if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='TUTOR')return send(res,403,{error:'FORBIDDEN'});
+    const learnerId=learnerProgressMatch[1];
+    const assigned=await pool.query('SELECT 1 FROM tutor_learner_assignments WHERE tutor_id=$1 AND learner_id=$2 AND active=true',[authUser.id,learnerId]);
+    if(!assigned.rowCount)return send(res,404,{error:'ASSIGNED_LEARNER_NOT_FOUND'});
+    const r=await pool.query(`SELECT id,curriculum,grade,subject,topic_slug,assessment_level,score,max_score,submitted_at,tutor_feedback,marked_at
+      FROM assessment_attempts WHERE learner_id=$1 ORDER BY submitted_at DESC LIMIT 100`,[learnerId]);
+    return send(res,200,{items:r.rows});
+  }
+  const feedbackMatch=path.match(/^\\/v1\\/tutor\\/assessment-attempts\\/([\\w-]+)\\/feedback$/);
+  if(req.method==='PATCH'&&feedbackMatch){
+    if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
+    if(authUser.role!=='TUTOR')return send(res,403,{error:'FORBIDDEN'});
+    const input=await body(req);
+    const feedback=typeof input.feedback==='string'?input.feedback.trim():'';
+    if(feedback.length<5||feedback.length>2000)return send(res,400,{error:'INVALID_FEEDBACK'});
+    const updated=await pool.query(`UPDATE assessment_attempts aa SET tutor_feedback=$1,marked_by=$2,marked_at=now()
+      WHERE aa.id=$3 AND EXISTS(SELECT 1 FROM tutor_learner_assignments a WHERE a.tutor_id=$2 AND a.learner_id=aa.learner_id AND a.active=true)
+      RETURNING aa.id,aa.tutor_feedback,aa.marked_at`,[feedback,authUser.id,feedbackMatch[1]]);
+    if(!updated.rowCount)return send(res,404,{error:'ASSESSMENT_NOT_FOUND'});
+    await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',
+      [authUser.id,'ASSESSMENT_FEEDBACK_ADDED','ASSESSMENT_ATTEMPT',feedbackMatch[1],JSON.stringify({feedbackLength:feedback.length})]);
+    return send(res,200,{attempt:updated.rows[0]});
   }
   if (req.method==='GET' && path==='/v1/learner/sessions') {
     if(!authUser)return send(res,401,{error:'UNAUTHENTICATED'});
