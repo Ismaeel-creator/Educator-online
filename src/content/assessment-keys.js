@@ -238,5 +238,149 @@ export const assessmentKeys = {
       "blood-q4": 2,
       "blood-q5": 1
     }
+  },
+  "g10-maths-analytical-geometry": {
+    "grade": 10,
+    "subject": "MATHEMATICS",
+    "topicSlug": "analytical-geometry",
+    "answers": {
+      "ag-q1": 1,
+      "ag-q2": 0,
+      "ag-q3": 1,
+      "ag-q4": 2,
+      "ag-q5": 3
+    }
+  },
+  "g10-maths-finance-growth": {
+    "grade": 10,
+    "subject": "MATHEMATICS",
+    "topicSlug": "finance-growth-decay",
+    "answers": {
+      "fin-q1": 1,
+      "fin-q2": 2,
+      "fin-q3": 1,
+      "fin-q4": 1,
+      "fin-q5": 1
+    }
+  },
+  "g10-maths-statistics": {
+    "grade": 10,
+    "subject": "MATHEMATICS",
+    "topicSlug": "statistics-data",
+    "answers": {
+      "stat-q1": 1,
+      "stat-q2": 0,
+      "stat-q3": 2,
+      "stat-q4": 2,
+      "stat-q5": 1
+    }
+  },
+  "g10-maths-trigonometry-applications": {
+    "grade": 10,
+    "subject": "MATHEMATICS",
+    "topicSlug": "trigonometry-2d",
+    "answers": {
+      "tr2d-q1": 2,
+      "tr2d-q2": 1,
+      "tr2d-q3": 1,
+      "tr2d-q4": 1,
+      "tr2d-q5": 0
+    }
+  },
+  "g10-maths-measurement": {
+    "grade": 10,
+    "subject": "MATHEMATICS",
+    "topicSlug": "measurement-area-volume",
+    "answers": {
+      "meas-q1": 1,
+      "meas-q2": 0,
+      "meas-q3": 2,
+      "meas-q4": 2,
+      "meas-q5": 2
+    }
+  },
+  "g10-physics-energy": {
+    "grade": 10,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "energy-mechanical",
+    "answers": {
+      "energy-q1": 2,
+      "energy-q2": 1,
+      "energy-q3": 1,
+      "energy-q4": 0,
+      "energy-q5": 2
+    }
+  },
+  "g10-physics-chemical-bonding": {
+    "grade": 10,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "chemical-bonding",
+    "answers": {
+      "bond-q1": 1,
+      "bond-q2": 0,
+      "bond-q3": 2,
+      "bond-q4": 1,
+      "bond-q5": 1
+    }
+  },
+  "g10-physics-chemical-change": {
+    "grade": 10,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "chemical-change-equations",
+    "answers": {
+      "chem-q1": 1,
+      "chem-q2": 2,
+      "chem-q3": 1,
+      "chem-q4": 1,
+      "chem-q5": 1
+    }
+  },
+  "g10-life-history-earth": {
+    "grade": 10,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "history-life-earth",
+    "answers": {
+      "hist-q1": 0,
+      "hist-q2": 2,
+      "hist-q3": 1,
+      "hist-q4": 1,
+      "hist-q5": 1
+    }
+  },
+  "g10-life-ecosystems": {
+    "grade": 10,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "biosphere-ecosystems",
+    "answers": {
+      "eco-q1": 1,
+      "eco-q2": 2,
+      "eco-q3": 1,
+      "eco-q4": 0,
+      "eco-q5": 1
+    }
+  },
+  "g10-life-biodiversity-classification": {
+    "grade": 10,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "biodiversity-classification",
+    "answers": {
+      "bio-q1": 1,
+      "bio-q2": 1,
+      "bio-q3": 2,
+      "bio-q4": 1,
+      "bio-q5": 0
+    }
+  },
+  "g10-life-mammalian-circulation-ieb": {
+    "grade": 10,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "mammalian-circulatory-system",
+    "answers": {
+      "circ3-q1": 1,
+      "circ3-q2": 1,
+      "circ3-q3": 2,
+      "circ3-q4": 0,
+      "circ3-q5": 1
+    }
   }
 };
