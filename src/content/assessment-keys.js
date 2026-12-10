@@ -599,4 +599,76 @@ export const assessmentKeys = {
       "g12-life-genetics-homeostasis-response-q5": 1
     }
   }
+  "g11-maths-statistics-consolidation": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "statistics-data-distributions-grade11",
+    "answers": {
+      "g11-maths-statistics-consolidation-q1": 0,
+      "g11-maths-statistics-consolidation-q2": 1,
+      "g11-maths-statistics-consolidation-q3": 1,
+      "g11-maths-statistics-consolidation-q4": 1,
+      "g11-maths-statistics-consolidation-q5": 1
+    }
+  },
+  "g11-physics-year-end-consolidation": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "grade11-physics-chemistry-consolidation",
+    "answers": {
+      "g11-physics-year-end-consolidation-q1": 0,
+      "g11-physics-year-end-consolidation-q2": 1,
+      "g11-physics-year-end-consolidation-q3": 1,
+      "g11-physics-year-end-consolidation-q4": 0,
+      "g11-physics-year-end-consolidation-q5": 1
+    }
+  },
+  "g11-life-environmental-impact": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "human-impact-environment-grade11",
+    "answers": {
+      "g11-life-environmental-impact-q1": 0,
+      "g11-life-environmental-impact-q2": 2,
+      "g11-life-environmental-impact-q3": 1,
+      "g11-life-environmental-impact-q4": 1,
+      "g11-life-environmental-impact-q5": 0
+    }
+  },
+  "g12-maths-geometry-statistics-probability": {
+    "grade": 12,
+    "subject": "MATHEMATICS",
+    "topicSlug": "euclidean-statistics-counting-probability-grade12",
+    "answers": {
+      "g12-maths-geometry-statistics-probability-q1": 1,
+      "g12-maths-geometry-statistics-probability-q2": 2,
+      "g12-maths-geometry-statistics-probability-q3": 1,
+      "g12-maths-geometry-statistics-probability-q4": 1,
+      "g12-maths-geometry-statistics-probability-q5": 1
+    }
+  },
+  "g12-physics-consolidation-exam": {
+    "grade": 12,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "grade12-physics-chemistry-consolidation",
+    "answers": {
+      "g12-physics-consolidation-exam-q1": 0,
+      "g12-physics-consolidation-exam-q2": 1,
+      "g12-physics-consolidation-exam-q3": 1,
+      "g12-physics-consolidation-exam-q4": 1,
+      "g12-physics-consolidation-exam-q5": 1
+    }
+  },
+  "g12-life-evolution": {
+    "grade": 12,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "evolution-grade12",
+    "answers": {
+      "g12-life-evolution-q1": 0,
+      "g12-life-evolution-q2": 1,
+      "g12-life-evolution-q3": 1,
+      "g12-life-evolution-q4": 0,
+      "g12-life-evolution-q5": 1
+    }
+  }
 };
