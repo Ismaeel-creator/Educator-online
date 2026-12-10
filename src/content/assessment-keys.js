@@ -383,4 +383,76 @@ export const assessmentKeys = {
       "circ3-q5": 1
     }
   }
+  "g10-maths-probability": {
+    "grade": 10,
+    "subject": "MATHEMATICS",
+    "topicSlug": "probability",
+    "answers": {
+      "g10-maths-probability-q1": 2,
+      "g10-maths-probability-q2": 0,
+      "g10-maths-probability-q3": 0,
+      "g10-maths-probability-q4": 1,
+      "g10-maths-probability-q5": 3
+    }
+  },
+  "g10-physics-quantitative-hydrosphere": {
+    "grade": 10,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "quantitative-chemistry-hydrosphere",
+    "answers": {
+      "g10-physics-quantitative-hydrosphere-q1": 1,
+      "g10-physics-quantitative-hydrosphere-q2": 2,
+      "g10-physics-quantitative-hydrosphere-q3": 0,
+      "g10-physics-quantitative-hydrosphere-q4": 2,
+      "g10-physics-quantitative-hydrosphere-q5": 1
+    }
+  },
+  "g10-life-scientific-skills-revision": {
+    "grade": 10,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "scientific-skills-revision",
+    "answers": {
+      "g10-life-scientific-skills-revision-q1": 1,
+      "g10-life-scientific-skills-revision-q2": 0,
+      "g10-life-scientific-skills-revision-q3": 1,
+      "g10-life-scientific-skills-revision-q4": 1,
+      "g10-life-scientific-skills-revision-q5": 2
+    }
+  },
+  "g11-maths-algebra-foundations": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "exponents-surds-equations-number-patterns",
+    "answers": {
+      "g11-maths-algebra-foundations-q1": 1,
+      "g11-maths-algebra-foundations-q2": 0,
+      "g11-maths-algebra-foundations-q3": 0,
+      "g11-maths-algebra-foundations-q4": 2,
+      "g11-maths-algebra-foundations-q5": 2
+    }
+  },
+  "g11-physics-vectors-newton-molecular": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "vectors-newtons-laws-molecular-structure",
+    "answers": {
+      "g11-physics-vectors-newton-molecular-q1": 1,
+      "g11-physics-vectors-newton-molecular-q2": 0,
+      "g11-physics-vectors-newton-molecular-q3": 1,
+      "g11-physics-vectors-newton-molecular-q4": 1,
+      "g11-physics-vectors-newton-molecular-q5": 1
+    }
+  },
+  "g11-life-biodiversity-classification": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "biodiversity-classification-grade11",
+    "answers": {
+      "g11-life-biodiversity-classification-q1": 1,
+      "g11-life-biodiversity-classification-q2": 1,
+      "g11-life-biodiversity-classification-q3": 3,
+      "g11-life-biodiversity-classification-q4": 2,
+      "g11-life-biodiversity-classification-q5": 1
+    }
+  }
 };

@@ -1,6 +1,6 @@
 {
-  "version": "2026.1",
-  "description": "Original Grade 10 Term 1–3 lessons aligned to the supplied CAPS and IEB topic summaries. Pathway availability and term placement are kept separate where the uploaded plans differ.",
+  "version": "2026.2",
+  "description": "Original learning modules aligned to supplied 2026 CAPS and IEB topic summaries. Includes Grade 10 Term 1–4 selected content and the first Grade 11 Term 1 modules; further Grade 11–12 lesson modules are being developed in sequence.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -4546,6 +4546,866 @@
       "pathwayNotes": {
         "CAPS": "The supplied CAPS Grade 10 Life Sciences overview places transport systems in animals in Term 2. This copy is not used in the CAPS Term 3 pathway.",
         "IEB": "The supplied IEB Grade 10 Life Sciences Term 3 sequence includes mammalian circulatory systems, heart and blood vessels, and blood components. This module is placed in the IEB Term 3 pathway."
+      }
+    },
+    {
+      "id": "g10-maths-probability",
+      "grade": 10,
+      "term": 4,
+      "subject": "MATHEMATICS",
+      "topicSlug": "probability",
+      "topicTitle": "Probability: describing chance and calculating outcomes",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 35,
+      "objectives": [
+        "Describe outcomes using sample spaces.",
+        "Calculate the probability of an event in a finite sample space.",
+        "Use the complement rule to calculate the probability that an event does not occur.",
+        "Express probability as a fraction, decimal or percentage."
+      ],
+      "prerequisites": [
+        "Fractions and equivalent fractions",
+        "Basic set notation",
+        "Listing outcomes systematically"
+      ],
+      "sections": [
+        {
+          "heading": "1. Chance and probability",
+          "body": "Probability measures how likely an event is to happen. A probability of 0 means an event is impossible; a probability of 1 means it is certain. Values between 0 and 1 describe varying likelihoods.",
+          "keyPoints": [
+            "Probability is written between 0 and 1 inclusive.",
+            "An equally likely outcome is not automatically guaranteed in a small number of trials.",
+            "A probability can be expressed as a fraction, decimal or percentage."
+          ]
+        },
+        {
+          "heading": "2. Sample spaces and events",
+          "body": "A sample space is the complete set of possible outcomes of an experiment. An event is a selected outcome or group of outcomes from that sample space. Listing the sample space first helps prevent outcomes from being missed or counted twice.",
+          "keyPoints": [
+            "A fair six-sided die has sample space {1, 2, 3, 4, 5, 6}.",
+            "The event ‘roll an even number’ is {2, 4, 6}.",
+            "For equally likely outcomes, P(event) = favourable outcomes ÷ total outcomes."
+          ]
+        },
+        {
+          "heading": "3. Complementary events",
+          "body": "The complement of an event A means that A does not happen. The event and its complement cover all possible outcomes and cannot happen together.",
+          "keyPoints": [
+            "P(not A) = 1 − P(A).",
+            "The probabilities of an event and its complement add to 1.",
+            "Use the complement when ‘at least one’ is easier to calculate by first finding ‘none’."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A fair die is rolled. Find the probability of rolling a number greater than 4.",
+          "steps": [
+            "The sample space has six equally likely outcomes.",
+            "Numbers greater than 4 are 5 and 6, so there are two favourable outcomes.",
+            "P(number greater than 4) = 2/6 = 1/3."
+          ],
+          "answer": "The probability is 1/3."
+        },
+        {
+          "question": "A bag contains 3 red, 2 blue and 5 green counters. Find the probability of not selecting a blue counter.",
+          "steps": [
+            "There are 3 + 2 + 5 = 10 counters.",
+            "P(blue) = 2/10 = 1/5.",
+            "P(not blue) = 1 − 1/5 = 4/5."
+          ],
+          "answer": "The probability is 4/5."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and use the key terms from the lesson. Check your answers with your tutor after completing the activity.",
+        "tasks": [
+          "List the sample space for tossing two coins, using ordered pairs.",
+          "A spinner has eight equal sections numbered 1 to 8. Find the probability of landing on a prime number.",
+          "A box contains 4 white and 6 black beads. Calculate the probability of selecting a white bead and the probability of not selecting one.",
+          "Explain why the probability of an impossible event is zero."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g10-maths-probability-q1",
+            "prompt": "For a fair six-sided die, what is the probability of rolling a 3?",
+            "options": [
+              "1/2",
+              "1/3",
+              "1/6",
+              "1/5"
+            ]
+          },
+          {
+            "id": "g10-maths-probability-q2",
+            "prompt": "Which set is the sample space for one coin toss?",
+            "options": [
+              "{Heads, Tails}",
+              "{1, 2}",
+              "{Heads}",
+              "{0, 1, 2}"
+            ]
+          },
+          {
+            "id": "g10-maths-probability-q3",
+            "prompt": "A bag has 4 red and 6 blue counters. What is P(red)?",
+            "options": [
+              "2/5",
+              "3/5",
+              "4/6",
+              "1/4"
+            ]
+          },
+          {
+            "id": "g10-maths-probability-q4",
+            "prompt": "If P(A) = 0.35, what is P(not A)?",
+            "options": [
+              "0.35",
+              "0.65",
+              "1.35",
+              "0.75"
+            ]
+          },
+          {
+            "id": "g10-maths-probability-q5",
+            "prompt": "Which probability represents a certain event?",
+            "options": [
+              "0",
+              "0.5",
+              "0.75",
+              "1"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g10-physics-quantitative-hydrosphere",
+      "grade": 10,
+      "term": 4,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "quantitative-chemistry-hydrosphere",
+      "topicTitle": "Quantitative chemistry and the hydrosphere",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 40,
+      "objectives": [
+        "Explain the mole as a counting unit for particles.",
+        "Use relative atomic masses to calculate relative formula mass.",
+        "Calculate amount of substance using n = m/M at an introductory level.",
+        "Describe the hydrosphere and explain why water is an important resource."
+      ],
+      "prerequisites": [
+        "Atomic symbols and chemical formulae",
+        "Balancing simple chemical equations",
+        "Ratios and rearranging equations"
+      ],
+      "sections": [
+        {
+          "heading": "1. The mole as a counting unit",
+          "body": "Atoms and molecules are too small to count individually in a laboratory. Chemists use the mole as a standard counting unit. One mole contains approximately 6.02 × 10²³ specified particles. This number is called the Avogadro constant.",
+          "keyPoints": [
+            "The symbol for amount of substance is n.",
+            "The unit is the mole (mol).",
+            "Always identify whether the particles are atoms, molecules, ions or formula units."
+          ]
+        },
+        {
+          "heading": "2. Molar mass and calculations",
+          "body": "Molar mass is the mass of one mole of a substance, measured in grams per mole (g·mol⁻¹). For an element, use its relative atomic mass as the molar mass in g·mol⁻¹. For a compound, add the relative atomic masses of all atoms in its formula.",
+          "keyPoints": [
+            "M = molar mass in g·mol⁻¹.",
+            "n = m ÷ M, where m is mass in grams.",
+            "Rearrange to m = nM when mass is required."
+          ]
+        },
+        {
+          "heading": "3. The hydrosphere",
+          "body": "The hydrosphere includes water in oceans, rivers, lakes, groundwater, ice and the atmosphere. Water supports life, moderates climate and is essential for domestic, agricultural and industrial use. Fresh water is limited and must be managed responsibly.",
+          "keyPoints": [
+            "Most of Earth's water is saline ocean water.",
+            "Fresh water occurs in ice, groundwater, rivers and lakes.",
+            "Pollution, overuse and uneven distribution place pressure on water resources."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the molar mass of water, H₂O. Use H = 1 and O = 16.",
+          "steps": [
+            "There are two hydrogen atoms: 2 × 1 = 2.",
+            "There is one oxygen atom: 1 × 16 = 16.",
+            "Add the contributions: 2 + 16 = 18."
+          ],
+          "answer": "M(H₂O) = 18 g·mol⁻¹."
+        },
+        {
+          "question": "Calculate the amount of substance in 36 g of water if M = 18 g·mol⁻¹.",
+          "steps": [
+            "Use n = m ÷ M.",
+            "Substitute n = 36 ÷ 18.",
+            "Calculate the result and include the unit."
+          ],
+          "answer": "n = 2 mol."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and use the key terms from the lesson. Check your answers with your tutor after completing the activity.",
+        "tasks": [
+          "Calculate the relative formula mass of carbon dioxide, CO₂, using C = 12 and O = 16.",
+          "Calculate the amount of substance in 9 g of water when its molar mass is 18 g·mol⁻¹.",
+          "Name two ways water is used in agriculture.",
+          "Explain one action a community can take to reduce water pollution."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g10-physics-quantitative-hydrosphere-q1",
+            "prompt": "What is the SI unit used for amount of substance?",
+            "options": [
+              "gram",
+              "mole",
+              "litre",
+              "newton"
+            ]
+          },
+          {
+            "id": "g10-physics-quantitative-hydrosphere-q2",
+            "prompt": "What is the molar mass of CO₂ if C = 12 and O = 16?",
+            "options": [
+              "28 g·mol⁻¹",
+              "32 g·mol⁻¹",
+              "44 g·mol⁻¹",
+              "48 g·mol⁻¹"
+            ]
+          },
+          {
+            "id": "g10-physics-quantitative-hydrosphere-q3",
+            "prompt": "Which equation calculates amount of substance from mass and molar mass?",
+            "options": [
+              "n = m/M",
+              "n = M/m",
+              "n = m × M",
+              "n = M + m"
+            ]
+          },
+          {
+            "id": "g10-physics-quantitative-hydrosphere-q4",
+            "prompt": "How many moles are present in 36 g of a substance with M = 18 g·mol⁻¹?",
+            "options": [
+              "0.5 mol",
+              "1 mol",
+              "2 mol",
+              "18 mol"
+            ]
+          },
+          {
+            "id": "g10-physics-quantitative-hydrosphere-q5",
+            "prompt": "Which statement about the hydrosphere is correct?",
+            "options": [
+              "It includes only oceans.",
+              "It includes Earth's water in different stores.",
+              "It includes only drinking water.",
+              "It excludes groundwater."
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g10-life-scientific-skills-revision",
+      "grade": 10,
+      "term": 4,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "scientific-skills-revision",
+      "topicTitle": "Life Sciences: practical skills and year-end revision",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 35,
+      "objectives": [
+        "Identify independent, dependent and controlled variables.",
+        "Distinguish reliability from validity.",
+        "Interpret simple tables and graphs using evidence.",
+        "Apply scientific vocabulary when describing biological observations."
+      ],
+      "prerequisites": [
+        "Basic graph reading",
+        "Grade 10 cell, plant, animal and ecosystem concepts",
+        "Accurate measurement and recording"
+      ],
+      "sections": [
+        {
+          "heading": "1. Planning an investigation",
+          "body": "A scientific investigation begins with a question that can be tested. A hypothesis is a proposed explanation or prediction that can be investigated. A fair test changes one independent variable while measuring the dependent variable and keeping relevant factors constant.",
+          "keyPoints": [
+            "Independent variable: the factor deliberately changed.",
+            "Dependent variable: the factor measured or observed.",
+            "Controlled variables: factors kept the same to make the comparison fair."
+          ]
+        },
+        {
+          "heading": "2. Reliability and validity",
+          "body": "Reliability concerns whether repeated measurements or trials give consistent results. Validity concerns whether the method actually tests the question being investigated. Repeating trials can improve reliability; controlling variables and using an appropriate method support validity.",
+          "keyPoints": [
+            "Repeat measurements and calculate a mean where appropriate.",
+            "Use suitable equipment and a clear method.",
+            "Do not claim that a result proves more than the data show."
+          ]
+        },
+        {
+          "heading": "3. Reading and communicating evidence",
+          "body": "Tables organise observations and graphs help show patterns. Choose a suitable graph, label both axes with quantities and units, and describe trends using data from the results.",
+          "keyPoints": [
+            "Independent variable is usually plotted on the horizontal axis.",
+            "Dependent variable is usually plotted on the vertical axis.",
+            "A conclusion must refer to the results and the original question."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A learner investigates how light intensity affects the rate of photosynthesis by counting oxygen bubbles from an aquatic plant.",
+          "steps": [
+            "Independent variable: light intensity or distance from the lamp.",
+            "Dependent variable: oxygen bubbles counted per unit time.",
+            "Controlled variables may include plant type, water temperature and carbon dioxide availability."
+          ],
+          "answer": "The investigation tests the effect of light intensity while other relevant conditions are controlled."
+        },
+        {
+          "question": "Three trials give 18, 20 and 19 bubbles per minute. Calculate the mean.",
+          "steps": [
+            "Add the readings: 18 + 20 + 19 = 57.",
+            "Divide by the number of trials: 57 ÷ 3."
+          ],
+          "answer": "The mean is 19 bubbles per minute."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and use the key terms from the lesson. Check your answers with your tutor after completing the activity.",
+        "tasks": [
+          "Write a testable question about how temperature affects enzyme activity.",
+          "Identify the independent, dependent and two controlled variables for your question.",
+          "Explain why an investigation should be repeated.",
+          "Describe what information should appear on the axes of a graph."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g10-life-scientific-skills-revision-q1",
+            "prompt": "Which variable is deliberately changed by the investigator?",
+            "options": [
+              "Dependent",
+              "Independent",
+              "Controlled",
+              "Random"
+            ]
+          },
+          {
+            "id": "g10-life-scientific-skills-revision-q2",
+            "prompt": "What does reliability describe?",
+            "options": [
+              "Whether results are consistent when repeated",
+              "Whether the hypothesis is correct",
+              "Whether the graph is colourful",
+              "Whether the sample is large"
+            ]
+          },
+          {
+            "id": "g10-life-scientific-skills-revision-q3",
+            "prompt": "Which change best improves the validity of a fair test?",
+            "options": [
+              "Change several variables together",
+              "Keep relevant variables controlled",
+              "Avoid recording units",
+              "Use a different method each time"
+            ]
+          },
+          {
+            "id": "g10-life-scientific-skills-revision-q4",
+            "prompt": "Where is the independent variable usually plotted?",
+            "options": [
+              "Vertical axis",
+              "Horizontal axis",
+              "Graph title",
+              "Legend only"
+            ]
+          },
+          {
+            "id": "g10-life-scientific-skills-revision-q5",
+            "prompt": "A learner records 12, 15 and 15. What is the mean?",
+            "options": [
+              "12",
+              "13",
+              "14",
+              "15"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-maths-algebra-foundations",
+      "grade": 11,
+      "term": 1,
+      "subject": "MATHEMATICS",
+      "topicSlug": "exponents-surds-equations-number-patterns",
+      "topicTitle": "Grade 11 algebra: exponents, surds and quadratic equations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Apply exponent laws to integer and rational exponents.",
+        "Simplify surds and rationalise simple denominators.",
+        "Solve quadratic equations using factorisation or the quadratic formula.",
+        "Use the discriminant to describe the nature of quadratic roots."
+      ],
+      "prerequisites": [
+        "Grade 10 factorisation and equations",
+        "Laws of integer exponents",
+        "Square roots and real number operations"
+      ],
+      "sections": [
+        {
+          "heading": "1. Exponent laws",
+          "body": "Exponent laws simplify repeated multiplication and division of powers with the same base. The laws must be applied with attention to restrictions such as non-zero bases when a negative exponent occurs.",
+          "keyPoints": [
+            "aᵐ × aⁿ = aᵐ⁺ⁿ.",
+            "aᵐ ÷ aⁿ = aᵐ⁻ⁿ for a ≠ 0.",
+            "(aᵐ)ⁿ = aᵐⁿ and a⁰ = 1 for a ≠ 0."
+          ]
+        },
+        {
+          "heading": "2. Surds",
+          "body": "A surd is an irrational root that cannot be simplified to a rational number. Simplify a surd by extracting the largest perfect-square factor. Rationalising a denominator removes a surd from the denominator without changing the value.",
+          "keyPoints": [
+            "√50 = √(25 × 2) = 5√2.",
+            "Like surds can be added or subtracted by combining coefficients.",
+            "For a simple denominator, multiply numerator and denominator by the required surd."
+          ]
+        },
+        {
+          "heading": "3. Quadratic equations and the discriminant",
+          "body": "A quadratic equation can be written ax² + bx + c = 0, where a ≠ 0. It may be solved by factorisation, completing the square or the quadratic formula. The discriminant Δ = b² − 4ac indicates the nature of real roots.",
+          "keyPoints": [
+            "Δ > 0: two distinct real roots.",
+            "Δ = 0: one repeated real root.",
+            "Δ < 0: no real roots."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Simplify 2³ × 2⁴ ÷ 2².",
+          "steps": [
+            "Add exponents when multiplying: 2³ × 2⁴ = 2⁷.",
+            "Subtract the exponent when dividing: 2⁷ ÷ 2² = 2⁵.",
+            "Evaluate 2⁵."
+          ],
+          "answer": "The simplified value is 32."
+        },
+        {
+          "question": "Determine the nature of the roots of x² − 4x + 4 = 0.",
+          "steps": [
+            "Identify a = 1, b = −4 and c = 4.",
+            "Calculate Δ = b² − 4ac = 16 − 16 = 0.",
+            "A zero discriminant means a repeated real root."
+          ],
+          "answer": "The equation has one repeated real root, x = 2."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and use the key terms from the lesson. Check your answers with your tutor after completing the activity.",
+        "tasks": [
+          "Simplify 3² × 3⁵ ÷ 3⁴.",
+          "Simplify √72 by extracting the largest perfect-square factor.",
+          "Solve x² − 5x + 6 = 0 by factorisation.",
+          "Calculate the discriminant of 2x² + 3x + 5 = 0 and state the nature of its roots."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-algebra-foundations-q1",
+            "prompt": "Simplify 5² × 5³.",
+            "options": [
+              "5⁶",
+              "5⁵",
+              "5¹",
+              "25⁵"
+            ]
+          },
+          {
+            "id": "g11-maths-algebra-foundations-q2",
+            "prompt": "Simplify √48.",
+            "options": [
+              "4√3",
+              "3√4",
+              "2√6",
+              "8√3"
+            ]
+          },
+          {
+            "id": "g11-maths-algebra-foundations-q3",
+            "prompt": "Which is the quadratic formula?",
+            "options": [
+              "x = −b ± √(b²−4ac) / 2a",
+              "x = b ± √(b²+4ac)",
+              "x = −b / 2a",
+              "x = a + b + c"
+            ]
+          },
+          {
+            "id": "g11-maths-algebra-foundations-q4",
+            "prompt": "If the discriminant is negative, the quadratic has…",
+            "options": [
+              "two distinct real roots",
+              "one repeated real root",
+              "no real roots",
+              "three real roots"
+            ]
+          },
+          {
+            "id": "g11-maths-algebra-foundations-q5",
+            "prompt": "What is the factorised form of x² − 7x + 12?",
+            "options": [
+              "(x−2)(x−6)",
+              "(x+3)(x+4)",
+              "(x−3)(x−4)",
+              "(x+2)(x−6)"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-physics-vectors-newton-molecular",
+      "grade": 11,
+      "term": 1,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "vectors-newtons-laws-molecular-structure",
+      "topicTitle": "Grade 11 foundations: vectors, forces and molecular structure",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Resolve a vector into perpendicular components.",
+        "Apply Newton's laws to simple force situations.",
+        "Draw and interpret a free-body diagram.",
+        "Explain how bonding, shape and polarity influence molecular properties."
+      ],
+      "prerequisites": [
+        "Grade 10 vectors and motion",
+        "Force, mass and acceleration",
+        "Grade 10 chemical bonding and particle models"
+      ],
+      "sections": [
+        {
+          "heading": "1. Vectors in two dimensions",
+          "body": "A vector has magnitude and direction. A vector can be resolved into perpendicular components, commonly horizontal and vertical components. Components make two-dimensional problems easier to analyse.",
+          "keyPoints": [
+            "For a vector V at angle θ to the horizontal: Vx = V cos θ and Vy = V sin θ.",
+            "Choose and state a sign convention before calculating.",
+            "The resultant is found by combining components along each axis."
+          ]
+        },
+        {
+          "heading": "2. Newton's laws and force diagrams",
+          "body": "Newton's laws describe how forces affect motion. The net force is the vector sum of all forces acting on an object. A free-body diagram shows the external forces acting on one chosen object.",
+          "keyPoints": [
+            "Newton's first law: zero net force means constant velocity.",
+            "Newton's second law: ΣF = ma.",
+            "Newton's third law: interaction forces are equal in magnitude, opposite in direction and act on different objects."
+          ]
+        },
+        {
+          "heading": "3. Molecular structure and polarity",
+          "body": "The arrangement of atoms and the distribution of charge affect molecular polarity. Bond polarity depends on electronegativity difference, while the overall molecular shape determines whether bond dipoles cancel.",
+          "keyPoints": [
+            "Lewis structures show valence electrons and bonding pairs.",
+            "A molecule may contain polar bonds but be non-polar overall if dipoles cancel.",
+            "Molecular polarity helps explain intermolecular attractions and physical properties."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 10 N force acts at 30° above the horizontal. Find its horizontal and vertical components.",
+          "steps": [
+            "Use Fx = F cos θ and Fy = F sin θ.",
+            "Fx = 10 cos 30° ≈ 8.66 N.",
+            "Fy = 10 sin 30° = 5.0 N."
+          ],
+          "answer": "Horizontal component ≈ 8.66 N; vertical component = 5.0 N."
+        },
+        {
+          "question": "A 2 kg object experiences a net horizontal force of 6 N. Calculate its acceleration.",
+          "steps": [
+            "Use Newton's second law: ΣF = ma.",
+            "Rearrange a = ΣF/m.",
+            "a = 6/2 = 3 m·s⁻²."
+          ],
+          "answer": "The acceleration is 3 m·s⁻² in the direction of the net force."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and use the key terms from the lesson. Check your answers with your tutor after completing the activity.",
+        "tasks": [
+          "Resolve a 20 N force acting at 60° above the horizontal into components.",
+          "Draw a free-body diagram for a book resting on a horizontal table.",
+          "Explain the difference between mass and weight.",
+          "Explain why carbon dioxide is non-polar overall although each C=O bond is polar."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-vectors-newton-molecular-q1",
+            "prompt": "Which expression gives the horizontal component of a vector at angle θ to the horizontal?",
+            "options": [
+              "V sin θ",
+              "V cos θ",
+              "V tan θ",
+              "V/θ"
+            ]
+          },
+          {
+            "id": "g11-physics-vectors-newton-molecular-q2",
+            "prompt": "Newton's second law is expressed as…",
+            "options": [
+              "ΣF = ma",
+              "F = m/a",
+              "ΣF = mv",
+              "a = Fm"
+            ]
+          },
+          {
+            "id": "g11-physics-vectors-newton-molecular-q3",
+            "prompt": "If the net force on an object is zero, its acceleration is…",
+            "options": [
+              "always increasing",
+              "zero",
+              "equal to its mass",
+              "negative"
+            ]
+          },
+          {
+            "id": "g11-physics-vectors-newton-molecular-q4",
+            "prompt": "A free-body diagram shows…",
+            "options": [
+              "all objects in the room",
+              "external forces on one selected object",
+              "only motion direction",
+              "molecular bonds"
+            ]
+          },
+          {
+            "id": "g11-physics-vectors-newton-molecular-q5",
+            "prompt": "A molecule with polar bonds may be non-polar overall when…",
+            "options": [
+              "it has no atoms",
+              "its bond dipoles cancel due to shape",
+              "it is always linear",
+              "it contains hydrogen"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-life-biodiversity-classification",
+      "grade": 11,
+      "term": 1,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "biodiversity-classification-grade11",
+      "topicTitle": "Grade 11 biodiversity: microorganisms, plants and animals",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Compare the main characteristics of viruses, bacteria, protists and fungi.",
+        "Distinguish major plant groups using their reproductive and transport features.",
+        "Use shared characteristics to group animals into major phyla.",
+        "Explain how classification supports the study of biodiversity."
+      ],
+      "prerequisites": [
+        "Grade 10 cell structure and classification",
+        "Differences between prokaryotic and eukaryotic cells",
+        "Basic understanding of reproduction and ecosystems"
+      ],
+      "sections": [
+        {
+          "heading": "1. Microorganisms",
+          "body": "Microorganisms include bacteria, protists and fungi; viruses are acellular infectious agents. These groups differ in cellular organisation, reproduction and ecological roles. Classification uses observable and molecular evidence rather than size alone.",
+          "keyPoints": [
+            "Bacteria are prokaryotic cells without a membrane-bound nucleus.",
+            "Protists are diverse eukaryotes; many are single-celled.",
+            "Fungi are eukaryotic organisms that absorb nutrients and commonly have cell walls containing chitin.",
+            "Viruses require host cells to replicate."
+          ]
+        },
+        {
+          "heading": "2. Plant diversity",
+          "body": "Plant groups can be compared by whether they have vascular tissue, seeds and flowers. These features help explain how plants are adapted to different environments and reproductive strategies.",
+          "keyPoints": [
+            "Bryophytes are non-vascular and reproduce using spores.",
+            "Pteridophytes have vascular tissue but reproduce using spores.",
+            "Gymnosperms produce exposed seeds, often in cones.",
+            "Angiosperms produce flowers and seeds enclosed in fruits."
+          ]
+        },
+        {
+          "heading": "3. Animal diversity",
+          "body": "Animal classification groups organisms by shared body-plan features, including symmetry, tissue organisation, segmentation and body cavities. These characteristics help compare major animal phyla.",
+          "keyPoints": [
+            "Porifera have pores and a simple body organisation.",
+            "Cnidarians have specialised stinging cells and radial symmetry.",
+            "Annelids are segmented worms; arthropods have jointed appendages and an exoskeleton.",
+            "Chordates possess defining chordate features at some life stage."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A plant has vascular tissue and produces spores but no seeds. Which group does it belong to?",
+          "steps": [
+            "Vascular tissue is present, so it is not a bryophyte.",
+            "It reproduces by spores rather than seeds.",
+            "This combination identifies the pteridophytes."
+          ],
+          "answer": "It is a pteridophyte, such as a fern."
+        },
+        {
+          "question": "A microorganism has a nucleus and absorbs nutrients from organic material. Which group is most likely?",
+          "steps": [
+            "A nucleus indicates eukaryotic cell organisation.",
+            "Absorbing nutrients from organic material is characteristic of fungi.",
+            "Use several characteristics rather than one feature alone."
+          ],
+          "answer": "It is most likely a fungus."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show your working and use the key terms from the lesson. Check your answers with your tutor after completing the activity.",
+        "tasks": [
+          "Create a comparison table for bacteria, protists, fungi and viruses.",
+          "Compare bryophytes, pteridophytes, gymnosperms and angiosperms using vascular tissue and seed production.",
+          "Choose two animal phyla and compare their symmetry and body organisation.",
+          "Explain why viruses are described as acellular."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-biodiversity-classification-q1",
+            "prompt": "Which group consists of prokaryotic organisms?",
+            "options": [
+              "Fungi",
+              "Bacteria",
+              "Animals",
+              "Plants"
+            ]
+          },
+          {
+            "id": "g11-life-biodiversity-classification-q2",
+            "prompt": "Which plant group has vascular tissue but reproduces using spores?",
+            "options": [
+              "Bryophytes",
+              "Pteridophytes",
+              "Gymnosperms",
+              "Angiosperms"
+            ]
+          },
+          {
+            "id": "g11-life-biodiversity-classification-q3",
+            "prompt": "Which group produces flowers and seeds enclosed in fruits?",
+            "options": [
+              "Bryophytes",
+              "Pteridophytes",
+              "Gymnosperms",
+              "Angiosperms"
+            ]
+          },
+          {
+            "id": "g11-life-biodiversity-classification-q4",
+            "prompt": "Which animal group has jointed appendages and an exoskeleton?",
+            "options": [
+              "Annelida",
+              "Cnidaria",
+              "Arthropoda",
+              "Porifera"
+            ]
+          },
+          {
+            "id": "g11-life-biodiversity-classification-q5",
+            "prompt": "Why are viruses described as acellular?",
+            "options": [
+              "They have many nuclei",
+              "They are not made of cells",
+              "They are large cells",
+              "They contain chloroplasts"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
       }
     }
   ]
