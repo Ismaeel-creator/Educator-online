@@ -1,6 +1,6 @@
 {
-  "version": "2026.6",
-  "description": "Original lessons aligned to supplied 2026 CAPS and IEB planning summaries. Grade 12 Terms 1–4 now have final preparation modules; Grade 10 and Grade 11 topic-level coverage continues in later releases.",
+  "version": "2026.7",
+  "description": "Original lessons aligned to supplied 2026 CAPS and IEB planning summaries. Includes Grade 10 Term 4 quantitative chemistry, hydrosphere and Life Sciences consolidation/investigation practice, with further topic-level expansion continuing.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -8487,6 +8487,303 @@
       "pathwayNotes": {
         "CAPS": "Mapped to the supplied 2026 CAPS Grade 12 Term 4 final revision and NSC preparation outline. This original checkpoint is formative practice, not an official NSC paper.",
         "IEB": "The supplied IEB summary identifies comprehensive Grade 12 revision, consolidation of selected Grade 10–11 material and final NSC preparation. Confirm the current IEB subject assessment guideline for formal paper structure and weighting."
+      }
+    },
+    {
+      "id": "g10-physical-sciences-quantitative-chemistry-hydrosphere",
+      "grade": 10,
+      "term": 4,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "quantitative-chemistry-and-hydrosphere",
+      "topicTitle": "Quantitative chemistry and the hydrosphere",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Use relative atomic and molecular masses in introductory quantitative chemistry.",
+        "Interpret chemical formulae and balanced equations using particle ratios.",
+        "Describe the water cycle and the importance of water as a resource.",
+        "Explain selected water-quality challenges and responsible water use.",
+        "Present calculations with appropriate units and clear working."
+      ],
+      "prerequisites": [
+        "Grade 10 atomic structure and chemical formulae",
+        "Chemical bonding and balancing equations",
+        "States of matter and changes of state"
+      ],
+      "sections": [
+        {
+          "heading": "1. Quantitative chemistry foundations",
+          "body": "A chemical formula identifies the elements present and the relative number of atoms in a substance. Relative formula mass is found by adding the relative atomic masses of all atoms represented in the formula. A balanced equation represents conservation of atoms and gives ratios between reacting particles.",
+          "keyPoints": [
+            "Use the periodic table for relative atomic masses.",
+            "Multiply each atomic mass by the number of atoms in the formula.",
+            "Add the contributions to calculate relative formula mass.",
+            "The coefficients in a balanced equation represent particle or mole ratios."
+          ]
+        },
+        {
+          "heading": "2. Interpreting chemical equations",
+          "body": "A balanced chemical equation has the same number of atoms of each element on both sides. Coefficients are changed when balancing; subscripts in formulae are not changed. State symbols indicate whether substances are solid, liquid, gas or aqueous.",
+          "keyPoints": [
+            "Write correct formulae before balancing.",
+            "Count atoms on each side of the equation.",
+            "Adjust coefficients to obtain equal atom counts.",
+            "Recount every element after balancing.",
+            "Do not change a chemical formula's subscripts to balance an equation."
+          ]
+        },
+        {
+          "heading": "3. The hydrosphere and water quality",
+          "body": "The hydrosphere includes Earth's water in oceans, rivers, lakes, groundwater, ice and the atmosphere. Water moves through evaporation, condensation, precipitation, infiltration and runoff. Human activities can affect water availability and quality through pollution, overuse and changes to catchments.",
+          "keyPoints": [
+            "Water is a limited resource that must be managed responsibly.",
+            "Runoff can carry pollutants and excess nutrients into rivers and dams.",
+            "Treatment processes may include screening, settling, filtration and disinfection.",
+            "Water-quality observations should be based on measured evidence."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the relative formula mass of H₂O. Use H=1 and O=16.",
+          "steps": [
+            "There are two hydrogen atoms and one oxygen atom.",
+            "Mr = (2 × 1) + 16 = 18."
+          ],
+          "answer": "The relative formula mass is 18."
+        },
+        {
+          "question": "Balance the equation H₂ + O₂ → H₂O.",
+          "steps": [
+            "Place 2 before H₂O to give two oxygen atoms on the right.",
+            "Place 2 before H₂ to give four hydrogen atoms on both sides.",
+            "Check: four H atoms and two O atoms on each side."
+          ],
+          "answer": "2H₂ + O₂ → 2H₂O."
+        }
+      ],
+      "activity": {
+        "title": "Revision and investigation practice",
+        "instructions": "Show calculations where required. Use the correct scientific terms and explain how evidence supports each conclusion.",
+        "tasks": [
+          "Calculate the relative formula mass of CO₂ using C=12 and O=16.",
+          "Explain why the formula subscripts must not be changed when balancing an equation.",
+          "Balance: Mg + O₂ → MgO.",
+          "Describe two ways pollutants can enter a river after heavy rainfall.",
+          "Suggest three actions a school could take to reduce water use."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g10-physical-sciences-quantitative-chemistry-hydrosphere-q1",
+            "prompt": "The relative formula mass of CO₂ (C=12, O=16) is…",
+            "options": [
+              "28",
+              "32",
+              "44",
+              "48"
+            ]
+          },
+          {
+            "id": "g10-physical-sciences-quantitative-chemistry-hydrosphere-q2",
+            "prompt": "When balancing a chemical equation, you may change…",
+            "options": [
+              "subscripts in formulae",
+              "coefficients",
+              "element symbols",
+              "the identity of a compound"
+            ]
+          },
+          {
+            "id": "g10-physical-sciences-quantitative-chemistry-hydrosphere-q3",
+            "prompt": "A balanced equation follows the principle of…",
+            "options": [
+              "conservation of atoms",
+              "creation of atoms",
+              "loss of elements",
+              "change in atomic number"
+            ]
+          },
+          {
+            "id": "g10-physical-sciences-quantitative-chemistry-hydrosphere-q4",
+            "prompt": "Which process returns water from the atmosphere to Earth's surface?",
+            "options": [
+              "evaporation",
+              "condensation",
+              "precipitation",
+              "transpiration only"
+            ]
+          },
+          {
+            "id": "g10-physical-sciences-quantitative-chemistry-hydrosphere-q5",
+            "prompt": "Runoff may carry pollutants into…",
+            "options": [
+              "rivers and dams",
+              "the Earth's core",
+              "the Sun",
+              "the ozone layer"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 10 Term 4 outline. This is original formative learning material, not an official DBE assessment.",
+        "IEB": "The supplied IEB planning summary follows the CAPS subject-content foundation while applying IEB-specific assessment requirements. Confirm school pacing and current official IEB assessment guidance before formal assessment use."
+      }
+    },
+    {
+      "id": "g10-life-sciences-consolidation-investigations",
+      "grade": 10,
+      "term": 4,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "life-sciences-consolidation-and-investigations",
+      "topicTitle": "Life Sciences consolidation and scientific investigations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Consolidate Grade 10 knowledge of cells, tissues, plant and animal processes, ecosystems and biodiversity.",
+        "Identify independent, dependent and controlled variables in investigations.",
+        "Interpret tables, graphs, percentages and biological observations.",
+        "Explain reliability, validity and fair testing.",
+        "Prepare structured responses using correct biological terminology."
+      ],
+      "prerequisites": [
+        "Grade 10 Terms 1–3 Life Sciences",
+        "Cell structure, mitosis and tissue functions",
+        "Plant and animal transport and ecosystem concepts"
+      ],
+      "sections": [
+        {
+          "heading": "1. Consolidating the four knowledge areas",
+          "body": "Grade 10 Life Sciences connects life at molecular, cellular and tissue level; life processes in plants and animals; diversity, change and continuity; and environmental studies. Topics should be linked rather than learned as isolated definitions. For example, cell structures support tissue functions, while organism processes depend on interactions with the environment.",
+          "keyPoints": [
+            "Connect organelle structure to its function.",
+            "Relate plant transport tissues to water and mineral movement.",
+            "Use food chains and food webs to trace energy flow.",
+            "Explain how classification groups organisms using shared characteristics."
+          ]
+        },
+        {
+          "heading": "2. Planning a scientific investigation",
+          "body": "A scientific investigation begins with a focused question or hypothesis. Identify the independent variable that is deliberately changed, the dependent variable that is measured, and controlled variables that are kept the same. A fair method should use suitable equipment, repeat measurements where appropriate and record observations accurately.",
+          "keyPoints": [
+            "Independent variable: deliberately changed.",
+            "Dependent variable: measured or observed.",
+            "Controlled variables: kept consistent.",
+            "Reliability is improved by repeat measurements and consistent methods.",
+            "Validity depends on whether the method tests the intended question."
+          ]
+        },
+        {
+          "heading": "3. Presenting and interpreting biological data",
+          "body": "Tables and graphs organise observations so patterns can be identified. Choose a graph suited to the data, label axes with quantities and units, and use a suitable scale. A conclusion should answer the investigation question and refer to the evidence rather than simply restating the hypothesis.",
+          "keyPoints": [
+            "Use a line graph for continuous changes where appropriate.",
+            "Use a bar graph to compare categories.",
+            "Calculate percentages carefully and show the denominator.",
+            "Identify trends, anomalies and limitations.",
+            "Do not claim causation when the investigation only shows an association."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A learner investigates how light intensity affects the rate of photosynthesis. Identify the variables.",
+          "steps": [
+            "Independent variable: light intensity.",
+            "Dependent variable: rate of photosynthesis, measured using a suitable indicator such as oxygen production.",
+            "Controlled variables may include plant species, water availability, temperature and carbon dioxide availability."
+          ],
+          "answer": "Change light intensity, measure photosynthesis rate and keep other relevant conditions constant."
+        },
+        {
+          "question": "A class repeats a measurement five times and calculates an average. Explain how this may improve reliability.",
+          "steps": [
+            "Repeated measurements help show whether results are consistent.",
+            "An average reduces the influence of random variation in individual readings."
+          ],
+          "answer": "Repeats and an average can improve reliability, although they do not automatically correct a biased or invalid method."
+        }
+      ],
+      "activity": {
+        "title": "Revision and investigation practice",
+        "instructions": "Show calculations where required. Use the correct scientific terms and explain how evidence supports each conclusion.",
+        "tasks": [
+          "Choose one Grade 10 Life Sciences topic and write a testable investigation question.",
+          "Identify the independent, dependent and two controlled variables for an investigation of water uptake by a plant.",
+          "Explain one difference between reliability and validity.",
+          "Choose an appropriate graph for comparing the number of organisms in four habitats and justify your choice.",
+          "Write a conclusion from a hypothetical result showing that plant growth increased as light intensity increased, while noting one limitation."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g10-life-sciences-consolidation-investigations-q1",
+            "prompt": "The variable deliberately changed by an investigator is the…",
+            "options": [
+              "dependent variable",
+              "independent variable",
+              "controlled variable",
+              "constant result"
+            ]
+          },
+          {
+            "id": "g10-life-sciences-consolidation-investigations-q2",
+            "prompt": "The variable measured in an investigation is the…",
+            "options": [
+              "dependent variable",
+              "independent variable",
+              "control group only",
+              "hypothesis"
+            ]
+          },
+          {
+            "id": "g10-life-sciences-consolidation-investigations-q3",
+            "prompt": "Repeating measurements mainly helps to assess…",
+            "options": [
+              "reliability",
+              "the colour of the apparatus",
+              "the classification system",
+              "the hypothesis wording"
+            ]
+          },
+          {
+            "id": "g10-life-sciences-consolidation-investigations-q4",
+            "prompt": "A suitable graph for comparing counts in separate categories is often a…",
+            "options": [
+              "bar graph",
+              "molecular diagram",
+              "food web",
+              "flow chart"
+            ]
+          },
+          {
+            "id": "g10-life-sciences-consolidation-investigations-q5",
+            "prompt": "A conclusion should be based on…",
+            "options": [
+              "the collected evidence",
+              "the expected answer only",
+              "personal preference",
+              "a different investigation"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 10 Term 4 outline. This is original formative learning material, not an official DBE assessment.",
+        "IEB": "The supplied IEB planning summary follows the CAPS subject-content foundation while applying IEB-specific assessment requirements. Confirm school pacing and current official IEB assessment guidance before formal assessment use."
       }
     }
   ]
