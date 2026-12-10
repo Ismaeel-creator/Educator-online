@@ -174,7 +174,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     const input=await body(req);
     const moduleId=typeof input.moduleId==='string'?input.moduleId:'';
     const answers=input.answers;
-    const definition=assessmentKeys[moduleId];
+    const definition=Object.hasOwn(assessmentKeys,moduleId)?assessmentKeys[moduleId]:null;
     if(!definition||!answers||typeof answers!=='object'||Array.isArray(answers))return send(res,400,{error:'INVALID_ASSESSMENT'});
     const expectedIds=Object.keys(definition.answers);
     if(Object.keys(answers).length!==expectedIds.length||expectedIds.some(id=>!Number.isInteger(answers[id])||answers[id]<0||answers[id]>3))return send(res,400,{error:'INCOMPLETE_ASSESSMENT'});
