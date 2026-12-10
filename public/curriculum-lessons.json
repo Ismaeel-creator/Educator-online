@@ -9961,7 +9961,7 @@
         "questions": [
           {
             "id": "g11-maths-circle-geometry-proofs-q1",
-            "prompt": "Which statement correctly describes the relevant principle?",
+            "prompt": "An angle at the circumference subtends the same arc as a 54° angle at the centre. Which theorem applies?",
             "options": [
               "The angle at the centre is twice the angle at the circumference on the same arc",
               "All angles in a circle are equal",
@@ -9971,7 +9971,7 @@
           },
           {
             "id": "g11-maths-circle-geometry-proofs-q2",
-            "prompt": "Which statement best explains the process?",
+            "prompt": "Which statement is true when a perpendicular is drawn from the centre of a circle to a chord?",
             "options": [
               "A radius perpendicular to a chord bisects the chord",
               "A chord bisects every radius",
@@ -9981,7 +9981,7 @@
           },
           {
             "id": "g11-maths-circle-geometry-proofs-q3",
-            "prompt": "Which calculation or relationship is correct?",
+            "prompt": "What is the angle between a tangent and the radius at the point of contact?",
             "options": [
               "90°",
               "180°",
@@ -9991,7 +9991,7 @@
           },
           {
             "id": "g11-maths-circle-geometry-proofs-q4",
-            "prompt": "Which statement is scientifically or mathematically valid?",
+            "prompt": "What is the angle between a tangent and the radius at the point of contact?",
             "options": [
               "A tangent is parallel to the radius",
               "A tangent is perpendicular to the radius at contact",
@@ -10001,7 +10001,7 @@
           },
           {
             "id": "g11-maths-circle-geometry-proofs-q5",
-            "prompt": "Which option best applies the concept?",
+            "prompt": "Two tangents are drawn to a circle from one external point. Which statement is true about their lengths?",
             "options": [
               "The same external point",
               "The centre only",
@@ -10104,7 +10104,7 @@
         "questions": [
           {
             "id": "g11-maths-finance-probability-q1",
-            "prompt": "Which statement correctly describes the relevant principle?",
+            "prompt": "Which formula gives the final amount after n periods of compound growth at rate i per period?",
             "options": [
               "P(1+i)^n",
               "P(1−i)^n",
@@ -10114,7 +10114,7 @@
           },
           {
             "id": "g11-maths-finance-probability-q2",
-            "prompt": "Which statement best explains the process?",
+            "prompt": "What does a nominal annual interest rate describe?",
             "options": [
               "The annual rate before compounding effects",
               "The monthly rate only",
@@ -10124,7 +10124,7 @@
           },
           {
             "id": "g11-maths-finance-probability-q3",
-            "prompt": "Which calculation or relationship is correct?",
+            "prompt": "For mutually exclusive events A and B, how is P(A or B) calculated?",
             "options": [
               "Add the probabilities without overlap",
               "Multiply the probabilities",
@@ -10134,7 +10134,7 @@
           },
           {
             "id": "g11-maths-finance-probability-q4",
-            "prompt": "Which statement is scientifically or mathematically valid?",
+            "prompt": "Which statement describes independent events?",
             "options": [
               "Events that cannot happen",
               "Events whose outcomes do not affect each other",
@@ -10144,7 +10144,7 @@
           },
           {
             "id": "g11-maths-finance-probability-q5",
-            "prompt": "Which option best applies the concept?",
+            "prompt": "Which statement describes dependent events?",
             "options": [
               "The probabilities are unchanged after the first event",
               "The first outcome changes the probabilities for the next event",
@@ -10245,7 +10245,7 @@
         "questions": [
           {
             "id": "g11-physics-electromagnetic-induction-circuits-q1",
-            "prompt": "Which statement correctly describes the relevant principle?",
+            "prompt": "What condition is required to induce an emf in a coil?",
             "options": [
               "A changing magnetic flux linked with the coil",
               "A stationary magnet near a stationary coil",
@@ -10255,7 +10255,7 @@
           },
           {
             "id": "g11-physics-electromagnetic-induction-circuits-q2",
-            "prompt": "Which statement best explains the process?",
+            "prompt": "What does Lenz's law state about the induced magnetic field?",
             "options": [
               "It always increases the resistance",
               "It opposes the change in magnetic flux",
@@ -10265,7 +10265,7 @@
           },
           {
             "id": "g11-physics-electromagnetic-induction-circuits-q3",
-            "prompt": "Which calculation or relationship is correct?",
+            "prompt": "A 12 V supply drives a current of 2 A. What is the electrical power?",
             "options": [
               "24 W",
               "6 W",
@@ -10275,7 +10275,7 @@
           },
           {
             "id": "g11-physics-electromagnetic-induction-circuits-q4",
-            "prompt": "Which statement is scientifically or mathematically valid?",
+            "prompt": "A 60 W lamp operates for 5 hours. What energy does it use in kWh?",
             "options": [
               "0.03 kWh",
               "3.0 kWh",
@@ -10285,7 +10285,7 @@
           },
           {
             "id": "g11-physics-electromagnetic-induction-circuits-q5",
-            "prompt": "Which option best applies the concept?",
+            "prompt": "In a series circuit, which quantity is the same through every component?",
             "options": [
               "Potential difference",
               "Current",
@@ -10386,7 +10386,7 @@
         "questions": [
           {
             "id": "g11-physics-gas-laws-stoichiometry-q1",
-            "prompt": "Which statement correctly describes the relevant principle?",
+            "prompt": "Which temperature scale must be used in gas-law calculations?",
             "options": [
               "Celsius",
               "Kelvin",
@@ -10396,7 +10396,7 @@
           },
           {
             "id": "g11-physics-gas-laws-stoichiometry-q2",
-            "prompt": "Which statement best explains the process?",
+            "prompt": "Which relationship describes a fixed amount of gas at constant temperature?",
             "options": [
               "P₁V₁=P₂V₂",
               "P₁/T₁=P₂V₂",
@@ -10406,7 +10406,7 @@
           },
           {
             "id": "g11-physics-gas-laws-stoichiometry-q3",
-            "prompt": "Which calculation or relationship is correct?",
+            "prompt": "What do the coefficients in a balanced chemical equation represent?",
             "options": [
               "The mass ratio",
               "The coefficient mole ratio",
@@ -10416,7 +10416,7 @@
           },
           {
             "id": "g11-physics-gas-laws-stoichiometry-q4",
-            "prompt": "Which statement is scientifically or mathematically valid?",
+            "prompt": "What is the limiting reactant?",
             "options": [
               "The reactant with the largest mass",
               "The reactant that is consumed first according to the balanced ratio",
@@ -10426,7 +10426,7 @@
           },
           {
             "id": "g11-physics-gas-laws-stoichiometry-q5",
-            "prompt": "Which option best applies the concept?",
+            "prompt": "For 2H₂ + O₂ → 2H₂O, how many moles of water form from 3 mol H₂ when oxygen is in excess?",
             "options": [
               "1 mol",
               "2 mol",
@@ -10528,7 +10528,7 @@
         "questions": [
           {
             "id": "g11-life-gas-exchange-transport-q1",
-            "prompt": "Which statement correctly describes the relevant principle?",
+            "prompt": "Where does gas exchange occur in the human lungs?",
             "options": [
               "Trachea",
               "Bronchi",
@@ -10538,7 +10538,7 @@
           },
           {
             "id": "g11-life-gas-exchange-transport-q2",
-            "prompt": "Which statement best explains the process?",
+            "prompt": "In which direction does oxygen diffuse at the alveoli?",
             "options": [
               "Oxygen diffuses from blood into alveolar air",
               "Oxygen diffuses from alveolar air into blood",
@@ -10548,7 +10548,7 @@
           },
           {
             "id": "g11-life-gas-exchange-transport-q3",
-            "prompt": "Which calculation or relationship is correct?",
+            "prompt": "How is most oxygen transported in human blood?",
             "options": [
               "Most oxygen is transported bound to haemoglobin",
               "All oxygen is dissolved in plasma",
@@ -10558,7 +10558,7 @@
           },
           {
             "id": "g11-life-gas-exchange-transport-q4",
-            "prompt": "Which statement is scientifically or mathematically valid?",
+            "prompt": "What happens to the diaphragm during inhalation?",
             "options": [
               "The diaphragm contracts and flattens",
               "The diaphragm relaxes and domes upward",
@@ -10568,7 +10568,7 @@
           },
           {
             "id": "g11-life-gas-exchange-transport-q5",
-            "prompt": "Which option best applies the concept?",
+            "prompt": "Which feature makes alveoli effective gas-exchange surfaces?",
             "options": [
               "The alveoli have thick dry walls",
               "A large surface area and short diffusion distance",
@@ -10670,7 +10670,7 @@
         "questions": [
           {
             "id": "g11-life-kidney-population-data-q1",
-            "prompt": "Which statement correctly describes the relevant principle?",
+            "prompt": "What is the functional unit of the kidney?",
             "options": [
               "The alveolus",
               "The nephron",
@@ -10680,7 +10680,7 @@
           },
           {
             "id": "g11-life-kidney-population-data-q2",
-            "prompt": "Which statement best explains the process?",
+            "prompt": "What is the main effect of increased ADH on the collecting ducts?",
             "options": [
               "It decreases water reabsorption",
               "It increases water reabsorption in collecting ducts",
@@ -10690,7 +10690,7 @@
           },
           {
             "id": "g11-life-kidney-population-data-q3",
-            "prompt": "Which calculation or relationship is correct?",
+            "prompt": "A study counts 84 plants in 12 m². What is the population density?",
             "options": [
               "7 plants per m²",
               "12 plants per m²",
@@ -10700,7 +10700,7 @@
           },
           {
             "id": "g11-life-kidney-population-data-q4",
-            "prompt": "Which statement is scientifically or mathematically valid?",
+            "prompt": "What is the effect of increased ADH on urine?",
             "options": [
               "More dilute and greater in volume",
               "More concentrated and smaller in volume",
@@ -10710,7 +10710,7 @@
           },
           {
             "id": "g11-life-kidney-population-data-q5",
-            "prompt": "Which option best applies the concept?",
+            "prompt": "Which sampling practice introduces bias into a quadrat survey?",
             "options": [
               "Random quadrat placement",
               "Using many quadrats",
