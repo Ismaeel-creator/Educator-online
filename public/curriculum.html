@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>Curriculum Library | AfterSchool 365</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--surface:#fff;--ink:#17243b;--muted:#65738b;--line:#e4eaf2;--primary:#2457d6;--primary-dark:#173fa8;--shadow:0 18px 50px rgba(27,48,85,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:800 1.35rem "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;color:var(--ink);text-decoration:none}.brand span{color:var(--primary)}
+a{color:var(--primary)}.back{font-weight:700;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:42px 24px 80px}
+.hero{padding:34px;border-radius:24px;background:radial-gradient(circle at 90% 5%,rgba(104,147,255,.3),transparent 28%),linear-gradient(130deg,#101d3d,#173f82 65%,#2468b8);color:#fff;box-shadow:var(--shadow)}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd5ff}.hero h1{font:800 clamp(2.1rem,4vw,3.6rem)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.055em;margin:10px 0}.hero p{color:#d8e6ff;max-width:70ch;margin:0}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.field{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 15px}.field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:5px}.field select{width:100%;border:0;background:transparent;font:600 1rem inherit;color:var(--ink);outline:0;padding:5px 0}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 14px}.summary h2{font:800 1.7rem "Bricolage Grotesque",sans-serif;margin:0}.chip{display:inline-block;padding:5px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:#edf2ff;color:#244da9}.chip.ieb{background:#e9f7f3;color:#176b58}
+.note{padding:14px 16px;background:#fff8e8;border:1px solid #f0d8a8;border-radius:13px;color:#77521a;font-size:.9rem;margin:14px 0 22px}
+.term{margin:18px 0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 8px 24px rgba(27,48,85,.035)}
+.term-head{padding:16px 19px;background:#f5f7fc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.term-head h3{font:800 1.15rem "Bricolage Grotesque",sans-serif;margin:0}.term-body{padding:12px 18px}
+.topic{padding:15px 0;border-bottom:1px solid #edf0f5}.topic:last-child{border-bottom:0}.topic summary{cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;font-weight:700}.topic summary::marker{color:var(--primary)}
+.subtopics{margin:12px 0 0;padding-left:22px;color:#52627a}.subtopics li{margin:5px 0}
+.empty{padding:24px;border:1px dashed #bdcbe3;border-radius:15px;background:#fff;color:var(--muted)}
+footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-size:.82rem}
+@media(max-width:680px){.filters{grid-template-columns:1fr}.wrap{padding:25px 16px 55px}.hero{padding:25px}.bar{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="/">AfterSchool <span>365</span></a><a class="back" href="/">← Dashboard</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Curriculum library · 2026</div><h1>Learn the syllabus.<br>Build real mastery.</h1><p>Browse the Grade 10–12 Mathematics, Physical Sciences and Life Sciences topic sequence for your selected curriculum. Topic lists are based on the syllabi supplied for AfterSchool 365.</p></section>
+<section class="filters" aria-label="Curriculum filters">
+<div class="field"><label for="curriculum">Curriculum pathway</label><select id="curriculum"><option value="CAPS">CAPS</option><option value="IEB">IEB</option></select></div>
+<div class="field"><label for="grade">Grade</label><select id="grade"><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></div>
+<div class="field"><label for="subject">Subject</label><select id="subject"><option value="MATHEMATICS">Mathematics</option><option value="PHYSICAL_SCIENCES">Physical Sciences</option><option value="LIFE_SCIENCES">Life Sciences</option></select></div>
+</section>
+<div id="content" aria-live="polite"><div class="empty">Loading curriculum…</div></div>
+</main>
+<footer>Curriculum topic catalogue derived from the supplied CAPS and IEB syllabus summaries. Teaching sequence and assessment requirements should be checked against the current official DBE/IEB documents. Original lesson notes, practice activities, assessments and progress tracking are being added as separate learning-content modules.</footer>
+<script>
+(async()=>{
+ const $=id=>document.getElementById(id), content=$('content');
+ const curriculum=await fetch('/curriculum.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Curriculum data could not be loaded.');return r.json()});
+ const labels=curriculum.subjects;
+ function render(){
+  const path=$('curriculum').value,grade=$('grade').value,subject=$('subject').value;
+  const pathway=curriculum.pathways[path],record=pathway?.[subject]?.[grade];
+  const chipClass=path==='IEB'?'chip ieb':'chip';
+  if(!record){content.innerHTML='<div class="empty">No curriculum record is available for this selection.</div>';return}
+  const terms=record.terms.map(term=>'<section class="term"><div class="term-head"><h3>Term '+term.term+'</h3><span class="'+chipClass+'">'+term.topics.length+' topic groups</span></div><div class="term-body">'+term.topics.map((topic,i)=>'<details class="topic"><summary><span>'+topic.title+'</span><span class="chip">'+topic.subtopics.length+' subtopics</span></summary><ul class="subtopics">'+topic.subtopics.map(item=>'<li>'+item.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</li>').join('')+'</ul></details>').join('')+'</div></section>').join('');
+  const note=record.note?'<div class="note">'+record.note+'</div>':'';
+  content.innerHTML='<div class="summary"><h2>'+labels[subject]+' · Grade '+grade+'</h2><span class="'+chipClass+'">'+path+' pathway</span></div>'+ (path==='IEB'?'<div class="note">'+curriculum.sourceNotes.IEB+'</div>':'<div class="note">'+curriculum.sourceNotes.CAPS+'</div>')+note+terms;
+ }
+ ['curriculum','grade','subject'].forEach(id=>$(id).addEventListener('change',render));
+ render();
+})().catch(error=>{document.getElementById('content').innerHTML='<div class="empty">'+error.message+'</div>'});
+</script>
+</body>
+</html>
