@@ -448,6 +448,732 @@
         "CAPS": "The supplied CAPS summary places Chemistry of Life in Grade 10 Term 1 and includes organic and inorganic compounds, carbohydrates, proteins, lipids, nucleic acids, water and enzymes. This is a formative checkpoint.",
         "IEB": "The supplied IEB summary places Chemistry of Life in Grade 10 Term 1 and includes inorganic and organic compounds, carbohydrates, lipids, proteins and nucleic acids. This is a formative checkpoint, not an IEB examination paper."
       }
+    },
+    {
+      "id": "g10-maths-equations-inequalities",
+      "grade": 10,
+      "term": 1,
+      "subject": "MATHEMATICS",
+      "topicSlug": "equations-inequalities",
+      "topicTitle": "Equations and inequalities: solving and interpreting",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 40,
+      "objectives": [
+        "Solve linear equations using inverse operations.",
+        "Solve quadratic equations by factorisation when possible.",
+        "Solve simultaneous linear equations in two variables.",
+        "Represent and solve simple linear inequalities."
+      ],
+      "prerequisites": [
+        "Collecting like terms",
+        "Expanding brackets",
+        "Working with negative numbers"
+      ],
+      "sections": [
+        {
+          "heading": "1. Linear equations",
+          "body": "An equation states that two expressions have the same value. The solution is a value of the variable that makes the statement true. Keep an equation balanced: whatever operation is applied to one side must also be applied to the other side.",
+          "keyPoints": [
+            "Simplify each side first.",
+            "Use inverse operations to isolate the variable.",
+            "Substitute the answer into the original equation to check it."
+          ]
+        },
+        {
+          "heading": "2. Quadratic equations",
+          "body": "A quadratic equation can be written ax² + bx + c = 0, where a is not zero. If the expression factorises, write it as a product of two factors. The zero-product rule says that if a product is zero, at least one factor must be zero.",
+          "keyPoints": [
+            "First arrange the equation so one side is zero.",
+            "Factorise the quadratic expression.",
+            "Set each factor equal to zero and solve."
+          ]
+        },
+        {
+          "heading": "3. Simultaneous equations",
+          "body": "A pair of simultaneous linear equations must be true at the same time. The solution is the ordered pair that satisfies both equations. Elimination combines equations to remove one variable; substitution replaces one variable with an equivalent expression.",
+          "keyPoints": [
+            "Choose elimination or substitution based on the coefficients.",
+            "Solve for one variable, then substitute back.",
+            "Check the pair in both original equations."
+          ]
+        },
+        {
+          "heading": "4. Linear inequalities",
+          "body": "An inequality compares values using symbols such as <, >, ≤ and ≥. Solve it like an equation, but reverse the inequality sign whenever you multiply or divide both sides by a negative number.",
+          "keyPoints": [
+            "Adding or subtracting the same value keeps the inequality direction.",
+            "Multiplying or dividing by a negative reverses the sign.",
+            "Represent the solution set on a number line when requested."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve 3x − 7 = 11.",
+          "steps": [
+            "Add 7 to both sides: 3x = 18.",
+            "Divide both sides by 3: x = 6.",
+            "Check: 3(6) − 7 = 11."
+          ],
+          "answer": "x = 6"
+        },
+        {
+          "question": "Solve x² − 5x + 6 = 0 by factorisation.",
+          "steps": [
+            "Find two numbers with product 6 and sum −5: −2 and −3.",
+            "Factorise: (x − 2)(x − 3) = 0.",
+            "Set each factor to zero."
+          ],
+          "answer": "x = 2 or x = 3"
+        }
+      ],
+      "activity": {
+        "title": "Equation practice",
+        "instructions": "Show each algebraic step and check at least one solution by substitution.",
+        "tasks": [
+          "Solve 5x + 4 = 24.",
+          "Solve x² − 7x + 12 = 0 by factorisation.",
+          "Solve x + y = 9 and x − y = 3.",
+          "Solve 2x − 1 < 7 and state the solution set."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "eq-q1",
+            "prompt": "Solve 4x − 3 = 13.",
+            "options": [
+              "x = 2",
+              "x = 4",
+              "x = 5",
+              "x = 16"
+            ]
+          },
+          {
+            "id": "eq-q2",
+            "prompt": "Which is the factorised form of x² − 5x + 6?",
+            "options": [
+              "(x − 1)(x − 6)",
+              "(x + 2)(x + 3)",
+              "(x − 2)(x − 3)",
+              "(x + 2)(x − 3)"
+            ]
+          },
+          {
+            "id": "eq-q3",
+            "prompt": "If x + y = 10 and x − y = 2, what is x?",
+            "options": [
+              "4",
+              "5",
+              "6",
+              "8"
+            ]
+          },
+          {
+            "id": "eq-q4",
+            "prompt": "Solve 3x + 1 ≤ 10.",
+            "options": [
+              "x ≤ 3",
+              "x ≥ 3",
+              "x ≤ 9",
+              "x ≥ 9"
+            ]
+          },
+          {
+            "id": "eq-q5",
+            "prompt": "When multiplying an inequality by a negative number, what happens to its sign?",
+            "options": [
+              "It stays the same.",
+              "It reverses.",
+              "It becomes an equals sign.",
+              "The inequality has no solution."
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Mathematics summary includes linear and quadratic equations, factorisation, simultaneous linear equations, literal equations, word problems and linear inequalities in Term 1.",
+        "IEB": "The supplied IEB Grade 10 Mathematics summary includes linear and quadratic equations, factorisation, simultaneous equations, literal equations, word problems and linear inequalities in Term 1."
+      }
+    },
+    {
+      "id": "g10-maths-trigonometry-ratios",
+      "grade": 10,
+      "term": 1,
+      "subject": "MATHEMATICS",
+      "topicSlug": "trigonometry",
+      "topicTitle": "Trigonometry: ratios and right-angled triangles",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 35,
+      "objectives": [
+        "Identify the opposite, adjacent and hypotenuse sides relative to an acute angle.",
+        "Use sine, cosine and tangent ratios.",
+        "Choose the correct ratio to calculate a missing side.",
+        "Use inverse trigonometric functions to calculate an angle."
+      ],
+      "prerequisites": [
+        "Properties of right-angled triangles",
+        "Square roots",
+        "Calculator set to degrees"
+      ],
+      "sections": [
+        {
+          "heading": "1. Naming the sides",
+          "body": "In a right-angled triangle, the hypotenuse is opposite the 90° angle and is the longest side. Relative to a chosen acute angle, the opposite side is across from the angle and the adjacent side touches the angle but is not the hypotenuse.",
+          "keyPoints": [
+            "The hypotenuse does not change when the reference angle changes.",
+            "Opposite and adjacent depend on the chosen angle.",
+            "Mark the reference angle before selecting a ratio."
+          ]
+        },
+        {
+          "heading": "2. The three trigonometric ratios",
+          "body": "For an acute angle θ in a right-angled triangle: sin θ = opposite ÷ hypotenuse; cos θ = adjacent ÷ hypotenuse; tan θ = opposite ÷ adjacent. A useful memory aid is SOH-CAH-TOA.",
+          "keyPoints": [
+            "Use sine when opposite and hypotenuse are involved.",
+            "Use cosine when adjacent and hypotenuse are involved.",
+            "Use tangent when opposite and adjacent are involved."
+          ]
+        },
+        {
+          "heading": "3. Finding a side or angle",
+          "body": "Choose the ratio containing the known side and the unknown side. Substitute the values, rearrange carefully, and keep the calculator in degree mode. To find an angle, use the corresponding inverse function: sin⁻¹, cos⁻¹ or tan⁻¹.",
+          "keyPoints": [
+            "Draw and label the triangle first.",
+            "Do not round intermediate values unnecessarily.",
+            "Check that the final angle is sensible for a right triangle."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A right triangle has hypotenuse 10 cm and an angle of 30°. Find the opposite side.",
+          "steps": [
+            "Use sin θ = opposite ÷ hypotenuse.",
+            "sin 30° = opposite ÷ 10.",
+            "Opposite = 10 × 0.5 = 5 cm."
+          ],
+          "answer": "The opposite side is 5 cm."
+        },
+        {
+          "question": "A right triangle has opposite side 6 cm and adjacent side 8 cm. Find θ.",
+          "steps": [
+            "Use tan θ = opposite ÷ adjacent.",
+            "tan θ = 6 ÷ 8 = 0.75.",
+            "θ = tan⁻¹(0.75) ≈ 36.9°."
+          ],
+          "answer": "θ ≈ 36.9°."
+        }
+      ],
+      "activity": {
+        "title": "Triangle measurements",
+        "instructions": "Draw each right-angled triangle and label the reference angle before calculating.",
+        "tasks": [
+          "A ladder 5 m long makes an angle of 60° with the ground. Calculate the vertical height reached.",
+          "A triangle has adjacent side 9 cm and hypotenuse 15 cm. Find the angle.",
+          "Explain why the hypotenuse is always opposite the right angle."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "trig-q1",
+            "prompt": "Which side is always opposite the 90° angle?",
+            "options": [
+              "Adjacent",
+              "Opposite",
+              "Hypotenuse",
+              "Base"
+            ]
+          },
+          {
+            "id": "trig-q2",
+            "prompt": "Which ratio is opposite ÷ hypotenuse?",
+            "options": [
+              "cos θ",
+              "sin θ",
+              "tan θ",
+              "1 ÷ tan θ"
+            ]
+          },
+          {
+            "id": "trig-q3",
+            "prompt": "If opposite = 3 and hypotenuse = 5, what is sin θ?",
+            "options": [
+              "0.4",
+              "0.6",
+              "0.8",
+              "1.67"
+            ]
+          },
+          {
+            "id": "trig-q4",
+            "prompt": "If tan θ = 1, what is the acute angle θ?",
+            "options": [
+              "30°",
+              "45°",
+              "60°",
+              "90°"
+            ]
+          },
+          {
+            "id": "trig-q5",
+            "prompt": "Which calculator setting should be used when the question gives angles in degrees?",
+            "options": [
+              "Radians",
+              "Degrees",
+              "Grads",
+              "Scientific notation"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Mathematics summary includes sine, cosine and tangent, angles from 0° to 360°, reciprocal ratios, special angles and right-angled triangle problems in Term 1.",
+        "IEB": "The supplied IEB Grade 10 Mathematics summary includes trigonometric ratios, special angles, reduction of angles and right-angled triangle problems in Term 1."
+      }
+    },
+    {
+      "id": "g10-physics-electrostatics",
+      "grade": 10,
+      "term": 1,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "electrostatics",
+      "topicTitle": "Electrostatics: electric charge, attraction and repulsion",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 35,
+      "objectives": [
+        "Distinguish between positive and negative electric charge.",
+        "State how like and unlike charges interact.",
+        "Explain charging by friction using electron transfer.",
+        "Describe conductors and insulators at an introductory level."
+      ],
+      "prerequisites": [
+        "Structure of the atom",
+        "Protons, neutrons and electrons",
+        "Basic ideas about forces"
+      ],
+      "sections": [
+        {
+          "heading": "1. Electric charge",
+          "body": "Matter contains positively charged protons and negatively charged electrons. Neutrons have no electric charge. An object is neutral when its total positive and negative charges balance. In ordinary charging by friction, electrons move from one material to another.",
+          "keyPoints": [
+            "Protons are positive; electrons are negative; neutrons are neutral.",
+            "A neutral object has balanced positive and negative charge.",
+            "Charging by friction involves transfer of electrons, not protons."
+          ]
+        },
+        {
+          "heading": "2. Attraction and repulsion",
+          "body": "Two objects with like charges repel each other. Objects with unlike charges attract each other. A charged object can also attract a neutral object because charges in the neutral object can redistribute slightly (polarisation).",
+          "keyPoints": [
+            "Positive repels positive.",
+            "Negative repels negative.",
+            "Positive and negative attract."
+          ]
+        },
+        {
+          "heading": "3. Conductors and insulators",
+          "body": "A conductor allows electric charge to move relatively easily through it. Metals are common conductors because some electrons can move through the material. An insulator does not allow charge to move freely; examples include dry plastic and rubber.",
+          "keyPoints": [
+            "Metals are generally good electrical conductors.",
+            "Dry plastic and rubber are common insulators.",
+            "The material affects how charge is distributed and transferred."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A plastic rod becomes negatively charged after rubbing. What happened to its electrons?",
+          "steps": [
+            "A negative charge means the rod has an excess of electrons.",
+            "Electrons must have transferred onto the rod.",
+            "The material it was rubbed with loses those electrons."
+          ],
+          "answer": "The rod gained electrons."
+        },
+        {
+          "question": "Two small spheres both carry negative charge. Predict what happens when they are brought close together.",
+          "steps": [
+            "Both spheres have like charges.",
+            "Like charges repel.",
+            "The spheres exert repulsive electrostatic forces on each other."
+          ],
+          "answer": "They repel each other."
+        }
+      ],
+      "activity": {
+        "title": "Charge interaction predictions",
+        "instructions": "For each pair, predict attraction or repulsion and explain using the charge rule.",
+        "tasks": [
+          "A positive rod and a negative sphere.",
+          "Two negatively charged spheres.",
+          "A negatively charged rod and a neutral paper scrap.",
+          "Name one conductor and one insulator found in a classroom."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "elec-q1",
+            "prompt": "Which particle has a negative electric charge?",
+            "options": [
+              "Proton",
+              "Neutron",
+              "Electron",
+              "Nucleus"
+            ]
+          },
+          {
+            "id": "elec-q2",
+            "prompt": "What happens when two negatively charged objects are brought close together?",
+            "options": [
+              "They attract.",
+              "They repel.",
+              "They become neutral immediately.",
+              "There is no interaction."
+            ]
+          },
+          {
+            "id": "elec-q3",
+            "prompt": "Charging by friction normally involves the transfer of …",
+            "options": [
+              "protons",
+              "neutrons",
+              "electrons",
+              "nuclei"
+            ]
+          },
+          {
+            "id": "elec-q4",
+            "prompt": "Which material is generally a good electrical conductor?",
+            "options": [
+              "Copper",
+              "Dry rubber",
+              "Plastic",
+              "Glass"
+            ]
+          },
+          {
+            "id": "elec-q5",
+            "prompt": "Why can a charged object attract a neutral object?",
+            "options": [
+              "The neutral object has no particles.",
+              "Charges in the neutral object can redistribute.",
+              "Neutrons become protons.",
+              "The charged object loses all its charge."
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Physical Sciences summary includes introductory electrostatics with positive and negative charges, attraction and repulsion in Term 1.",
+        "IEB": "The supplied IEB Grade 10 Physical Sciences summary includes electrostatics in Term 1. This is an original formative lesson and checkpoint."
+      }
+    },
+    {
+      "id": "g10-life-cell-structure",
+      "grade": 10,
+      "term": 1,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "cells-basic-unit-of-life",
+      "topicTitle": "Cells: the basic unit of life",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 40,
+      "objectives": [
+        "Identify common structures in plant and animal cells.",
+        "Relate organelle structure to function at an introductory level.",
+        "Distinguish between prokaryotic and eukaryotic cells.",
+        "Explain diffusion, osmosis and active transport in basic terms."
+      ],
+      "prerequisites": [
+        "Basic microscope use",
+        "Difference between living and non-living things",
+        "Simple concentration comparisons"
+      ],
+      "sections": [
+        {
+          "heading": "1. Cell theory and cell types",
+          "body": "The cell is the basic structural and functional unit of living organisms. Eukaryotic cells contain a nucleus and membrane-bound organelles. Prokaryotic cells do not have a membrane-bound nucleus; their genetic material is found in the cytoplasm region.",
+          "keyPoints": [
+            "All living organisms are made of cells.",
+            "Eukaryotic cells have a nucleus.",
+            "Bacteria are examples of prokaryotic organisms."
+          ]
+        },
+        {
+          "heading": "2. Cell structures",
+          "body": "The cell membrane controls movement of substances into and out of the cell. The cytoplasm is where many chemical reactions occur. The nucleus contains genetic material and helps control cell activities. Mitochondria release usable energy during cellular respiration. Plant cells also have a cellulose cell wall, a large permanent vacuole and chloroplasts in photosynthetic cells.",
+          "keyPoints": [
+            "Cell membrane: selective barrier.",
+            "Nucleus: genetic information and control.",
+            "Mitochondrion: cellular respiration and ATP production.",
+            "Chloroplast: photosynthesis in plant cells."
+          ]
+        },
+        {
+          "heading": "3. Movement across membranes",
+          "body": "Diffusion is the net movement of particles from a region of higher concentration to lower concentration. Osmosis is the movement of water across a selectively permeable membrane from higher water potential to lower water potential. Active transport moves substances against a concentration gradient and requires energy.",
+          "keyPoints": [
+            "Diffusion does not require cellular energy.",
+            "Osmosis refers specifically to water movement across a selectively permeable membrane.",
+            "Active transport requires energy."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A substance is more concentrated outside a cell than inside. It can cross the membrane without energy. In which direction is the net diffusion?",
+          "steps": [
+            "Diffusion moves particles from higher concentration to lower concentration.",
+            "The outside concentration is higher.",
+            "The net movement is into the cell."
+          ],
+          "answer": "Into the cell."
+        },
+        {
+          "question": "Why do many plant cells have a cell wall outside the cell membrane?",
+          "steps": [
+            "The cell wall is a strong outer layer.",
+            "It helps support the cell and resist internal pressure.",
+            "It helps the plant maintain shape."
+          ],
+          "answer": "It provides structural support and helps prevent the cell from bursting when water enters."
+        }
+      ],
+      "activity": {
+        "title": "Cell structure comparison",
+        "instructions": "Create a two-column comparison in your notebook. Include structure, function and whether it is normally found in plant cells, animal cells or both.",
+        "tasks": [
+          "Cell membrane and cytoplasm.",
+          "Nucleus and mitochondrion.",
+          "Cell wall and chloroplast.",
+          "Explain one difference between diffusion and active transport."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "cell-q1",
+            "prompt": "Which structure controls what enters and leaves the cell?",
+            "options": [
+              "Cell wall",
+              "Cell membrane",
+              "Nucleus",
+              "Ribosome"
+            ]
+          },
+          {
+            "id": "cell-q2",
+            "prompt": "Which structure contains most of the cell's genetic material in a typical eukaryotic cell?",
+            "options": [
+              "Vacuole",
+              "Cell wall",
+              "Nucleus",
+              "Cytoplasm"
+            ]
+          },
+          {
+            "id": "cell-q3",
+            "prompt": "Which structure is the main site of aerobic cellular respiration?",
+            "options": [
+              "Chloroplast",
+              "Mitochondrion",
+              "Cell wall",
+              "Vacuole"
+            ]
+          },
+          {
+            "id": "cell-q4",
+            "prompt": "Diffusion is the net movement of particles from …",
+            "options": [
+              "lower to higher concentration",
+              "higher to lower concentration",
+              "inside to outside only",
+              "one cell to another only"
+            ]
+          },
+          {
+            "id": "cell-q5",
+            "prompt": "Which process requires energy to move substances against a concentration gradient?",
+            "options": [
+              "Diffusion",
+              "Osmosis",
+              "Active transport",
+              "Evaporation"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences summary includes plant and animal cells, organelles, prokaryotic and eukaryotic cells, cell membranes and transport processes in the Term 1 cell unit.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences summary includes cell structure and organelles as part of Grade 10 Term 1 Chemistry of Life and Cells."
+      }
+    },
+    {
+      "id": "g10-life-mitosis",
+      "grade": 10,
+      "term": 1,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "cell-division-mitosis",
+      "topicTitle": "Cell division: mitosis, growth and repair",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 35,
+      "objectives": [
+        "Explain why organisms need mitosis.",
+        "Describe the main stages of mitosis in sequence.",
+        "Explain how mitosis maintains chromosome number.",
+        "Distinguish between mitosis and meiosis at an introductory level."
+      ],
+      "prerequisites": [
+        "Cell structure",
+        "Chromosomes and DNA",
+        "Basic sequence and stage vocabulary"
+      ],
+      "sections": [
+        {
+          "heading": "1. Why cells divide",
+          "body": "Mitosis is a type of cell division used for growth, repair and replacement of cells. Before mitosis, DNA is replicated so that each new cell can receive a complete set of genetic information. Mitosis followed by cytokinesis produces two daughter cells that are genetically very similar to the parent cell.",
+          "keyPoints": [
+            "Mitosis supports growth and tissue repair.",
+            "DNA replication occurs before mitosis.",
+            "The chromosome number is maintained in the daughter cells."
+          ]
+        },
+        {
+          "heading": "2. Main stages",
+          "body": "During prophase, chromosomes condense and become visible; the nuclear envelope breaks down as the spindle forms. During metaphase, chromosomes line up at the equator. During anaphase, sister chromatids separate and move to opposite poles. During telophase, new nuclear envelopes form around the two sets of chromosomes. Cytokinesis divides the cytoplasm.",
+          "keyPoints": [
+            "Prophase: chromosomes condense.",
+            "Metaphase: chromosomes line up at the equator.",
+            "Anaphase: sister chromatids separate.",
+            "Telophase: two nuclei form.",
+            "Cytokinesis: cytoplasm divides."
+          ]
+        },
+        {
+          "heading": "3. Mitosis and meiosis",
+          "body": "Mitosis generally produces two genetically similar diploid daughter cells for growth and repair. Meiosis is a different process associated with gamete formation; it involves two divisions and reduces chromosome number by half. Do not use the terms interchangeably.",
+          "keyPoints": [
+            "Mitosis: one division, two daughter cells, chromosome number maintained.",
+            "Meiosis: two divisions, chromosome number halved.",
+            "Both processes involve chromosomes and cell division."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A body cell has 46 chromosomes before mitosis. How many chromosomes should each daughter cell have after normal mitosis?",
+          "steps": [
+            "Mitosis maintains chromosome number.",
+            "Each daughter cell receives one copy of each chromosome.",
+            "The starting cell has 46 chromosomes."
+          ],
+          "answer": "Each daughter cell has 46 chromosomes."
+        },
+        {
+          "question": "A microscope image shows chromosomes arranged across the middle of the cell. Name the stage.",
+          "steps": [
+            "The chromosomes are aligned at the equator.",
+            "This arrangement identifies metaphase."
+          ],
+          "answer": "Metaphase."
+        }
+      ],
+      "activity": {
+        "title": "Mitosis sequence",
+        "instructions": "Put the stages in order and write one event that identifies each stage.",
+        "tasks": [
+          "Prophase.",
+          "Metaphase.",
+          "Anaphase.",
+          "Telophase.",
+          "Cytokinesis."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "mit-q1",
+            "prompt": "What is one main function of mitosis in the body?",
+            "options": [
+              "Producing gametes only",
+              "Growth and repair",
+              "Halving chromosome number",
+              "Making energy"
+            ]
+          },
+          {
+            "id": "mit-q2",
+            "prompt": "During which stage do chromosomes line up at the equator?",
+            "options": [
+              "Prophase",
+              "Metaphase",
+              "Anaphase",
+              "Telophase"
+            ]
+          },
+          {
+            "id": "mit-q3",
+            "prompt": "What separates during anaphase of mitosis?",
+            "options": [
+              "Sister chromatids",
+              "Cell walls",
+              "Nucleoli only",
+              "Whole organisms"
+            ]
+          },
+          {
+            "id": "mit-q4",
+            "prompt": "If a parent body cell has 24 chromosomes, how many should each normal mitotic daughter cell have?",
+            "options": [
+              "12",
+              "24",
+              "48",
+              "6"
+            ]
+          },
+          {
+            "id": "mit-q5",
+            "prompt": "Which statement distinguishes meiosis from mitosis?",
+            "options": [
+              "Meiosis involves two divisions and halves chromosome number.",
+              "Mitosis always produces four cells.",
+              "Meiosis occurs only in bacteria.",
+              "Mitosis halves chromosome number."
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences summary includes chromosomes, stages of mitosis, cytokinesis, growth, repair and cancer in Term 1.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences summary includes mitosis as part of Grade 10 Term 1. This is original formative teaching material."
+      }
     }
   ]
 }
