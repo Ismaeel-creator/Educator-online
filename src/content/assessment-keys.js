@@ -731,4 +731,28 @@ export const assessmentKeys = {
       "g10-life-sciences-consolidation-investigations-q5": 0
     }
   }
+  "g11-maths-number-patterns-analytical-geometry": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "quadratic-patterns-and-analytical-geometry",
+    "answers": {
+      "g11-maths-number-patterns-analytical-geometry-q1": 1,
+      "g11-maths-number-patterns-analytical-geometry-q2": 1,
+      "g11-maths-number-patterns-analytical-geometry-q3": 1,
+      "g11-maths-number-patterns-analytical-geometry-q4": 1,
+      "g11-maths-number-patterns-analytical-geometry-q5": 3
+    }
+  },
+  "g11-physics-motion-gravitation-force-systems": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "motion-gravitation-and-force-systems",
+    "answers": {
+      "g11-physics-motion-gravitation-force-systems-q1": 1,
+      "g11-physics-motion-gravitation-force-systems-q2": 2,
+      "g11-physics-motion-gravitation-force-systems-q3": 1,
+      "g11-physics-motion-gravitation-force-systems-q4": 1,
+      "g11-physics-motion-gravitation-force-systems-q5": 0
+    }
+  }
 };
