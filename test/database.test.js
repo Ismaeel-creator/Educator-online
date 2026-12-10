@@ -89,6 +89,17 @@ test('guardian relationship can only be activated through protected administrato
   assert.ok(calls.some(c=>c.sql.includes('INSERT INTO audit_events') && c.params?.includes('GUARDIAN_LINK_REVIEWED')));
 });
 
+
+test('learner guardian list unions verified links and saved contacts without enum type conflicts', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const pool={query:async(sql)=>{calls.push(sql); if(sql.includes('SELECT u.* FROM sessions')) return {rows:[{id:'learner-1',role:'LEARNER',status:'ACTIVE'}],rowCount:1}; if(sql.includes('FROM guardian_learner_links')) return {rows:[{id:'link-1',status:'PENDING_VERIFICATION',relationship:'Parent',guardian_name:'Guardian Example',guardian_email:'guardian@example.org'}],rowCount:1}; return {rows:[],rowCount:1};}};
+  await handleDatabaseRequest({pool,req:{method:'GET',headers:{authorization:'Bearer '+ 'x'.repeat(43)}},res:{},url:new URL('http://local/v1/learner/guardians'),send:(_r,status,payload)=>response={status,payload},body:async()=>({}),adminToken:'admin'});
+  assert.equal(response.status,200);
+  assert.ok(calls.some(sql=>sql.includes('l.status::text AS status')));
+  assert.ok(response.payload.items.some(item=>item.status==='PENDING_VERIFICATION'));
+});
+
 test('learner registration requires grade, curriculum and guardian contacts before database writes', async () => {
   const { handleDatabaseRequest } = await import('../src/db/handler.js');
   let response;
