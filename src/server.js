@@ -65,7 +65,7 @@ async function body(req) {
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;
-    if (raw.length > 32_000) throw Object.assign(new Error('Request body too large'), { status: 413 });
+    if (raw.length > 4_400_000) throw Object.assign(new Error('Request body too large'), { status: 413 });
   }
   if (!raw) return {};
   try { return JSON.parse(raw); } catch { throw Object.assign(new Error('Invalid JSON'), { status: 400 }); }

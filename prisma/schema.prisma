@@ -56,9 +56,23 @@ model LearnerProfile {
   updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   guardianLinks GuardianLearnerLink[]
+  guardianContacts LearnerGuardianContact[]
   tutorAssignments TutorLearnerAssignment[]
   sessionEntries TutorSessionLearner[]
   @@map("learner_profiles")
+}
+
+model LearnerGuardianContact {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  learnerId String @map("learner_id") @db.Uuid
+  guardianName String @map("guardian_name") @db.VarChar(100)
+  guardianEmail String @map("guardian_email") @db.VarChar(254)
+  relationship String @db.VarChar(60)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  learner LearnerProfile @relation(fields: [learnerId], references: [userId], onDelete: Cascade)
+  @@unique([learnerId, guardianEmail])
+  @@index([learnerId, createdAt])
+  @@map("learner_guardian_contacts")
 }
 
 model GuardianProfile {
@@ -88,6 +102,9 @@ model TutorProfile {
   userId       String   @id @map("user_id") @db.Uuid
   biography    String?  @db.VarChar(2000)
   qualificationsSubmitted Boolean @default(false) @map("qualifications_submitted")
+  cvFileName String? @map("cv_file_name") @db.VarChar(180)
+  cvMimeType String? @map("cv_mime_type") @db.VarChar(120)
+  cvData Bytes? @map("cv_data")
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)

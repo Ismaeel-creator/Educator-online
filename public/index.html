@@ -33,6 +33,7 @@ a{color:var(--primary)}
 #nav{display:flex;align-items:center;gap:24px;font-size:.94rem}
 #nav a{color:var(--ink);text-decoration:none;font-weight:650}
 #nav a:hover{color:var(--primary)}
+.profile-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);cursor:pointer;font-size:1.2rem}.profile-bell.needs-update{border-color:#e6b64e;background:#fff8e8}.profile-bell .bell-dot{position:absolute;right:7px;top:6px;width:8px;height:8px;border-radius:50%;background:#d94841;box-shadow:0 0 0 2px #fff}.profile-bell:not(.needs-update) .bell-dot{display:none}
 @media(max-width:640px){.bar{padding:12px 18px}#nav{gap:10px}#nav a{display:none}}
 main{flex:1}
 main#view>section{max-width:900px;margin:0 auto;padding:52px 24px 72px}
@@ -231,9 +232,10 @@ function form(sel,fn){
 }
 const ok=(m,t)=>{m.innerHTML=`<p class="msg ok" role="status">${esc(t)}</p>`};
 function setNav(){
-  const links=user?`<span>${esc(user.displayName)}</span><button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><a class="btn sm login-link" href="/login.html">Login</a>`;
+  const links=user?`<span>${esc(user.displayName)}</span>${['LEARNER','TUTOR'].includes(user.role)?'<button class="profile-bell" id="profile-notice" type="button" aria-label="Profile details" title="Profile details" data-profile-notice>&#128276;<span class="bell-dot"></span></button>':''}<button class="btn sm" id="out">Sign out</button>`:`<a href="#" data-go="top">Home</a><a href="#how" data-go="how">About</a><a href="#subjects" data-go="subjects">Programs</a><a href="/booking.html">Bookings</a><a href="#subjects" data-go="subjects">Gallery</a><a href="#join" data-go="join">Contact</a><a class="btn sm login-link" href="/login.html">Login</a>`;
   nav.innerHTML=links;
   const o=$('#out');if(o)o.onclick=signOut;
+  const bell=$('#profile-notice');if(bell)bell.onclick=()=>{const target=$('#profile-update');if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.querySelector('select,input')?.focus()}else alert('Profile details are not available on this page.')};
 }
 
 function clearSession(){token='';user=null;sessionStorage.removeItem('et_token')}
@@ -287,6 +289,7 @@ function renderAuth(){
   <section class="join" id="join"><div class="join-in"><div class="jt"><div class="eyebrow">Start with AfterSchool 365</div><h2>Give your learning goals a clear direction.</h2><p>Create a learner or tutor account. Every new account is reviewed before access is activated.</p></div><div class="panel"><h3>Ready to continue?</h3><p class="small">Sign in to your account or create an account for administrator review.</p><p><a class="btn" href="/login.html">Login</a></p><p class="small"><a href="/register.html">Create account</a></p></div></div></section>`;
 }
 /* ---------- Signed-in dashboards ---------- */
+function setProfileNotice(needsUpdate){const bell=$('#profile-notice');if(!bell)return;bell.classList.toggle('needs-update',Boolean(needsUpdate));bell.title=needsUpdate?'Please complete your curriculum and teaching details':'Review your curriculum and teaching details';bell.setAttribute('aria-label',bell.title)}
 async function renderDash(){
   setNav();
   view.innerHTML=`<section><h1>Hello, ${esc(user.displayName)}</h1><p class="small">Signed in as ${esc(user.email)}, ${ROLE[user.role]||''} account.</p><div id="role"></div></section>`;
@@ -294,12 +297,12 @@ async function renderDash(){
 }
 const opts=(a,sel,label=x=>x)=>a.map(x=>`<option value="${x}" ${String(sel)===String(x)?'selected':''}>${label(x)}</option>`).join('');
 async function learnerView(){
-  const[p,g]=await Promise.all([api('/v1/learner/profile'),api('/v1/learner/guardians')]);const pr=p.profile||{};
+  const[p,g]=await Promise.all([api('/v1/learner/profile'),api('/v1/learner/guardians')]);const pr=p.profile||{};setProfileNotice(!pr.grade||!pr.curriculum);
   const sessions=await api('/v1/learner/sessions');
   const learnerSessionCards=(sessions.items||[]).map(x=>`<article class="learning-section"><strong>${esc(x.title)}</strong><small>${new Date(x.starts_at).toLocaleString('en-ZA')} · Tutor: ${esc(x.tutor_name)}</small><small>Attendance: ${esc(x.attendance_status)}</small>${x.teams_url?`<p><a class="btn sm" href="${esc(x.teams_url)}" target="_blank" rel="noopener noreferrer">Join Teams session</a></p>`:'<small>Teams link not available yet.</small>'}</article>`).join('');
-  $('#role').innerHTML=`<div class="step" style="margin:22px 0 30px;border-color:#e4d5ad;background:linear-gradient(135deg,#fffaf0,#fff);"><h3>Ready to book a tutoring session?</h3><p>Choose your subject and preferred lesson time. Your request will be sent to the educator for approval.</p><a class="btn" href="/booking.html" style="display:inline-block;text-decoration:none;margin-top:10px;">Book a tutor →</a></div><h2>Your pathway</h2><form id="pf"><label for="g">Grade</label><select id="g" name="grade"><option value="">Choose a grade</option>${opts(GR,pr.grade)}</select><label for="c">Curriculum</label><select id="c" name="curriculum"><option value="">Choose a curriculum</option>${opts(CUR,pr.curriculum)}</select><div class="slot"></div><p><button class="btn" type="submit">Save pathway</button></p></form>
+  $('#role').innerHTML=`<div class="step" style="margin:22px 0 30px;border-color:#e4d5ad;background:linear-gradient(135deg,#fffaf0,#fff);"><h3>Ready to book a tutoring session?</h3><p>Choose your subject and preferred lesson time. Your request will be sent to the educator for approval.</p><a class="btn" href="/booking.html" style="display:inline-block;text-decoration:none;margin-top:10px;">Book a tutor →</a></div><h2>Your pathway</h2><form id="profile-update"><label for="g">Grade</label><select id="g" name="grade"><option value="">Choose a grade</option>${opts(GR,pr.grade)}</select><label for="c">Curriculum</label><select id="c" name="curriculum"><option value="">Choose a curriculum</option>${opts(CUR,pr.curriculum)}</select><div class="slot"></div><p><button class="btn" type="submit">Save pathway</button></p></form>
   <h2>Your tutoring sessions</h2><p class="small">Your tutor shares lesson links here. Open the Teams link at your scheduled session time.</p><div class="learning-sections">${learnerSessionCards||'<p class="small">No sessions have been scheduled for you yet.</p>'}</div>
-  <h2>My learning dashboard</h2><p class="small">Choose a subject, open a section and work through the learning stages. The section names and learning materials are temporary placeholders until your official CAPS or IEB syllabus is supplied.</p>
+  <h2>My learning dashboard</h2><p class="small">Choose a subject, open a section and work through the learning stages. The learning pathway will follow the curriculum selected in your profile: CAPS or IEB. Each pathway will keep its own term sequence and assessment requirements.</p>
   <style>
     .learning-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 22px}
     .learning-overview article{padding:16px;border:1px solid #dfe8f6;border-radius:14px;background:linear-gradient(145deg,#f7faff,#fff)}
@@ -319,8 +322,8 @@ async function learnerView(){
   <div class="learning-overview"><article><strong>3</strong><small>Subjects in your learning pathway</small></article><article><strong>3</strong><small>Section placeholders per subject</small></article><article><strong>5</strong><small>Learning stages per section</small></article></div>
   ${[['MATHEMATICS','Mathematics'],['LIFE_SCIENCES','Life Sciences'],['PHYSICAL_SCIENCES','Physical Sciences']].map(([key,label])=>`<section class="learning-subject"><div class="learning-subject-head"><div><span class="small">LEARNING SUBJECT</span><h3>${label}</h3></div><span class="chip warn">Syllabus pending</span></div><p class="small">Subject topics will be populated from your selected curriculum and grade.</p><div class="learning-sections">${['Section 1','Section 2','Section 3'].map((section,index)=>`<article class="learning-section"><strong>${section}</strong><small>Topic title and outcomes will appear here.</small><details><summary>Open learning stages</summary><div class="learning-stage-grid"><div class="learning-stage"><strong>1. Understanding the basics</strong><p>Concept explanations, definitions, formulas and worked examples will be placed here.</p><button class="btn sm ghost learning-disabled" type="button" disabled>Learning material coming soon</button></div><div class="learning-stage"><strong>2. Practice activities</strong><p>Practice exercises will be generated for this section once the syllabus is loaded.</p><button class="btn sm ghost learning-disabled" type="button" disabled>Activities coming soon</button></div><div class="learning-stage"><strong>3. Basic test</strong><p>Foundational questions to check understanding.</p><button class="btn sm ghost learning-disabled" type="button" disabled>Test not available yet</button></div><div class="learning-stage"><strong>4. Intermediate test</strong><p>Application and multi-step questions.</p><button class="btn sm ghost learning-disabled" type="button" disabled>Test not available yet</button></div><div class="learning-stage"><strong>5. Advanced test</strong><p>Higher-order reasoning and problem-solving questions.</p><button class="btn sm ghost learning-disabled" type="button" disabled>Test not available yet</button></div></div><p class="small">Section placeholder ${index+1} · No score or progress is recorded yet.</p></details></article>`).join('')}</div></section>`).join('')}
   <h2>Linked guardians</h2>${list(g.items,x=>`<div class="row"><span>${esc(x.guardian_name)}, ${esc(x.relationship)}</span>${chip(x.status)}</div>`,'No guardian has requested a link yet.')}`;
-  form('#pf',async(d,f,m)=>{const body={};if(d.grade)body.grade=Number(d.grade);if(d.curriculum)body.curriculum=d.curriculum;
-    if(!Object.keys(body).length)throw new Error('Choose a grade or a curriculum first.');
+  form('#profile-update',async(d,f,m)=>{const body={};if(d.grade)body.grade=Number(d.grade);if(d.curriculum)body.curriculum=d.curriculum;
+    if(!body.grade||!body.curriculum)throw new Error('Choose both your current grade and curriculum.');
     await api('/v1/learner/profile',{method:'PUT',body});ok(m,'Pathway saved.')});
 }
 async function guardianView(){
@@ -333,6 +336,10 @@ async function guardianView(){
 async function tutorView(){
   const[p,s,d]=await Promise.all([api('/v1/tutor/profile'),api('/v1/tutor/approved-scopes'),api('/v1/tutor/dashboard')]);
   const pr=p.profile||{}, learners=d.learners||[], sessions=d.sessions||[];
+  const existingScopes=p.teachingScopes||[];
+  const selectedScope=(curriculum,grade,subject)=>existingScopes.some(s=>s.curriculum===curriculum&&Number(s.grade)===grade&&s.subject===subject);
+  setProfileNotice(existingScopes.length===0);
+  const tutorScopeEditor=CUR.map(curriculum=>'<div class="tutor-scope-group"><h4>'+curriculum+' teaching subjects</h4><div class="tutor-scope-grid">'+GR.flatMap(grade=>Object.entries(SUBJ).map(([subject,label])=>'<label class="tutor-scope-option"><input type="checkbox" data-curriculum="'+curriculum+'" data-grade="'+grade+'" data-subject="'+subject+'" '+(selectedScope(curriculum,grade,subject)?'checked':'')+'><span>'+curriculum+' · Grade '+grade+' · '+label+'</span></label>')).join('')+'</div></div>').join('');
   const learnerOptions=learners.map(x=>`<label class="tutor-select"><input type="checkbox" name="learnerIds" value="${esc(x.id)}"><span><strong>${esc(x.display_name)}</strong><small>${esc(x.email)} · Grade ${esc(x.grade||'Not set')} · ${esc(x.curriculum||'Curriculum not set')}</small></span></label>`).join('');
   const learnerCards=learners.map(x=>`<article class="tutor-learner"><div class="tutor-avatar">${esc((x.display_name||'?').trim().charAt(0).toUpperCase())}</div><div class="tutor-learner-main"><strong>${esc(x.display_name)}</strong><small>${esc(x.email)}</small><small>Grade ${esc(x.grade||'—')} · ${esc(x.curriculum||'Pathway not set')}</small></div><span class="chip ok">Assigned</span></article>`).join('');
   const sessionCards=sessions.map(x=>`<article class="tutor-session"><div class="tutor-session-head"><div><strong>${esc(x.title)}</strong><small>${new Date(x.starts_at).toLocaleString()}</small></div><span class="chip ${x.status==='COMPLETED'?'ok':'warn'}">${esc(x.status)}</span></div><div class="tutor-attendance-list">${(x.learners||[]).map(l=>`<div class="tutor-attendance"><span><strong>${esc(l.learnerName)}</strong><small>Attendance: ${esc(l.attendanceStatus)}</small></span><div><button class="btn sm" type="button" data-attendance="PRESENT" data-session="${esc(x.id)}" data-learner="${esc(l.learnerId)}">Present</button><button class="btn sm ghost" type="button" data-attendance="ABSENT" data-session="${esc(x.id)}" data-learner="${esc(l.learnerId)}">Absent</button></div></div>`).join('')}</div>${x.teams_url?`<a class="btn sm ghost" href="${esc(x.teams_url)}" target="_blank" rel="noopener noreferrer">Open Teams session</a>`:'<small>Teams link not added.</small>'}</article>`).join('');
@@ -347,10 +354,10 @@ async function tutorView(){
     .tutor-select{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0}.tutor-select input{width:18px;height:18px}
     .tutor-session{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}.tutor-session-head,.tutor-attendance{display:flex;justify-content:space-between;gap:10px;align-items:center}.tutor-session-head>div{display:grid;gap:3px}
     .tutor-attendance{padding:10px 0;border-top:1px solid var(--line)}.tutor-attendance>span{display:grid;gap:2px}.tutor-attendance>div{display:flex;gap:6px;flex-wrap:wrap}
-    .tutor-placeholder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tutor-placeholder{padding:13px;border:1px dashed #bdcbe3;border-radius:12px;background:#f8faff}.tutor-placeholder strong{display:block}.tutor-placeholder small{color:var(--muted)}
-    @media(max-width:700px){.tutor-columns{grid-template-columns:1fr}.tutor-stats{grid-template-columns:1fr 1fr}.tutor-stat:last-child{grid-column:1/-1}.tutor-attendance{align-items:flex-start;flex-direction:column}}
+    .tutor-scope-group{margin:14px 0}.tutor-scope-group h4{margin:10px 0;color:#244da9}.tutor-scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tutor-scope-option{display:flex;gap:8px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px;margin:0;font-size:.85rem}.tutor-scope-option input{width:17px;height:17px;accent-color:var(--primary)}.tutor-placeholder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tutor-placeholder{padding:13px;border:1px dashed #bdcbe3;border-radius:12px;background:#f8faff}.tutor-placeholder strong{display:block}.tutor-placeholder small{color:var(--muted)}
+    @media(max-width:700px){.tutor-scope-grid{grid-template-columns:1fr}.tutor-columns{grid-template-columns:1fr}.tutor-stats{grid-template-columns:1fr 1fr}.tutor-stat:last-child{grid-column:1/-1}.tutor-attendance{align-items:flex-start;flex-direction:column}}
   </style>
-  <div class="tutor-hero"><div class="small" style="color:#bcd5ff;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Tutor workspace</div><h2 style="color:white;margin-top:5px">Your teaching dashboard</h2><p>Manage your assigned learners, sessions and attendance in one place.</p></div>
+  <div class="tutor-hero"><div class="small" style="color:#bcd5ff;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Tutor workspace</div><h2 style="color:white;margin-top:5px">Your teaching dashboard</h2><p>Manage your assigned learners, sessions and attendance in one place.</p></div><section class="tutor-panel" id="profile-update"><h3>Curriculum and teaching subjects</h3><p class="small">Choose the CAPS and/or IEB subjects and grades you teach. Existing approved subjects are preselected. New selections are submitted to the administrator for review.</p><form id="tutor-profile-form">${tutorScopeEditor}<div class="slot"></div><button class="btn" type="submit">Save teaching details</button></form></section>
   <div class="tutor-stats"><div class="tutor-stat"><strong>${learners.length}</strong><small>Assigned learners</small></div><div class="tutor-stat"><strong>${sessions.length}</strong><small>Upcoming / recent sessions</small></div><div class="tutor-stat"><strong>5</strong><small>Maximum learners per session</small></div></div>
   <div class="tutor-columns">
     <section class="tutor-panel"><h3>Assigned learners</h3><p class="small">Learners are assigned by the administrator. You can only create sessions for learners assigned to you.</p>${learnerCards||'<p class="small">No learners have been assigned to you yet. Contact the administrator.</p>'}</section>
@@ -363,8 +370,16 @@ async function tutorView(){
   form('#tutor-session-form',async(d,f,m)=>{
     const learnerIds=[...f.querySelectorAll('input[name="learnerIds"]:checked')].map(x=>x.value);
     if(learnerIds.length<1||learnerIds.length>5)throw new Error('Choose between 1 and 5 assigned learners.');
-    await api('/v1/tutor/sessions',{method:'POST',body:{title:d.title,startsAt:new Date(d.startsAt).toISOString(),teamsUrl:d.teamsUrl||null,learnerIds}});
-    ok(m,'Session created. The selected learners can access the Teams link from their portal when the learner session view is enabled.');
+    const created=await api('/v1/tutor/sessions',{method:'POST',body:{title:d.title,startsAt:new Date(d.startsAt).toISOString(),teamsUrl:d.teamsUrl||null,learnerIds}});
+    ok(m,'Session created. Email notifications sent: '+(created.notificationsSent||0)+'. Learners and linked guardians can access the Teams link from their email and learner portal.');
+    await tutorView();
+  });
+  form('#tutor-profile-form',async(d,f,m)=>{
+    const teachingScopes=[...f.querySelectorAll('input[data-curriculum]:checked')].map(x=>({curriculum:x.dataset.curriculum,grade:Number(x.dataset.grade),subject:x.dataset.subject}));
+    if(!teachingScopes.length)throw new Error('Select at least one grade and subject under CAPS or IEB.');
+    const saved=await api('/v1/tutor/profile',{method:'PUT',body:{teachingScopes}});
+    ok(m,saved.pendingScopes?'Teaching details saved. '+saved.pendingScopes+' new subject selection(s) have been sent to the administrator for review.':'Teaching details saved. Your selected subjects are already on record.');
+    setProfileNotice(false);
     await tutorView();
   });
   $('#tutor-learner-picker')?.addEventListener('change',e=>{

@@ -14,14 +14,40 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     catch { return send(res, 503, { status: 'not_ready', storage: 'postgresql' }); }
   }
   if (req.method === 'POST' && path === '/v1/auth/register') {
-    const input = await body(req); const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : ''; const name = typeof input.displayName === 'string' ? input.displayName.trim() : '';
-    if (!/^\S+@\S+\.\S+$/.test(email) || email.length > 254 || name.length < 2 || name.length > 100 || typeof input.password !== 'string' || input.password.length < 12 || input.password.length > 128 || !roles.includes(input.role)) return send(res, 400, { error: 'VALIDATION_ERROR' });
-    const passwordHash = await encodePassword(input.password); const client = await pool.connect();
-    try { await client.query('BEGIN'); const result = await client.query("INSERT INTO users(email,display_name,role,password_hash,status) VALUES($1,$2,$3,$4,'PENDING') RETURNING *", [email,name,input.role,passwordHash]); const user = result.rows[0];
-      if (input.role === 'LEARNER') await client.query('INSERT INTO learner_profiles(user_id) VALUES($1)', [user.id]);
-      if (input.role === 'TUTOR') await client.query('INSERT INTO tutor_profiles(user_id) VALUES($1)', [user.id]);
-      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)', [user.id,'USER_REGISTERED','USER',user.id,JSON.stringify({role:user.role,status:'PENDING'})]); await client.query('COMMIT'); return send(res,201,{user:publicUser(user),message:'Your account has been submitted for administrator approval. You will receive an email when it is approved.'});
-    } catch (e) { await client.query('ROLLBACK'); if (e.code === '23505') return send(res,409,{error:'EMAIL_ALREADY_REGISTERED'}); throw e; } finally { client.release(); }
+    const input = await body(req);
+    const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+    const name = typeof input.displayName === 'string' ? input.displayName.trim() : '';
+    const validEmail = value => typeof value === 'string' && value.length <= 254 && /^\S+@\S+\.\S+$/.test(value.trim());
+    const grade = Number(input.grade);
+    const guardians = Array.isArray(input.guardians) ? input.guardians : [];
+    const scopes = Array.isArray(input.teachingScopes) ? input.teachingScopes : [];
+    const tutorCurricula = Array.isArray(input.curricula) ? [...new Set(input.curricula)] : (curricula.includes(input.curriculum) ? [input.curriculum] : []);
+    if (!validEmail(email) || name.length < 2 || name.length > 100 || typeof input.password !== 'string' || input.password.length < 12 || input.password.length > 128 || !roles.includes(input.role)) return send(res,400,{error:'VALIDATION_ERROR'});
+    if (input.role === 'LEARNER' && (!grades.includes(grade) || !curricula.includes(input.curriculum) || guardians.length < 1 || guardians.length > 3 || guardians.some(g=>typeof g.name!=='string'||g.name.trim().length<2||g.name.trim().length>100||!validEmail(g.email)||typeof g.relationship!=='string'||g.relationship.trim().length<2||g.relationship.trim().length>60))) return send(res,400,{error:'INVALID_LEARNER_DETAILS',message:'Enter the learner grade, curriculum and at least one valid parent or guardian contact.'});
+    if (input.role === 'TUTOR') {
+      if (tutorCurricula.length < 1 || tutorCurricula.some(c=>!curricula.includes(c)) || scopes.length < 1 || scopes.length > 18 || scopes.some(s=>!tutorCurricula.includes(s.curriculum)||!grades.includes(Number(s.grade))||!subjects.includes(s.subject)) || tutorCurricula.some(c=>!scopes.some(s=>s.curriculum===c))) return send(res,400,{error:'INVALID_TEACHING_SCOPES',message:'Choose CAPS, IEB or both, and at least one valid grade and subject combination for each selected curriculum.'});
+      if (typeof input.cvFileName!=='string'||input.cvFileName.length<5||input.cvFileName.length>180||typeof input.cvMimeType!=='string'||!['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(input.cvMimeType)||typeof input.cvBase64!=='string'||input.cvBase64.length<20||input.cvBase64.length>4200000) return send(res,400,{error:'CV_REQUIRED',message:'Upload a PDF, DOC or DOCX CV smaller than 3 MB.'});
+      if (!((input.cvMimeType==='application/pdf'&&input.cvFileName.toLowerCase().endsWith('.pdf'))||(input.cvMimeType==='application/msword'&&input.cvFileName.toLowerCase().endsWith('.doc'))||(input.cvMimeType==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'&&input.cvFileName.toLowerCase().endsWith('.docx')))) return send(res,400,{error:'INVALID_CV_TYPE'});
+    }
+    const passwordHash=await encodePassword(input.password); const client=await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const result=await client.query("INSERT INTO users(email,display_name,role,password_hash,status) VALUES($1,$2,$3,$4,'PENDING') RETURNING *",[email,name,input.role,passwordHash]); const user=result.rows[0];
+      if(input.role==='LEARNER') {
+        await client.query('INSERT INTO learner_profiles(user_id,grade,curriculum) VALUES($1,$2,$3)',[user.id,grade,input.curriculum]);
+        for(const g of guardians) await client.query('INSERT INTO learner_guardian_contacts(learner_id,guardian_name,guardian_email,relationship) VALUES($1,$2,$3,$4)',[user.id,g.name.trim(),g.email.trim().toLowerCase(),g.relationship.trim()]);
+      }
+      if(input.role==='TUTOR') {
+        const cv=Buffer.from(input.cvBase64,'base64');
+        if(!cv.length||cv.length>3*1024*1024) throw Object.assign(new Error('CV exceeds the 3 MB limit.'),{code:'INVALID_CV_SIZE'});
+        await client.query('INSERT INTO tutor_profiles(user_id,qualifications_submitted,cv_file_name,cv_mime_type,cv_data) VALUES($1,true,$2,$3,$4)',[user.id,input.cvFileName.replace(/[\\\\/]/g,'_'),input.cvMimeType,cv]);
+        const app=(await client.query("INSERT INTO tutor_applications(tutor_id) VALUES($1) RETURNING id",[user.id])).rows[0];
+        for(const scope of scopes) await client.query('INSERT INTO tutor_scope_approvals(tutor_id,application_id,curriculum,grade,subject) VALUES($1,$2,$3,$4,$5)',[user.id,app.id,scope.curriculum,Number(scope.grade),scope.subject]);
+      }
+      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[user.id,'USER_REGISTERED','USER',user.id,JSON.stringify({role:user.role,status:'PENDING',guardianContacts:guardians.length,teachingScopes:scopes.length})]);
+      await client.query('COMMIT');
+      return send(res,201,{user:publicUser(user),message:'Your account has been submitted for administrator approval. You will receive an email when it is approved.'});
+    } catch(e) { await client.query('ROLLBACK'); if(e.code==='23505') return send(res,409,{error:'EMAIL_ALREADY_REGISTERED'}); if(e.code==='INVALID_CV_SIZE') return send(res,400,{error:'INVALID_CV_SIZE',message:e.message}); throw e; } finally { client.release(); }
   }
   if (req.method === 'POST' && path === '/v1/auth/forgot-password') {
     const input = await body(req); const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
@@ -90,10 +116,39 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       if(req.method==='GET') return send(res,200,{profile:r.rows[0]||{}});
       return send(res,400,{error:'NO_EDITABLE_FIELDS'});
     }
-    if (req.method==='GET') { const r=await pool.query('SELECT biography,qualifications_submitted,created_at,updated_at FROM tutor_profiles WHERE user_id=$1',[authUser.id]); return send(res,200,{profile:r.rows[0]||{}}); }
-    const input=await body(req); if(input.biography!==undefined && (typeof input.biography!=='string'||input.biography.trim().length>2000)) return send(res,400,{error:'INVALID_BIOGRAPHY'});
-    const r=await pool.query('UPDATE tutor_profiles SET biography=COALESCE($2,biography),updated_at=now() WHERE user_id=$1 RETURNING biography,qualifications_submitted,updated_at',[authUser.id,input.biography?.trim()??null]);
-    await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_PROFILE_UPDATED','TUTOR_PROFILE',authUser.id,JSON.stringify({biographyUpdated:input.biography!==undefined})]); return send(res,200,{profile:r.rows[0]});
+    if (req.method==='GET') {
+      const [profile,scopeRows]=await Promise.all([
+        pool.query('SELECT biography,qualifications_submitted,created_at,updated_at FROM tutor_profiles WHERE user_id=$1',[authUser.id]),
+        pool.query('SELECT curriculum,grade,subject,status,decided_at FROM tutor_scope_approvals WHERE tutor_id=$1 ORDER BY curriculum,grade,subject',[authUser.id])
+      ]);
+      return send(res,200,{profile:profile.rows[0]||{},teachingScopes:scopeRows.rows,curricula:[...new Set(scopeRows.rows.map(x=>x.curriculum))]});
+    }
+    const input=await body(req);
+    if(input.biography!==undefined && (typeof input.biography!=='string'||input.biography.trim().length>2000)) return send(res,400,{error:'INVALID_BIOGRAPHY'});
+    const scopes=input.teachingScopes;
+    if(scopes!==undefined && (!Array.isArray(scopes)||scopes.length<1||scopes.length>18||scopes.some(s=>!curricula.includes(s.curriculum)||!grades.includes(Number(s.grade))||!subjects.includes(s.subject)))) return send(res,400,{error:'INVALID_TEACHING_SCOPES'});
+    const client=await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const updated=await client.query('UPDATE tutor_profiles SET biography=COALESCE($2,biography),updated_at=now() WHERE user_id=$1 RETURNING biography,qualifications_submitted,updated_at',[authUser.id,input.biography?.trim()??null]);
+      let applicationId=null,pendingScopes=0;
+      if(scopes!==undefined) {
+        const existing=await client.query("SELECT curriculum,grade,subject FROM tutor_scope_approvals WHERE tutor_id=$1",[authUser.id]);
+        const known=new Set(existing.rows.map(x=>x.curriculum+':'+x.grade+':'+x.subject));
+        const newScopes=scopes.filter(scope=>!known.has(scope.curriculum+':'+Number(scope.grade)+':'+scope.subject));
+        if(newScopes.length) {
+          const application=await client.query("INSERT INTO tutor_applications(tutor_id) VALUES($1) RETURNING id",[authUser.id]);
+          applicationId=application.rows[0].id;
+          for(const scope of newScopes) {
+            const inserted=await client.query("INSERT INTO tutor_scope_approvals(tutor_id,application_id,curriculum,grade,subject,status) VALUES($1,$2,$3,$4,$5,'PENDING') ON CONFLICT(tutor_id,curriculum,grade,subject) DO NOTHING RETURNING id",[authUser.id,applicationId,scope.curriculum,Number(scope.grade),scope.subject]);
+            pendingScopes+=inserted.rowCount;
+          }
+        }
+      }
+      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_PROFILE_UPDATED','TUTOR_PROFILE',authUser.id,JSON.stringify({biographyUpdated:input.biography!==undefined,teachingScopesUpdated:scopes!==undefined,teachingScopes:scopes?.length||0,pendingScopes,applicationId})]);
+      await client.query('COMMIT');
+      return send(res,200,{profile:updated.rows[0],teachingScopes:scopes||undefined,applicationId,pendingScopes});
+    } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   }
   if (path === '/v1/guardian/learners' && (req.method==='GET'||req.method==='POST')) {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'});
@@ -118,7 +173,7 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
   }
   if (req.method==='GET' && path==='/v1/learner/guardians') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'}); if(authUser.role!=='LEARNER') return send(res,403,{error:'FORBIDDEN'});
-    const r=await pool.query('SELECT l.id,l.status,l.relationship,l.created_at,u.display_name AS guardian_name FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 ORDER BY l.created_at DESC',[authUser.id]); return send(res,200,{items:r.rows});
+    const r=await pool.query("SELECT l.id,l.status,l.relationship,l.created_at,u.display_name AS guardian_name,u.email AS guardian_email FROM guardian_learner_links l JOIN users u ON u.id=l.guardian_id WHERE l.learner_id=$1 UNION ALL SELECT c.id,'CONTACT' AS status,c.relationship,c.created_at,c.guardian_name,c.guardian_email FROM learner_guardian_contacts c WHERE c.learner_id=$1 ORDER BY created_at DESC",[authUser.id]); return send(res,200,{items:r.rows});
   }
   if (req.method==='GET' && path==='/v1/tutor/dashboard') {
     if(!authUser) return send(res,401,{error:'UNAUTHENTICATED'});
@@ -156,7 +211,22 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       const session=(await client.query('INSERT INTO tutoring_sessions(tutor_id,title,starts_at,teams_url) VALUES($1,$2,$3,$4) RETURNING id,title,starts_at,ends_at,teams_url,status',[authUser.id,title,startsAt.toISOString(),teamsUrl])).rows[0];
       for(const learnerId of learnerIds) await client.query('INSERT INTO tutoring_session_learners(session_id,learner_id) VALUES($1,$2)',[session.id,learnerId]);
       await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_SESSION_CREATED','TUTORING_SESSION',session.id,JSON.stringify({learnerIds})]);
-      await client.query('COMMIT');return send(res,201,{session});
+      await client.query('COMMIT');
+      let notificationsSent=0;
+      if(process.env.RESEND_API_KEY&&sendAuthEmail) {
+        const recipients=await pool.query("SELECT u.id,u.display_name,u.email FROM users u WHERE u.id=ANY($1::uuid[])",[learnerIds]);
+        for(const learner of recipients.rows) {
+          const safeTeamsUrl=teamsUrl?String(teamsUrl).replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;'):null;
+          const sessionHtml='<h2>New tutoring session scheduled</h2><p>Hello '+String(learner.display_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+',</p><p>Your tutor has scheduled <strong>'+String(title).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</strong> for '+startsAt.toLocaleString('en-ZA')+'.</p>'+(safeTeamsUrl?'<p><a href="'+safeTeamsUrl+'">Join your Microsoft Teams session</a></p>':'<p>Your tutor will add the Teams link to your portal.</p>')+'<p>You can also find the session in your AfterSchool 365 learner dashboard.</p>';
+          try { await sendAuthEmail({to:learner.email,subject:'Tutoring session scheduled: '+title,html:sessionHtml}); notificationsSent++; } catch(error) { console.error('Learner session email failed:',error.message); }
+          const guardians=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1 AND lower(guardian_email)<>lower($2)',[learner.id,learner.email]);
+          for(const guardian of guardians.rows) {
+            const guardianName=String(guardian.guardian_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            try { await sendAuthEmail({to:guardian.guardian_email,subject:'Tutoring session scheduled for '+learner.display_name,html:'<h2>Tutoring session scheduled</h2><p>Hello '+guardianName+',</p><p>A tutoring session for '+learner.display_name+' has been scheduled for '+startsAt.toLocaleString('en-ZA')+'.</p>'+(safeTeamsUrl?'<p><a href="'+safeTeamsUrl+'">Join the Microsoft Teams session</a></p>':'<p>The tutor will add the Teams link to the learner portal.</p>')+'<p>The session is also available in the learner dashboard.</p>'}); notificationsSent++; } catch(error) { console.error('Guardian session email failed:',error.message); }
+          }
+        }
+      }
+      return send(res,201,{session,notificationsSent});
     } catch(error){await client.query('ROLLBACK');if(error.message==='SESSION_CAPACITY_REACHED'||error.message==='LEARNER_NOT_ASSIGNED_TO_TUTOR')return send(res,400,{error:error.message});throw error;} finally{client.release();}
   }
   const attendanceMatch=path.match(/^\/v1\/tutor\/sessions\/([\w-]+)\/attendance$/);
@@ -213,8 +283,14 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       } catch(error){await client.query('ROLLBACK');throw error;} finally{client.release();}
     }
     if (req.method==='GET' && path==='/v1/admin/pending-users') {
-      const r=await pool.query("SELECT id,email,display_name,role,status,created_at FROM users WHERE role IN ('LEARNER','TUTOR') AND status='PENDING' ORDER BY created_at ASC");
-      return send(res,200,{items:r.rows.map(publicUser)});
+      const r=await pool.query("SELECT u.id,u.email,u.display_name,u.role,u.status,u.created_at,lp.grade AS learner_grade,lp.curriculum AS learner_curriculum,COALESCE((SELECT json_agg(json_build_object('name',g.guardian_name,'email',g.guardian_email,'relationship',g.relationship) ORDER BY g.created_at) FROM learner_guardian_contacts g WHERE g.learner_id=u.id),'[]') AS guardians,COALESCE((SELECT json_agg(json_build_object('curriculum',s.curriculum,'grade',s.grade,'subject',s.subject,'status',s.status) ORDER BY s.grade,s.subject) FROM tutor_scope_approvals s WHERE s.tutor_id=u.id),'[]') AS teaching_scopes,EXISTS(SELECT 1 FROM tutor_profiles t WHERE t.user_id=u.id AND t.cv_data IS NOT NULL) AS has_cv FROM users u LEFT JOIN learner_profiles lp ON lp.user_id=u.id WHERE u.role IN ('LEARNER','TUTOR') AND u.status='PENDING' ORDER BY u.created_at ASC");
+      return send(res,200,{items:r.rows});
+    }
+    const cvMatch=path.match(/^\/v1\/admin\/tutors\/([\w-]+)\/cv$/);
+    if(req.method==='GET'&&cvMatch) {
+      const r=await pool.query('SELECT cv_file_name,cv_mime_type,cv_data FROM tutor_profiles WHERE user_id=$1 AND cv_data IS NOT NULL',[cvMatch[1]]);
+      if(!r.rowCount)return send(res,404,{error:'CV_NOT_FOUND'});
+      return send(res,200,{fileName:r.rows[0].cv_file_name,mimeType:r.rows[0].cv_mime_type,dataBase64:r.rows[0].cv_data.toString('base64')});
     }
     const userDecision=path.match(/^\/v1\/admin\/users\/([\w-]+)\/decision$/);
     if (req.method==='PATCH' && userDecision) {
@@ -223,11 +299,28 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       const nextStatus=input.status==='APPROVED'?'ACTIVE':'SUSPENDED';
       const updated=await pool.query("UPDATE users SET status=$1,updated_at=now() WHERE id=$2 AND role IN ('LEARNER','TUTOR') AND status='PENDING' RETURNING id,email,display_name,role,status,created_at",[nextStatus,userDecision[1]]);
       if(!updated.rowCount) return send(res,404,{error:'PENDING_USER_NOT_FOUND'});
+      if(updated.rows[0].role==='TUTOR') {
+        const applicationStatus=input.status==='APPROVED'?'APPROVED':'REJECTED';
+        const scopeStatus=input.status==='APPROVED'?'APPROVED':'REJECTED';
+        await pool.query('UPDATE tutor_applications SET status=$1,decided_at=now(),decision_reason=$2 WHERE tutor_id=$3 AND status IN (\'SUBMITTED\',\'UNDER_REVIEW\',\'INFORMATION_REQUIRED\')',[applicationStatus,'Reviewed in the administrator account approval queue.',userDecision[1]]);
+        await pool.query('UPDATE tutor_scope_approvals SET status=$1,decided_at=now(),decision_reason=$2 WHERE tutor_id=$3 AND status=\'PENDING\'',[scopeStatus,'Reviewed in the administrator account approval queue.',userDecision[1]]);
+      }
       await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,input.status==='APPROVED'?'ACCOUNT_APPROVED':'ACCOUNT_REJECTED','USER',userDecision[1],JSON.stringify({role:updated.rows[0].role})]);
-      let emailStatus='UNCONFIGURED';
-      if (process.env.RESEND_API_KEY) { try { await sendAuthEmail?.({to:updated.rows[0].email,subject:input.status==='APPROVED'?'Your AfterSchool 365 account is approved':'Update on your AfterSchool 365 account',html:input.status==='APPROVED'?`<h2>Your account has been approved</h2><p>You can now sign in to AfterSchool 365.</p><p><a href="${process.env.PUBLIC_APP_URL || 'https://educator-online.vercel.app'}/login.html">Go to AfterSchool 365 login</a></p>`:'<h2>Account application update</h2><p>Your account application was not approved at this time. Please contact the administrator if you need further information.</p>'}); emailStatus='SENT'; }
-        catch(error) { emailStatus='FAILED'; console.error('Account decision email failed:',error.message); } }
-      return send(res,200,{user:publicUser(updated.rows[0]),emailStatus});
+      let emailStatus='UNCONFIGURED', guardianEmailsSent=0;
+      if(process.env.RESEND_API_KEY) {
+        const approved=input.status==='APPROVED';
+        const subject=approved?'Your AfterSchool 365 account is approved':'Update on your AfterSchool 365 account';
+        const html=approved?'<h2>Your account has been approved</h2><p>You can now sign in to AfterSchool 365.</p><p><a href="'+(process.env.PUBLIC_APP_URL||'https://educator-online.vercel.app')+'/login.html">Go to AfterSchool 365 login</a></p>':'<h2>Account application update</h2><p>Your account application was not approved at this time. Please contact the administrator if you need further information.</p>';
+        try {
+          await sendAuthEmail?.({to:updated.rows[0].email,subject,html});
+          if(updated.rows[0].role==='LEARNER'&&approved) {
+            const contacts=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1 AND lower(guardian_email)<>lower($2)',[userDecision[1],updated.rows[0].email]);
+            for(const contact of contacts.rows) { const safeName=String(contact.guardian_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); await sendAuthEmail?.({to:contact.guardian_email,subject:'Learner account approved: '+updated.rows[0].display_name,html:'<h2>Learner account approved</h2><p>Hello '+safeName+',</p><p>The learner '+updated.rows[0].display_name+' has been approved for AfterSchool 365.</p><p><a href="'+(process.env.PUBLIC_APP_URL||'https://educator-online.vercel.app')+'/login.html">Open AfterSchool 365</a></p>'}); guardianEmailsSent++; }
+          }
+          emailStatus='SENT';
+        } catch(error) { emailStatus='FAILED'; console.error('Account decision email failed:',error.message); }
+      }
+      return send(res,200,{user:publicUser(updated.rows[0]),emailStatus,guardianEmailsSent});
     }
     if (req.method==='GET' && path==='/v1/admin/bookings') {
       const r=await pool.query('SELECT * FROM bookings ORDER BY preferred_date ASC,preferred_time ASC,created_at DESC LIMIT 300');
@@ -239,18 +332,31 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
       if(!['APPROVED','REJECTED','CANCELLED'].includes(input.status)||(input.note!==undefined&&(typeof input.note!=='string'||input.note.length>1000))) return send(res,400,{error:'VALIDATION_ERROR'});
       const updated=await pool.query('UPDATE bookings SET status=$1,admin_note=$2,updated_at=now() WHERE id=$3 RETURNING *',[input.status,input.note?.trim()||null,bookingMatch[1]]);
       if(!updated.rowCount) return send(res,404,{error:'NOT_FOUND'});
-      try { await notifyBookingDecision?.(updated.rows[0]); } catch(error) { console.error('Booking decision email failed:',error.message); }
+      try {
+        await notifyBookingDecision?.(updated.rows[0]);
+        const learner=await pool.query('SELECT id FROM users WHERE email=$1 AND role=\'LEARNER\' LIMIT 1',[updated.rows[0].learner_email]);
+        if(learner.rowCount&&sendAuthEmail) {
+          const contacts=await pool.query('SELECT guardian_email,guardian_name FROM learner_guardian_contacts WHERE learner_id=$1',[learner.rows[0].id]);
+          for(const contact of contacts.rows) {
+            const safeName=String(contact.guardian_name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            await sendAuthEmail({to:contact.guardian_email,subject:'Tutoring booking update for '+updated.rows[0].learner_name,html:'<h2>Tutoring booking update</h2><p>Hello '+safeName+',</p><p>The booking request for '+updated.rows[0].learner_name+' has been '+input.status.toLowerCase()+'.</p><p>'+String(updated.rows[0].admin_note||'No additional note was provided.').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>'});
+          }
+        }
+      } catch(error) { console.error('Booking decision email failed:',error.message); }
       await pool.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[adminId,'BOOKING_STATUS_UPDATED','BOOKING',bookingMatch[1],JSON.stringify({status:input.status})]);
       return send(res,200,{booking:updated.rows[0]});
     }
     if (req.method==='GET' && path==='/v1/admin/tutor-applications') { const r=await pool.query(`SELECT a.id,a.status,a.submitted_at,u.display_name,u.email,COALESCE(json_agg(json_build_object('curriculum',s.curriculum,'grade',s.grade,'subject',s.subject,'status',s.status)) FILTER (WHERE s.id IS NOT NULL),'[]') AS requested_scopes FROM tutor_applications a JOIN tutor_profiles t ON t.user_id=a.tutor_id JOIN users u ON u.id=t.user_id LEFT JOIN tutor_scope_approvals s ON s.application_id=a.id GROUP BY a.id,u.display_name,u.email ORDER BY a.submitted_at DESC`); return send(res,200,{items:r.rows}); }
     if (req.method==='GET' && path==='/v1/admin/audit') { const r=await pool.query('SELECT id,actor_id,action,entity_type,entity_id,details,created_at FROM audit_events ORDER BY created_at DESC LIMIT 500'); return send(res,200,{items:r.rows}); }
-    if (req.method==='GET' && path==='/v1/admin/users') { const r=await pool.query('SELECT id,email,display_name,role,status,created_at FROM users ORDER BY created_at DESC LIMIT 500'); return send(res,200,{items:r.rows.map(publicUser)}); }
+    if (req.method==='GET' && path==='/v1/admin/users') {
+      const r=await pool.query("SELECT u.id,u.email,u.display_name,u.role,u.status,u.created_at,lp.grade,lp.curriculum,COALESCE((SELECT json_agg(DISTINCT s.subject ORDER BY s.subject) FROM tutor_scope_approvals s WHERE s.tutor_id=u.id AND s.status='APPROVED'),'[]') AS approved_subjects FROM users u LEFT JOIN learner_profiles lp ON lp.user_id=u.id ORDER BY u.created_at DESC LIMIT 500");
+      return send(res,200,{items:r.rows.map(u=>({...publicUser(u),grade:u.grade,curriculum:u.curriculum,subjects:u.approved_subjects}))});
+    }
     if(req.method==='GET' && path==='/v1/admin/guardian-links') { const r=await pool.query('SELECT l.id,l.status,l.relationship,l.created_at,g.display_name AS guardian_name,g.email AS guardian_email,u.display_name AS learner_name,u.email AS learner_email FROM guardian_learner_links l JOIN users g ON g.id=l.guardian_id JOIN users u ON u.id=l.learner_id ORDER BY l.created_at DESC LIMIT 500'); return send(res,200,{items:r.rows}); }
     const linkMatch=path.match(/^\/v1\/admin\/guardian-links\/([\w-]+)\/verify$/);
     if(req.method==='POST' && linkMatch) { const input=await body(req); if(!['ACTIVE','REVOKED'].includes(input.status)) return send(res,400,{error:'INVALID_STATUS'}); const r=await pool.query('UPDATE guardian_learner_links SET status=$1,verified_at=CASE WHEN $1=\'ACTIVE\' THEN now() ELSE verified_at END WHERE id=$2 RETURNING id,status,relationship,verified_at',[input.status,linkMatch[1]]); if(!r.rowCount) return send(res,404,{error:'NOT_FOUND'}); await pool.query('INSERT INTO audit_events(action,entity_type,entity_id,details) VALUES($1,$2,$3,$4)', ['GUARDIAN_LINK_REVIEWED','GUARDIAN_LEARNER_LINK',linkMatch[1],JSON.stringify({status:input.status})]); return send(res,200,{link:r.rows[0]}); }
     const match=path.match(/^\/v1\/admin\/tutor-applications\/([\w-]+)\/decision$/);
-    if (req.method==='POST' && match) { const input=await body(req); if(!statuses.includes(input.status)||typeof input.reason!=='string'||input.reason.trim().length<5) return send(res,400,{error:'VALIDATION_ERROR'}); const client=await pool.connect(); try {await client.query('BEGIN'); const upd=await client.query('UPDATE tutor_applications SET status=$1,decided_at=now(),decision_reason=$2 WHERE id=$3 RETURNING *',[input.status,input.reason.trim(),match[1]]); if(!upd.rowCount){await client.query('ROLLBACK');return send(res,404,{error:'NOT_FOUND'});} await client.query('UPDATE tutor_scope_approvals SET status=$1,decided_at=now(),decision_reason=$2 WHERE application_id=$3',[input.status==='APPROVED'?'APPROVED':input.status==='REJECTED'?'REJECTED':'PENDING',input.reason.trim(),match[1]]); await client.query('UPDATE users SET status=$1,updated_at=now() WHERE id=(SELECT tutor_id FROM tutor_applications WHERE id=$2)',[input.status==='APPROVED'?'ACTIVE':input.status==='REJECTED'?'SUSPENDED':'PENDING',match[1]]); await client.query('INSERT INTO audit_events(action,entity_type,entity_id,details) VALUES($1,$2,$3,$4)', ['TUTOR_APPLICATION_DECISION','TUTOR_APPLICATION',match[1],JSON.stringify({status:input.status})]); await client.query('COMMIT'); return send(res,200,{application:upd.rows[0]});} catch(e){await client.query('ROLLBACK');throw e;} finally{client.release();}}
+    if (req.method==='POST' && match) { const input=await body(req); if(!statuses.includes(input.status)||typeof input.reason!=='string'||input.reason.trim().length<5) return send(res,400,{error:'VALIDATION_ERROR'}); const client=await pool.connect(); try {await client.query('BEGIN'); const upd=await client.query('UPDATE tutor_applications SET status=$1,decided_at=now(),decision_reason=$2 WHERE id=$3 RETURNING *',[input.status,input.reason.trim(),match[1]]); if(!upd.rowCount){await client.query('ROLLBACK');return send(res,404,{error:'NOT_FOUND'});} await client.query('UPDATE tutor_scope_approvals SET status=$1,decided_at=now(),decision_reason=$2 WHERE application_id=$3',[input.status==='APPROVED'?'APPROVED':input.status==='REJECTED'?'REJECTED':'PENDING',input.reason.trim(),match[1]]); await client.query("UPDATE users SET status=CASE WHEN status='ACTIVE' THEN 'ACTIVE' ELSE $1 END,updated_at=now() WHERE id=(SELECT tutor_id FROM tutor_applications WHERE id=$2)",[input.status==='APPROVED'?'ACTIVE':input.status==='REJECTED'?'SUSPENDED':'PENDING',match[1]]); await client.query('INSERT INTO audit_events(action,entity_type,entity_id,details) VALUES($1,$2,$3,$4)', ['TUTOR_APPLICATION_DECISION','TUTOR_APPLICATION',match[1],JSON.stringify({status:input.status})]); await client.query('COMMIT'); return send(res,200,{application:upd.rows[0]});} catch(e){await client.query('ROLLBACK');throw e;} finally{client.release();}}
   }
   return null;
 }

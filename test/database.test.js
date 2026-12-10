@@ -19,7 +19,7 @@ test('migration runner applies once and records migration transactionally', asyn
   const client={query:async(sql,params)=>{calls.push({sql,params}); if(sql.startsWith('SELECT name')) return {rowCount:appliedMigrations.has(params[0])?1:0,rows:[]}; if(sql.startsWith('INSERT INTO schema_migrations')) appliedMigrations.add(params[0]); return {rowCount:0,rows:[]};},release:()=>calls.push({sql:'RELEASE'})};
   const pool={connect:async()=>client};
   const first=await migrate(pool); const second=await migrate(pool);
-  assert.deepEqual(first.applied,['202612050001_initial','202612060001_booking_requests','202612070001_auth_approval_password_resets','202612070002_tutor_dashboard']);
+  assert.deepEqual(first.applied,['202612050001_initial','202612060001_booking_requests','202612070001_auth_approval_password_resets','202612070002_tutor_dashboard','202612070003_tutor_credentials_guardian_contacts']);
   assert.deepEqual(second.applied,[]);
   assert.equal(calls.filter(c=>c.sql==='BEGIN').length,2);
   assert.equal(calls.filter(c=>c.sql==='COMMIT').length,2);
@@ -75,7 +75,7 @@ test('database tutor application approval activates account and approved scopes 
   const pool={query:async(sql,params)=>{calls.push({sql,params}); return {rows:[],rowCount:1};},connect:async()=>client};
   await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer admin-secret'}},res:{},url:new URL('http://local/v1/admin/tutor-applications/app-1/decision'),send:(_r,status,payload)=>response={status,payload},body:async()=>({status:'APPROVED',reason:'Credentials reviewed and accepted.'}),adminToken:'admin-secret'});
   assert.equal(response.status,200);
-  assert.ok(calls.some(c=>c.sql.startsWith('UPDATE users SET status=$1') && c.params[0]==='ACTIVE'));
+  assert.ok(calls.some(c=>c.sql.includes("UPDATE users SET status=CASE WHEN status='ACTIVE' THEN 'ACTIVE' ELSE $1 END") && c.params[0]==='ACTIVE'));
 });
 
 test('guardian relationship can only be activated through protected administrator review', async () => {
@@ -85,4 +85,29 @@ test('guardian relationship can only be activated through protected administrato
   await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer admin-secret'}},res:{},url:new URL('http://local/v1/admin/guardian-links/link-1/verify'),send:(_r,status,payload)=>response={status,payload},body:async()=>({status:'ACTIVE'}),adminToken:'admin-secret'});
   assert.equal(response.status,200); assert.equal(response.payload.link.status,'ACTIVE');
   assert.ok(calls.some(c=>c.sql.includes('INSERT INTO audit_events') && c.params?.includes('GUARDIAN_LINK_REVIEWED')));
+});
+
+test('learner registration requires grade, curriculum and guardian contacts before database writes', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  let response;
+  await handleDatabaseRequest({pool:{connect:async()=>{throw new Error('database should not be reached');}},req:{method:'POST',headers:{}},res:{},url:new URL('http://local/v1/auth/register'),send:(_r,status,payload)=>response={status,payload},body:async()=>({email:'learner@example.org',displayName:'Learner Example',password:'A-strong-password-123',role:'LEARNER',grade:11,curriculum:'CAPS',guardians:[]}),adminToken:'admin'});
+  assert.equal(response.status,400);
+  assert.equal(response.payload.error,'INVALID_LEARNER_DETAILS');
+});
+test('tutor registration requires a curriculum, teaching scope and CV before database writes', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  let response;
+  await handleDatabaseRequest({pool:{connect:async()=>{throw new Error('database should not be reached');}},req:{method:'POST',headers:{}},res:{},url:new URL('http://local/v1/auth/register'),send:(_r,status,payload)=>response={status,payload},body:async()=>({email:'tutor@example.org',displayName:'Tutor Example',password:'A-strong-password-123',role:'TUTOR',curriculum:'CAPS',teachingScopes:[]}),adminToken:'admin'});
+  assert.equal(response.status,400);
+  assert.equal(response.payload.error,'INVALID_TEACHING_SCOPES');
+});
+
+test('approving a tutor account also approves the tutor application and selected teaching scopes', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const pool={query:async(sql,params)=>{calls.push({sql,params});if(sql.includes('UPDATE users SET status=$1'))return {rows:[{id:'tutor-1',email:'tutor@example.org',display_name:'Tutor Example',role:'TUTOR',status:'ACTIVE'}],rowCount:1};return {rows:[],rowCount:1};}};
+  await handleDatabaseRequest({pool,req:{method:'PATCH',headers:{authorization:'Bearer admin-secret'}},res:{},url:new URL('http://local/v1/admin/users/tutor-1/decision'),send:(_r,status,payload)=>response={status,payload},body:async()=>({status:'APPROVED'}),adminToken:'admin-secret'});
+  assert.equal(response.status,200);
+  assert.ok(calls.some(c=>c.sql.includes('UPDATE tutor_applications SET status=$1')&&c.params[0]==='APPROVED'));
+  assert.ok(calls.some(c=>c.sql.includes('UPDATE tutor_scope_approvals SET status=$1')&&c.params[0]==='APPROVED'));
 });
