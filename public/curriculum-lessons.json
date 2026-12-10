@@ -1,6 +1,6 @@
 {
   "version": "2026.1",
-  "description": "Original Grade 10 Term 1 starter lessons aligned to the supplied CAPS and IEB topic summaries. Shared scientific and mathematical foundations are taught once; pathway-specific assessment guidance is kept separate.",
+  "description": "Original Grade 10 Term 1 and Term 2 lessons aligned to the supplied CAPS and IEB topic summaries. Shared foundations are taught with separate pathway notes and school-sequencing caveats where required.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -1173,6 +1173,1697 @@
       "pathwayNotes": {
         "CAPS": "The supplied CAPS Grade 10 Life Sciences summary includes chromosomes, stages of mitosis, cytokinesis, growth, repair and cancer in Term 1.",
         "IEB": "The supplied IEB Grade 10 Life Sciences summary includes mitosis as part of Grade 10 Term 1. This is original formative teaching material."
+      }
+    },
+    {
+      "id": "g10-maths-functions",
+      "grade": 10,
+      "term": 2,
+      "subject": "MATHEMATICS",
+      "topicSlug": "functions",
+      "topicTitle": "Functions: variables, representations and graph features",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Explain the relationship between independent and dependent variables.",
+        "Represent a relationship using a table, graph, equation and verbal description.",
+        "Recognise linear, quadratic, hyperbolic and exponential graphs.",
+        "Identify intercepts, turning points, asymptotes and basic transformations."
+      ],
+      "prerequisites": [
+        "Substitution into algebraic expressions",
+        "Cartesian axes and plotting ordered pairs",
+        "Solving simple linear equations"
+      ],
+      "sections": [
+        {
+          "heading": "1. Functions as relationships",
+          "body": "A function assigns exactly one output to each allowed input. The input is commonly written x and the output y or f(x). A table, graph, equation or verbal rule can describe the same relationship.",
+          "keyPoints": [
+            "Each allowed input has one output.",
+            "The domain is the set of allowed inputs.",
+            "The range is the set of outputs produced."
+          ]
+        },
+        {
+          "heading": "2. Four common function families",
+          "body": "A linear function has a straight-line graph. A quadratic function has a parabola. A hyperbolic function such as y = a/x has two separate branches and an asymptote. An exponential function such as y = a·bˣ changes by a constant multiplicative factor for equal steps in x.",
+          "keyPoints": [
+            "Linear: constant rate of change.",
+            "Quadratic: parabola with a turning point.",
+            "Hyperbolic: asymptotes; x = 0 is excluded for y = a/x.",
+            "Exponential: repeated multiplication, not repeated addition."
+          ]
+        },
+        {
+          "heading": "3. Reading graph features",
+          "body": "The y-intercept is where a graph crosses the y-axis. An x-intercept is where y = 0. A quadratic turning point is its maximum or minimum. An asymptote is a line that a graph approaches. A transformation changes a graph's position, orientation or scale.",
+          "keyPoints": [
+            "Set x = 0 to find a y-intercept.",
+            "Set y = 0 to find x-intercepts.",
+            "A vertical shift changes y-values; a horizontal shift changes x-values.",
+            "A graph feature should be read with its coordinates and units where relevant."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "For y = 2x + 3, find y when x = 4.",
+          "steps": "Substitute x = 4: y = 2(4) + 3.",
+          "answer": "y = 11."
+        },
+        {
+          "question": "For y = x² − 4, find the x-intercepts.",
+          "steps": "Set y = 0: x² − 4 = 0.",
+          "answer": "(x − 2)(x + 2) = 0, so x = −2 or x = 2."
+        },
+        {
+          "question": "For y = 3ˣ, calculate y when x = 2.",
+          "steps": "Substitute x = 2.",
+          "answer": "y = 3² = 9."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Complete a table for y = 2x − 1 using x = −2, −1, 0, 1, 2.",
+          "Plot the ordered pairs and join them with a straight line.",
+          "For y = x², make a table for x = −2 to 2 and identify the turning point.",
+          "Describe one difference between y = 2ˣ and y = 2x."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "fn-q1",
+            "prompt": "Which statement best describes a function?",
+            "options": [
+              "Every input has many outputs.",
+              "Each allowed input has exactly one output.",
+              "Every output must be positive.",
+              "A function cannot be shown as a graph."
+            ]
+          },
+          {
+            "id": "fn-q2",
+            "prompt": "What is the domain of a function?",
+            "options": [
+              "The set of allowed input values.",
+              "The set of output values only.",
+              "The y-intercept.",
+              "The turning point."
+            ]
+          },
+          {
+            "id": "fn-q3",
+            "prompt": "Which graph is associated with a quadratic function?",
+            "options": [
+              "A straight line.",
+              "A hyperbola.",
+              "A parabola.",
+              "A circle in every case."
+            ]
+          },
+          {
+            "id": "fn-q4",
+            "prompt": "For y = 2x + 1, what is the y-intercept?",
+            "options": [
+              "2",
+              "1",
+              "−1",
+              "0"
+            ]
+          },
+          {
+            "id": "fn-q5",
+            "prompt": "Which feature is characteristic of y = 1/x?",
+            "options": [
+              "A finite turning point at the origin.",
+              "A horizontal line only.",
+              "A pair of asymptotes at x = 0 and y = 0.",
+              "A constant gradient."
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Mathematics Term 2 summary lists linear, quadratic, hyperbolic and exponential functions, graph features and transformations. This lesson is formative.",
+        "IEB": "The supplied IEB Grade 10 Mathematics Term 2 summary includes functions, domain and range, graph transformations, intersections and graph interpretation. This original lesson is not an IEB paper."
+      }
+    },
+    {
+      "id": "g10-maths-trigonometric-functions",
+      "grade": 10,
+      "term": 2,
+      "subject": "MATHEMATICS",
+      "topicSlug": "trigonometric-functions",
+      "topicTitle": "Trigonometric functions: sine, cosine and tangent graphs",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Interpret sine, cosine and tangent as functions of an angle.",
+        "Identify amplitude and period on sine and cosine graphs.",
+        "Describe the period and key features of the tangent graph.",
+        "Use graph features to interpret simple trigonometric relationships."
+      ],
+      "prerequisites": [
+        "Right-triangle trigonometric ratios",
+        "Coordinate axes and ordered pairs",
+        "Angles measured in degrees"
+      ],
+      "sections": [
+        {
+          "heading": "1. From ratios to functions",
+          "body": "A trigonometric function assigns a ratio value to an angle. In this course, the graphs of y = sin θ, y = cos θ and y = tan θ are studied over angle intervals measured in degrees unless stated otherwise.",
+          "keyPoints": [
+            "Sine and cosine values repeat every 360°.",
+            "Tangent values repeat every 180°.",
+            "The angle is the input and the ratio is the output."
+          ]
+        },
+        {
+          "heading": "2. Sine and cosine graphs",
+          "body": "The sine graph passes through (0°, 0), reaches 1 at 90°, returns to 0 at 180°, reaches −1 at 270° and returns to 0 at 360°. The cosine graph starts at 1, reaches 0 at 90°, −1 at 180°, 0 at 270° and 1 at 360°. Their standard amplitude is 1 and period is 360°.",
+          "keyPoints": [
+            "Amplitude is the distance from the midline to a maximum or minimum.",
+            "The period is the angle interval for one complete cycle.",
+            "For y = a sin θ, amplitude is |a|."
+          ]
+        },
+        {
+          "heading": "3. Tangent graph",
+          "body": "The tangent function is tan θ = sin θ ÷ cos θ where cos θ is not zero. It is undefined at 90° and 270° in one 0°–360° cycle. Its graph has vertical asymptotes at these angles and repeats every 180°.",
+          "keyPoints": [
+            "tan 0° = 0 and tan 45° = 1.",
+            "Tangent is undefined when cos θ = 0.",
+            "The tangent graph has no maximum or minimum over its full domain."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Read the value of sin 30°.",
+          "steps": "Use the special-angle value for 30°.",
+          "answer": "sin 30° = 1/2."
+        },
+        {
+          "question": "A sine graph is y = 2 sin θ. State its amplitude and period.",
+          "steps": "The coefficient 2 changes the vertical scale, not the horizontal cycle.",
+          "answer": "Amplitude = 2; period = 360°."
+        },
+        {
+          "question": "Why is tan 90° undefined?",
+          "steps": "tan θ = sin θ ÷ cos θ.",
+          "answer": "At 90°, cos 90° = 0, and division by zero is undefined."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Sketch y = sin θ from 0° to 360° and label its five key points.",
+          "Sketch y = cos θ over the same interval.",
+          "State the period of y = tan θ.",
+          "Explain why tan θ has vertical asymptotes at 90° and 270°."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "tf-q1",
+            "prompt": "What is the period of y = sin θ?",
+            "options": [
+              "90°",
+              "180°",
+              "360°",
+              "720°"
+            ]
+          },
+          {
+            "id": "tf-q2",
+            "prompt": "What is the amplitude of y = 3 cos θ?",
+            "options": [
+              "1",
+              "3",
+              "180°",
+              "360°"
+            ]
+          },
+          {
+            "id": "tf-q3",
+            "prompt": "What is cos 180°?",
+            "options": [
+              "1",
+              "0",
+              "−1",
+              "Undefined"
+            ]
+          },
+          {
+            "id": "tf-q4",
+            "prompt": "What is the period of tan θ?",
+            "options": [
+              "90°",
+              "180°",
+              "270°",
+              "360°"
+            ]
+          },
+          {
+            "id": "tf-q5",
+            "prompt": "At which angle is tan θ undefined in the interval 0° to 360°?",
+            "options": [
+              "45°",
+              "90°",
+              "180°",
+              "360°"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Mathematics Term 2 summary specifies sine, cosine and tangent graphs, period, amplitude, domain, range and interpretation.",
+        "IEB": "The supplied IEB Grade 10 Mathematics Term 2 summary includes trigonometric graphs and related function interpretation. This is original formative material."
+      }
+    },
+    {
+      "id": "g10-maths-euclidean-geometry",
+      "grade": 10,
+      "term": 2,
+      "subject": "MATHEMATICS",
+      "topicSlug": "euclidean-geometry",
+      "topicTitle": "Euclidean geometry: parallel lines, triangles and quadrilaterals",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Apply angle relationships formed by parallel lines and a transversal.",
+        "Use angle properties of triangles.",
+        "Identify properties of common quadrilaterals.",
+        "Construct a logical geometric argument using reasons."
+      ],
+      "prerequisites": [
+        "Angle types and angle notation",
+        "Properties of straight lines and angles",
+        "Basic algebra for unknown angles"
+      ],
+      "sections": [
+        {
+          "heading": "1. Parallel lines and a transversal",
+          "body": "When a transversal crosses parallel lines, corresponding angles are equal, alternate angles are equal and co-interior angles add to 180°. These relationships can be used to calculate unknown angles.",
+          "keyPoints": [
+            "Corresponding angles are equal.",
+            "Alternate angles are equal.",
+            "Co-interior angles are supplementary (sum to 180°)."
+          ]
+        },
+        {
+          "heading": "2. Triangle properties",
+          "body": "The interior angles of a triangle add to 180°. An exterior angle of a triangle equals the sum of the two opposite interior angles. An isosceles triangle has two equal sides and equal base angles; an equilateral triangle has three equal sides and three 60° angles.",
+          "keyPoints": [
+            "Triangle angle sum = 180°.",
+            "Exterior angle = sum of opposite interior angles.",
+            "Equal sides in an isosceles triangle face equal angles."
+          ]
+        },
+        {
+          "heading": "3. Quadrilaterals and proof",
+          "body": "The interior angles of a quadrilateral add to 360°. A parallelogram has opposite sides parallel and equal, and opposite angles equal. A rectangle has four right angles. A rhombus has four equal sides. A square has the properties of both a rectangle and a rhombus.",
+          "keyPoints": [
+            "Quadrilateral angle sum = 360°.",
+            "A square is both a rectangle and a rhombus.",
+            "A proof states the reason for each conclusion, not only the answer."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Two co-interior angles are x and 115°. Find x.",
+          "steps": "Co-interior angles on parallel lines sum to 180°.",
+          "answer": "x = 180° − 115° = 65°."
+        },
+        {
+          "question": "A triangle has angles 48° and 67°. Find the third angle.",
+          "steps": "The angles in a triangle sum to 180°.",
+          "answer": "180° − 48° − 67° = 65°."
+        },
+        {
+          "question": "A quadrilateral has angles 90°, 85°, 110° and x. Find x.",
+          "steps": "The interior angles sum to 360°.",
+          "answer": "x = 360° − 285° = 75°."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Draw two parallel lines cut by a transversal and label one set of corresponding angles.",
+          "Calculate the third angle of a triangle with angles 35° and 82°.",
+          "List three properties of a parallelogram.",
+          "Write a two-step proof showing that vertically opposite angles are equal."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "geo-q1",
+            "prompt": "Co-interior angles between parallel lines add to …",
+            "options": [
+              "90°",
+              "180°",
+              "270°",
+              "360°"
+            ]
+          },
+          {
+            "id": "geo-q2",
+            "prompt": "The interior angles of a triangle add to …",
+            "options": [
+              "90°",
+              "180°",
+              "270°",
+              "360°"
+            ]
+          },
+          {
+            "id": "geo-q3",
+            "prompt": "A triangle has angles 50° and 60°. Its third angle is …",
+            "options": [
+              "50°",
+              "60°",
+              "70°",
+              "80°"
+            ]
+          },
+          {
+            "id": "geo-q4",
+            "prompt": "Which quadrilateral has four equal sides and four right angles?",
+            "options": [
+              "Rectangle only",
+              "Rhombus only",
+              "Square",
+              "Trapezium"
+            ]
+          },
+          {
+            "id": "geo-q5",
+            "prompt": "The interior angles of a quadrilateral add to …",
+            "options": [
+              "180°",
+              "270°",
+              "360°",
+              "540°"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Mathematics Term 2 summary includes parallel lines, triangles, quadrilaterals and geometric proofs.",
+        "IEB": "The supplied IEB Grade 10 Mathematics Term 2 summary includes parallel-line angles, triangles, congruency, similarity, quadrilaterals and proof. This lesson introduces the listed foundations."
+      }
+    },
+    {
+      "id": "g10-physics-magnetism",
+      "grade": 10,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "magnetism",
+      "topicTitle": "Magnetism: poles, fields and Earth's magnetic field",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 40,
+      "objectives": [
+        "Describe the interaction between magnetic poles.",
+        "Interpret magnetic field lines around a bar magnet.",
+        "Explain why magnetic field lines do not cross.",
+        "Describe Earth's magnetic field at an introductory level."
+      ],
+      "prerequisites": [
+        "Identifying north and south poles",
+        "Drawing and interpreting simple diagrams",
+        "Difference between attraction and repulsion"
+      ],
+      "sections": [
+        {
+          "heading": "1. Magnetic poles",
+          "body": "A magnet has a north pole and a south pole. Like poles repel and unlike poles attract. Magnetic forces can act at a distance through a magnetic field.",
+          "keyPoints": [
+            "Every simple bar magnet has two poles.",
+            "Like poles repel; unlike poles attract.",
+            "Breaking a magnet produces smaller magnets, each with two poles."
+          ]
+        },
+        {
+          "heading": "2. Magnetic field lines",
+          "body": "Magnetic field lines show the direction a north-seeking test pole would move. Outside a bar magnet, field lines are drawn from north to south. Lines are closer together where the field is stronger. Field lines never cross.",
+          "keyPoints": [
+            "Outside the magnet, arrows point N to S.",
+            "Closer lines indicate a stronger field.",
+            "A compass needle aligns with the local field direction."
+          ]
+        },
+        {
+          "heading": "3. Earth's magnetic field",
+          "body": "Earth behaves approximately like a large magnet and produces a magnetic field. A compass aligns with the horizontal component of this field, allowing it to indicate a direction close to geographic north. Magnetic and geographic poles are not exactly the same.",
+          "keyPoints": [
+            "A compass needle is a small magnet.",
+            "Earth's field influences compass direction.",
+            "The magnetic poles are not fixed at the geographic poles."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A north pole is brought near another north pole. Predict the interaction.",
+          "steps": "Both poles are alike.",
+          "answer": "Like poles repel."
+        },
+        {
+          "question": "Where is the magnetic field strongest around a bar magnet diagram?",
+          "steps": "Compare the spacing of the field lines.",
+          "answer": "It is strongest where the lines are closest together, usually near the poles."
+        },
+        {
+          "question": "What does a compass needle show?",
+          "steps": "A compass needle aligns with the local magnetic field.",
+          "answer": "It indicates the direction of the local magnetic field."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Sketch a bar magnet and draw at least four field lines with arrows.",
+          "Predict what happens when a south pole approaches a north pole.",
+          "Explain why magnetic field lines cannot cross.",
+          "Use a compass to compare direction at two safe positions around a classroom magnet."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "mag-q1",
+            "prompt": "What happens when two north poles are brought together?",
+            "options": [
+              "They attract.",
+              "They repel.",
+              "They lose magnetism immediately.",
+              "They become opposite poles."
+            ]
+          },
+          {
+            "id": "mag-q2",
+            "prompt": "Outside a bar magnet, field-line arrows point …",
+            "options": [
+              "south to north",
+              "north to south",
+              "in random directions",
+              "towards the centre only"
+            ]
+          },
+          {
+            "id": "mag-q3",
+            "prompt": "What does closer spacing of field lines indicate?",
+            "options": [
+              "A weaker field",
+              "A stronger field",
+              "No magnetic field",
+              "A higher temperature"
+            ]
+          },
+          {
+            "id": "mag-q4",
+            "prompt": "Which instrument aligns with Earth's magnetic field?",
+            "options": [
+              "Ammeter",
+              "Voltmeter",
+              "Compass",
+              "Thermometer"
+            ]
+          },
+          {
+            "id": "mag-q5",
+            "prompt": "Can magnetic field lines cross?",
+            "options": [
+              "Yes, at the poles only.",
+              "Yes, when magnets touch.",
+              "No, they do not cross.",
+              "Only inside iron."
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Physical Sciences Term 2 overview includes magnetism, permanent magnets, magnetic poles, magnetic field lines and Earth's magnetic field.",
+        "IEB": "The supplied IEB Grade 10 Physical Sciences Term 2 overview includes magnetic poles, magnetic fields and Earth's magnetic field. This original lesson is formative."
+      }
+    },
+    {
+      "id": "g10-physics-electric-circuits",
+      "grade": 10,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "electric-circuits",
+      "topicTitle": "Electric circuits: current, potential difference and resistance",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Identify the function of common circuit components.",
+        "Define current, potential difference and resistance.",
+        "Apply Ohm's law to simple calculations.",
+        "Distinguish series and parallel resistor arrangements.",
+        "Explain how ammeters and voltmeters are connected."
+      ],
+      "prerequisites": [
+        "Electric charge and conductors",
+        "Reading simple circuit diagrams",
+        "Rearranging equations"
+      ],
+      "sections": [
+        {
+          "heading": "1. A complete circuit",
+          "body": "A circuit is a closed conducting path through which charge can move. A cell or battery provides energy to charges. A switch opens or closes the path, while a resistor or lamp transfers electrical energy to other forms.",
+          "keyPoints": [
+            "Current flows only in a complete conducting path.",
+            "A switch can open or close the circuit.",
+            "Circuit diagrams use standard symbols."
+          ]
+        },
+        {
+          "heading": "2. Current and potential difference",
+          "body": "Current is the rate of flow of electric charge: I = Q/t. It is measured in amperes (A). Potential difference is the energy transferred per unit charge between two points and is measured in volts (V). Resistance measures opposition to current and is measured in ohms (Ω).",
+          "keyPoints": [
+            "I = Q/t.",
+            "Potential difference: V = W/Q.",
+            "Resistance: R = V/I for an ohmic conductor at constant physical conditions."
+          ]
+        },
+        {
+          "heading": "3. Ohm's law and resistor arrangements",
+          "body": "For an ohmic conductor at constant temperature, V = IR. In a series circuit, the same current passes through each component and the supply potential difference is shared. In a parallel circuit, each branch has the same potential difference as the supply, while current divides between branches.",
+          "keyPoints": [
+            "Ohm's law: V = IR.",
+            "Series: current is the same through components.",
+            "Parallel: potential difference is the same across branches.",
+            "An ammeter is connected in series; a voltmeter is connected in parallel."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A resistor has 12 V across it and a resistance of 4 Ω. Calculate current.",
+          "steps": "Use V = IR, so I = V/R.",
+          "answer": "I = 12/4 = 3 A."
+        },
+        {
+          "question": "A current of 2 A flows for 5 s. Calculate charge transferred.",
+          "steps": "Use I = Q/t, so Q = It.",
+          "answer": "Q = 2 × 5 = 10 C."
+        },
+        {
+          "question": "How should a voltmeter be connected to measure the potential difference across a lamp?",
+          "steps": "A voltmeter measures the potential difference between two points.",
+          "answer": "Connect it in parallel across the lamp."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Draw a complete circuit containing a cell, switch, resistor and ammeter.",
+          "Calculate the current through a 6 Ω resistor connected to 12 V.",
+          "Explain one difference between series and parallel circuits.",
+          "State where an ammeter and a voltmeter are connected."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "circ-q1",
+            "prompt": "What is the SI unit of electric current?",
+            "options": [
+              "Volt",
+              "Ampere",
+              "Ohm",
+              "Coulomb per second squared"
+            ]
+          },
+          {
+            "id": "circ-q2",
+            "prompt": "A 10 Ω resistor has 20 V across it. What current flows?",
+            "options": [
+              "0.5 A",
+              "2 A",
+              "10 A",
+              "200 A"
+            ]
+          },
+          {
+            "id": "circ-q3",
+            "prompt": "An ammeter is connected …",
+            "options": [
+              "in parallel",
+              "in series",
+              "across the battery only",
+              "without completing a circuit"
+            ]
+          },
+          {
+            "id": "circ-q4",
+            "prompt": "In a parallel circuit, the potential difference across each branch is …",
+            "options": [
+              "always zero",
+              "shared equally regardless of resistance",
+              "the same as the supply",
+              "different in every branch"
+            ]
+          },
+          {
+            "id": "circ-q5",
+            "prompt": "A current of 3 A flows for 4 s. How much charge passes?",
+            "options": [
+              "0.75 C",
+              "7 C",
+              "12 C",
+              "24 C"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Physical Sciences Term 2 summary includes electric circuits, current, potential difference, electromotive force, resistance, parallel resistors and ammeter/voltmeter measurement.",
+        "IEB": "The supplied IEB Grade 10 Physical Sciences Term 2 summary includes electric circuits, current, potential difference, resistance and series/parallel circuits. This is original formative material."
+      }
+    },
+    {
+      "id": "g10-physics-vectors-motion",
+      "grade": 10,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "vectors-scalars-motion",
+      "topicTitle": "Scalars, vectors and motion in one dimension",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Distinguish scalar quantities from vector quantities.",
+        "Distinguish distance from displacement and speed from velocity.",
+        "Calculate average speed and average velocity in simple one-dimensional motion.",
+        "Interpret basic position-time and velocity-time information.",
+        "Describe acceleration as a rate of change of velocity."
+      ],
+      "prerequisites": [
+        "SI units for length and time",
+        "Positive and negative number operations",
+        "Reading simple graphs"
+      ],
+      "sections": [
+        {
+          "heading": "1. Scalars and vectors",
+          "body": "A scalar has magnitude only, such as time, mass, distance or speed. A vector has both magnitude and direction, such as displacement, velocity, acceleration and force. Direction must be included when describing a vector.",
+          "keyPoints": [
+            "Scalar: magnitude only.",
+            "Vector: magnitude and direction.",
+            "Use a consistent sign convention for one-dimensional motion."
+          ]
+        },
+        {
+          "heading": "2. Distance, displacement, speed and velocity",
+          "body": "Distance is the total path length travelled. Displacement is the change in position from start to finish and includes direction. Average speed is total distance divided by time. Average velocity is displacement divided by time.",
+          "keyPoints": [
+            "Distance is scalar; displacement is vector.",
+            "Speed is scalar; velocity is vector.",
+            "A return to the starting point gives zero displacement but non-zero distance if movement occurred."
+          ]
+        },
+        {
+          "heading": "3. Acceleration and motion graphs",
+          "body": "Average acceleration is the change in velocity divided by the time taken: a = (v − u)/t. On a position-time graph, gradient represents velocity. On a velocity-time graph, gradient represents acceleration and signed area represents displacement.",
+          "keyPoints": [
+            "Acceleration is measured in m·s⁻².",
+            "A straight position-time graph has constant velocity.",
+            "A horizontal velocity-time graph represents constant velocity."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A learner walks 30 m east, then 10 m west. Find distance and displacement.",
+          "steps": "Distance = 30 + 10 = 40 m. Take east as positive: displacement = +30 − 10.",
+          "answer": "Distance = 40 m; displacement = 20 m east."
+        },
+        {
+          "question": "A car changes velocity from 4 m·s⁻¹ to 16 m·s⁻¹ in 3 s. Calculate average acceleration.",
+          "steps": "Use a = (v − u)/t.",
+          "answer": "a = (16 − 4)/3 = 4 m·s⁻²."
+        },
+        {
+          "question": "A cyclist travels 100 m in 20 s. Calculate average speed.",
+          "steps": "Average speed = total distance ÷ time.",
+          "answer": "100/20 = 5 m·s⁻¹."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Give two examples of scalar quantities and two vector quantities.",
+          "A person walks 5 m north and then 5 m south. Calculate distance and displacement.",
+          "Calculate acceleration when velocity changes from 2 m·s⁻¹ to 14 m·s⁻¹ in 4 s.",
+          "Explain what the gradient of a position-time graph represents."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "vm-q1",
+            "prompt": "Which quantity is a vector?",
+            "options": [
+              "Mass",
+              "Time",
+              "Displacement",
+              "Distance"
+            ]
+          },
+          {
+            "id": "vm-q2",
+            "prompt": "A person walks 8 m east then 3 m west. What is the displacement?",
+            "options": [
+              "11 m east",
+              "5 m east",
+              "5 m west",
+              "11 m west"
+            ]
+          },
+          {
+            "id": "vm-q3",
+            "prompt": "A car travels 60 m in 10 s. Its average speed is …",
+            "options": [
+              "0.6 m·s⁻¹",
+              "6 m·s⁻¹",
+              "10 m·s⁻¹",
+              "600 m·s⁻¹"
+            ]
+          },
+          {
+            "id": "vm-q4",
+            "prompt": "Velocity changes from 5 m·s⁻¹ to 15 m·s⁻¹ in 2 s. Average acceleration is …",
+            "options": [
+              "5 m·s⁻²",
+              "10 m·s⁻²",
+              "20 m·s⁻²",
+              "−5 m·s⁻²"
+            ]
+          },
+          {
+            "id": "vm-q5",
+            "prompt": "The gradient of a position-time graph represents …",
+            "options": [
+              "acceleration",
+              "force",
+              "velocity",
+              "distance"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Physical Sciences overview lists vectors and scalars and motion in one dimension in Term 2. The lesson introduces the stated quantities and graph interpretation.",
+        "IEB": "The supplied IEB Grade 10 Physical Sciences term plan places vectors and motion in Grade 10, with school sequencing potentially varying. This module is aligned to the supplied Grade 10 scope and is formative."
+      }
+    },
+    {
+      "id": "g10-physics-atomic-structure",
+      "grade": 10,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "atomic-structure",
+      "topicTitle": "Atomic structure: subatomic particles, isotopes and electron arrangement",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Describe the basic structure of an atom.",
+        "State the relative charge and location of protons, neutrons and electrons.",
+        "Use atomic number and mass number to determine particle numbers in neutral atoms and ions.",
+        "Explain isotopes.",
+        "Describe electron arrangement in simple atoms."
+      ],
+      "prerequisites": [
+        "Elements and compounds",
+        "Basic whole-number subtraction",
+        "Reading a periodic table"
+      ],
+      "sections": [
+        {
+          "heading": "1. Structure of the atom",
+          "body": "An atom has a small, dense nucleus containing protons and neutrons, with electrons occupying regions around the nucleus. Protons are positive, neutrons are neutral and electrons are negative.",
+          "keyPoints": [
+            "Protons and neutrons are in the nucleus.",
+            "Electrons occupy energy levels around the nucleus.",
+            "Most of an atom's mass is concentrated in the nucleus."
+          ]
+        },
+        {
+          "heading": "2. Atomic number and mass number",
+          "body": "The atomic number Z is the number of protons. The mass number A is the total number of protons and neutrons. In a neutral atom, the number of electrons equals the number of protons. For an ion, electron number changes when electrons are gained or lost.",
+          "keyPoints": [
+            "Neutrons = A − Z.",
+            "Neutral atom: electrons = protons.",
+            "A positive ion has lost electrons; a negative ion has gained electrons."
+          ]
+        },
+        {
+          "heading": "3. Isotopes and electron arrangement",
+          "body": "Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. Electrons occupy energy levels. At this introductory level, the first 20 elements are commonly represented using shell arrangements such as 2,8,1 for sodium.",
+          "keyPoints": [
+            "Isotopes have the same atomic number but different mass numbers.",
+            "Chemical identity is determined by proton number.",
+            "For the first 20 elements, shell filling is commonly represented 2, then 8, then 8, then 2."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A neutral atom has atomic number 11 and mass number 23. Find protons, neutrons and electrons.",
+          "steps": "Protons = Z = 11. Neutrons = A − Z = 23 − 11. Neutral atoms have equal protons and electrons.",
+          "answer": "11 protons, 12 neutrons and 11 electrons."
+        },
+        {
+          "question": "A chlorine atom gains one electron. What charge does the ion have?",
+          "steps": "Gaining one negative electron adds one negative charge.",
+          "answer": "The ion has a −1 charge."
+        },
+        {
+          "question": "Write the shell arrangement for magnesium, atomic number 12.",
+          "steps": "There are 12 electrons in a neutral magnesium atom. Fill the first shell with 2 and the second with 8.",
+          "answer": "2,8,2."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "For an atom with Z = 8 and A = 16, state the number of protons, neutrons and electrons.",
+          "Explain why two isotopes are atoms of the same element.",
+          "Write the shell arrangement for an atom with 10 electrons.",
+          "State what happens to electron number when a neutral atom forms a positive ion."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "atom-q1",
+            "prompt": "Which particle has a positive charge?",
+            "options": [
+              "Electron",
+              "Neutron",
+              "Proton",
+              "Photon"
+            ]
+          },
+          {
+            "id": "atom-q2",
+            "prompt": "An atom has Z = 9 and A = 19. How many neutrons does it have?",
+            "options": [
+              "9",
+              "10",
+              "19",
+              "28"
+            ]
+          },
+          {
+            "id": "atom-q3",
+            "prompt": "What is the atomic number?",
+            "options": [
+              "Number of neutrons",
+              "Number of protons",
+              "Protons plus neutrons",
+              "Number of energy levels"
+            ]
+          },
+          {
+            "id": "atom-q4",
+            "prompt": "Isotopes of the same element have …",
+            "options": [
+              "different proton numbers",
+              "the same proton number but different neutron numbers",
+              "the same mass number always",
+              "no electrons"
+            ]
+          },
+          {
+            "id": "atom-q5",
+            "prompt": "What is the electron arrangement for a neutral atom with 12 electrons?",
+            "options": [
+              "2,8,1",
+              "2,8,2",
+              "2,6,4",
+              "2,10"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Physical Sciences Term 2 Chemistry scope includes atomic models, protons, neutrons, electrons, atomic number, mass number, isotopes and electron arrangement.",
+        "IEB": "The supplied IEB Grade 10 Physical Sciences Term 2 Chemistry scope includes atomic structure, isotopes, electron arrangement and periodic-table foundations. This lesson is original formative material."
+      }
+    },
+    {
+      "id": "g10-physics-periodic-table",
+      "grade": 10,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "periodic-table",
+      "topicTitle": "The periodic table: groups, periods and periodic properties",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 40,
+      "objectives": [
+        "Explain how elements are arranged in the periodic table.",
+        "Identify groups and periods.",
+        "Relate group position to the number of outer-shell electrons for main-group elements at an introductory level.",
+        "Distinguish metals, non-metals and metalloids.",
+        "Use an element's position to make simple predictions."
+      ],
+      "prerequisites": [
+        "Atomic number and electron arrangement",
+        "Recognising element symbols",
+        "Basic classification of materials"
+      ],
+      "sections": [
+        {
+          "heading": "1. Organisation of the periodic table",
+          "body": "Elements are arranged in order of increasing atomic number. The horizontal rows are periods and the vertical columns are groups. Elements in the same group have similar chemical properties because they have related outer-electron arrangements.",
+          "keyPoints": [
+            "Atomic number increases from left to right across a period.",
+            "Rows are called periods.",
+            "Columns are called groups."
+          ]
+        },
+        {
+          "heading": "2. Metals, non-metals and metalloids",
+          "body": "Most metals are found on the left and centre of the periodic table. Non-metals are mainly on the right. Metalloids lie near the boundary and show a mixture of metallic and non-metallic properties.",
+          "keyPoints": [
+            "Metals are generally good conductors and often form positive ions.",
+            "Non-metals are often poor electrical conductors.",
+            "Metalloids have intermediate properties."
+          ]
+        },
+        {
+          "heading": "3. Groups and outer electrons",
+          "body": "For main-group elements at this introductory level, group position helps indicate the number of outer-shell electrons. Elements in the same group often react in similar ways. Period number indicates the number of occupied electron shells in the simplified model.",
+          "keyPoints": [
+            "Group 1 elements have one outer electron.",
+            "Group 17 elements have seven outer electrons.",
+            "Group 18 elements have full outer shells in the simplified model."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "An element is in period 3 and group 1. What does this indicate in the introductory shell model?",
+          "steps": "Period indicates occupied shells; group 1 indicates one outer electron.",
+          "answer": "It has three occupied shells and one outer electron."
+        },
+        {
+          "question": "Why do elements in the same group often have similar chemical properties?",
+          "steps": "Chemical behaviour is strongly influenced by outer-shell electrons.",
+          "answer": "They have similar outer-electron arrangements."
+        },
+        {
+          "question": "Where are most non-metals found?",
+          "steps": "Use the broad layout of the periodic table.",
+          "answer": "On the right-hand side of the periodic table."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Locate sodium and chlorine on a periodic table and state each element's group and period.",
+          "Explain the difference between a group and a period.",
+          "Classify magnesium as a metal, non-metal or metalloid.",
+          "Explain why elements in the same group can have similar chemical behaviour."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "pt-q1",
+            "prompt": "The horizontal rows of the periodic table are called …",
+            "options": [
+              "groups",
+              "periods",
+              "isotopes",
+              "families of compounds"
+            ]
+          },
+          {
+            "id": "pt-q2",
+            "prompt": "The vertical columns are called …",
+            "options": [
+              "periods",
+              "groups",
+              "shells only",
+              "blocks of mass"
+            ]
+          },
+          {
+            "id": "pt-q3",
+            "prompt": "Elements are arranged in order of increasing …",
+            "options": [
+              "mass number only",
+              "atomic number",
+              "neutron number",
+              "density"
+            ]
+          },
+          {
+            "id": "pt-q4",
+            "prompt": "Most metals are found …",
+            "options": [
+              "on the left and centre",
+              "only on the far right",
+              "above the noble gases",
+              "outside the table"
+            ]
+          },
+          {
+            "id": "pt-q5",
+            "prompt": "Main-group elements in the same group often have similar properties because they have similar …",
+            "options": [
+              "numbers of neutrons",
+              "outer-electron arrangements",
+              "mass numbers",
+              "nuclear sizes"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Physical Sciences Term 2 Chemistry scope includes periodic-table structure, groups, periods and periodic properties.",
+        "IEB": "The supplied IEB Grade 10 Physical Sciences Term 2 Chemistry scope includes periodic-table structure, groups, periods and periodic properties. This original lesson is formative."
+      }
+    },
+    {
+      "id": "g10-life-plant-transport",
+      "grade": 10,
+      "term": 2,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "plant-support-transport",
+      "topicTitle": "Support and transport in plants: transpiration, xylem and phloem",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Explain water uptake by roots and movement through xylem.",
+        "Define transpiration and identify factors that affect its rate.",
+        "Describe translocation of manufactured food through phloem.",
+        "Relate plant transport tissues to their functions."
+      ],
+      "prerequisites": [
+        "Plant roots, stems and leaves",
+        "Cell structure and specialised tissues",
+        "Water as a substance"
+      ],
+      "sections": [
+        {
+          "heading": "1. Water uptake and xylem",
+          "body": "Water enters root hair cells from the soil by osmosis when the water potential is higher in the soil than in the cell. Water moves through root tissues and into xylem vessels. Xylem transports water and dissolved mineral salts mainly from roots towards leaves.",
+          "keyPoints": [
+            "Root hairs increase surface area for absorption.",
+            "Osmosis is water movement across a selectively permeable membrane.",
+            "Xylem vessels are specialised for water transport."
+          ]
+        },
+        {
+          "heading": "2. Transpiration",
+          "body": "Transpiration is the loss of water vapour from the aerial parts of a plant, mainly through stomata in leaves. Evaporation from moist mesophyll surfaces and diffusion of water vapour out through stomata contribute to the process.",
+          "keyPoints": [
+            "Stomata allow gas exchange and water vapour loss.",
+            "Guard cells regulate stomatal opening.",
+            "Transpiration contributes to the movement of water through the plant."
+          ]
+        },
+        {
+          "heading": "3. Factors and phloem transport",
+          "body": "Higher temperature, greater air movement and lower humidity generally increase transpiration when other factors remain constant. Light often increases stomatal opening. Phloem transports dissolved manufactured food, especially sucrose, from sources such as leaves to sinks such as growing or storage tissues; this movement is called translocation.",
+          "keyPoints": [
+            "Wind removes humid air near the leaf surface.",
+            "High humidity reduces the water-vapour gradient.",
+            "Phloem transports organic nutrients; xylem transports water and minerals."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A plant is placed in warm, dry, windy conditions. Predict the effect on transpiration.",
+          "steps": "Warmth increases evaporation, dry air increases the gradient and wind removes humid air.",
+          "answer": "Transpiration rate generally increases, assuming water is available."
+        },
+        {
+          "question": "Which tissue transports sucrose from a leaf to a storage organ?",
+          "steps": "Manufactured food is transported by translocation.",
+          "answer": "Phloem."
+        },
+        {
+          "question": "Why do root hair cells have long extensions?",
+          "steps": "Consider the surface area available for absorption.",
+          "answer": "They increase surface area for water and mineral uptake."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Draw a pathway showing water movement from soil through a root to a leaf.",
+          "Explain two environmental factors that can increase transpiration.",
+          "Compare the functions of xylem and phloem.",
+          "Describe the role of stomata and guard cells."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "plant-q1",
+            "prompt": "Which tissue transports water and mineral salts in plants?",
+            "options": [
+              "Phloem",
+              "Xylem",
+              "Epidermis only",
+              "Palisade mesophyll"
+            ]
+          },
+          {
+            "id": "plant-q2",
+            "prompt": "Transpiration is mainly the loss of …",
+            "options": [
+              "oxygen from roots",
+              "water vapour from aerial plant parts",
+              "sucrose from flowers",
+              "carbon dioxide from soil"
+            ]
+          },
+          {
+            "id": "plant-q3",
+            "prompt": "Which condition generally increases transpiration?",
+            "options": [
+              "High humidity",
+              "Low air movement",
+              "Warm, dry air with airflow",
+              "Complete darkness in all cases"
+            ]
+          },
+          {
+            "id": "plant-q4",
+            "prompt": "Which tissue transports manufactured food such as sucrose?",
+            "options": [
+              "Xylem",
+              "Phloem",
+              "Cork",
+              "Root cap"
+            ]
+          },
+          {
+            "id": "plant-q5",
+            "prompt": "Root hairs help absorption mainly by increasing …",
+            "options": [
+              "leaf area",
+              "surface area of the root",
+              "flower number",
+              "stem height"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 2 scope includes transpiration, factors affecting it, water uptake, xylem water movement and phloem translocation.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences Term 2 sequence includes leaf structure and function, transpiration, water and mineral uptake, xylem and phloem. This original lesson follows that scope."
+      }
+    },
+    {
+      "id": "g10-life-animal-tissues",
+      "grade": 10,
+      "term": 2,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "animal-tissues",
+      "topicTitle": "Animal tissues: epithelial, connective, muscle and nervous tissue",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Identify the four main animal tissue groups.",
+        "Describe basic structural features of each tissue group.",
+        "Relate tissue structure to its function.",
+        "Recognise examples of specialised tissues in the body."
+      ],
+      "prerequisites": [
+        "Cell structure and specialised cells",
+        "Basic organisation of living organisms",
+        "Structure-function relationships"
+      ],
+      "sections": [
+        {
+          "heading": "1. What is a tissue?",
+          "body": "A tissue is a group of similar cells, together with associated material where present, working together to perform a particular function. Different tissues combine to form organs.",
+          "keyPoints": [
+            "Cells form tissues; tissues form organs.",
+            "Structure is related to the function a tissue performs.",
+            "An organ contains more than one tissue type."
+          ]
+        },
+        {
+          "heading": "2. Epithelial and connective tissues",
+          "body": "Epithelial tissue covers body surfaces, lines cavities and forms glands. Cells are closely packed. Connective tissue supports, binds and protects; it includes bone, cartilage, blood, tendons and adipose tissue, each with different cells and extracellular material.",
+          "keyPoints": [
+            "Epithelial tissue forms coverings and linings.",
+            "Connective tissue supports, binds or transports.",
+            "Blood is classified as a connective tissue."
+          ]
+        },
+        {
+          "heading": "3. Muscle and nervous tissue",
+          "body": "Muscle tissue contracts to produce movement. Skeletal muscle is usually under voluntary control, smooth muscle acts in organs and cardiac muscle forms the heart wall. Nervous tissue contains neurons and supporting cells and transmits electrical signals for coordination.",
+          "keyPoints": [
+            "Muscle cells are specialised for contraction.",
+            "Cardiac muscle is found in the heart.",
+            "Neurons conduct impulses; supporting cells assist nervous tissue."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A tissue forms a protective lining in the intestine. Which main tissue group is it?",
+          "steps": "A lining or covering is a typical epithelial function.",
+          "answer": "Epithelial tissue."
+        },
+        {
+          "question": "Which tissue group includes bone and blood?",
+          "steps": "Both support or transport and contain cells in extracellular material.",
+          "answer": "Connective tissue."
+        },
+        {
+          "question": "Which tissue is specialised to transmit nerve impulses?",
+          "steps": "Think of communication and coordination in the body.",
+          "answer": "Nervous tissue."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Create a table comparing the four main animal tissue groups and their functions.",
+          "Give one example of connective tissue and its role.",
+          "Explain why the heart wall contains specialised muscle tissue.",
+          "Describe how the structure of epithelial tissue suits its lining function."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "tissue-q1",
+            "prompt": "Which tissue covers and lines body surfaces?",
+            "options": [
+              "Muscle",
+              "Nervous",
+              "Epithelial",
+              "Connective"
+            ]
+          },
+          {
+            "id": "tissue-q2",
+            "prompt": "Bone is classified as …",
+            "options": [
+              "epithelial tissue",
+              "connective tissue",
+              "nervous tissue",
+              "muscle tissue"
+            ]
+          },
+          {
+            "id": "tissue-q3",
+            "prompt": "Which tissue is specialised for contraction?",
+            "options": [
+              "Muscle",
+              "Epithelial",
+              "Nervous",
+              "Adipose only"
+            ]
+          },
+          {
+            "id": "tissue-q4",
+            "prompt": "Neurons are cells found in …",
+            "options": [
+              "nervous tissue",
+              "cartilage only",
+              "epithelial tissue only",
+              "xylem"
+            ]
+          },
+          {
+            "id": "tissue-q5",
+            "prompt": "Which statement best describes a tissue?",
+            "options": [
+              "A single organelle",
+              "A group of cells working together for a function",
+              "A complete organism",
+              "A collection of unrelated organs"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 2 scope includes epithelial, connective, muscle and nervous tissues and their structure-function relationships.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences Term 2 scope includes animal tissues and their structure-function relationships. This is original teaching material."
+      }
+    },
+    {
+      "id": "g10-life-animal-support",
+      "grade": 10,
+      "term": 2,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "support-systems-animals",
+      "topicTitle": "Support systems in animals: the human skeleton and movement",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Identify the axial and appendicular skeleton.",
+        "Describe major functions of the human skeleton.",
+        "Explain how bones, joints and muscles contribute to movement.",
+        "Relate basic bone structure to support and protection."
+      ],
+      "prerequisites": [
+        "Animal tissues",
+        "Basic body organisation",
+        "Directional terms such as upper, lower and limb"
+      ],
+      "sections": [
+        {
+          "heading": "1. Functions and divisions of the skeleton",
+          "body": "The human skeleton supports the body, protects internal organs, provides attachment points for muscles, helps movement and stores minerals. It is commonly divided into the axial skeleton and appendicular skeleton.",
+          "keyPoints": [
+            "Axial skeleton: skull, vertebral column and rib cage.",
+            "Appendicular skeleton: limbs and the girdles that attach them.",
+            "The skeleton supports, protects and assists movement."
+          ]
+        },
+        {
+          "heading": "2. Bone structure and joints",
+          "body": "Bone is living connective tissue. Compact bone provides strength; spongy bone contains spaces and is lighter. Bone marrow is found in bones. Joints are places where bones meet; their structure allows different ranges of movement.",
+          "keyPoints": [
+            "Bones contain living cells and a mineralised matrix.",
+            "Joints connect bones and may allow movement.",
+            "Ligaments connect bone to bone; tendons connect muscle to bone."
+          ]
+        },
+        {
+          "heading": "3. Movement",
+          "body": "Skeletal muscles pull on bones through tendons. Muscles can only pull, so many movements use antagonistic pairs: one muscle contracts while its partner relaxes. At a hinge joint, movement is mainly in one plane, as at the elbow or knee.",
+          "keyPoints": [
+            "Muscles generate pulling forces.",
+            "Antagonistic pairs produce opposite movements.",
+            "The skeleton acts as a system of levers."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Classify the skull as axial or appendicular.",
+          "steps": "The skull forms part of the central body axis.",
+          "answer": "Axial skeleton."
+        },
+        {
+          "question": "What connects a skeletal muscle to a bone?",
+          "steps": "Distinguish tendon from ligament.",
+          "answer": "A tendon."
+        },
+        {
+          "question": "When the elbow bends, what happens to the antagonistic muscle pair?",
+          "steps": "One muscle contracts while the opposing muscle relaxes.",
+          "answer": "The flexor contracts and the extensor relaxes."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "List three functions of the human skeleton.",
+          "Give two examples of bones in the axial skeleton.",
+          "Explain the difference between a tendon and a ligament.",
+          "Describe how an antagonistic pair helps bend and straighten the elbow."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "support-q1",
+            "prompt": "Which structure belongs to the axial skeleton?",
+            "options": [
+              "Femur",
+              "Skull",
+              "Humerus",
+              "Pelvic girdle"
+            ]
+          },
+          {
+            "id": "support-q2",
+            "prompt": "A tendon connects …",
+            "options": [
+              "bone to bone",
+              "muscle to bone",
+              "nerve to muscle only",
+              "cartilage to skin"
+            ]
+          },
+          {
+            "id": "support-q3",
+            "prompt": "Which is a major function of the skeleton?",
+            "options": [
+              "Producing light",
+              "Protection of internal organs",
+              "Digesting food",
+              "Making hormones only"
+            ]
+          },
+          {
+            "id": "support-q4",
+            "prompt": "A ligament connects …",
+            "options": [
+              "bone to bone",
+              "muscle to bone",
+              "muscle to skin",
+              "nerve to bone"
+            ]
+          },
+          {
+            "id": "support-q5",
+            "prompt": "In an antagonistic muscle pair, when one contracts the other generally …",
+            "options": [
+              "also contracts maximally",
+              "relaxes",
+              "turns into cartilage",
+              "stops receiving blood"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 2 scope includes the human skeleton, axial and appendicular skeleton, bone structure, support, protection and movement.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences Term 2 sequence includes the animal skeleton, joints and support systems. This lesson is an original foundation module."
+      }
+    },
+    {
+      "id": "g10-life-animal-transport",
+      "grade": 10,
+      "term": 2,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "transport-systems-animals",
+      "topicTitle": "Transport systems in animals: blood, heart and circulation",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Identify the main components of blood and describe their functions.",
+        "Trace blood flow through the heart and lungs.",
+        "Distinguish pulmonary from systemic circulation.",
+        "Compare arteries, veins and capillaries.",
+        "Explain the value of a double, closed circulatory system."
+      ],
+      "prerequisites": [
+        "Animal tissues",
+        "Basic location and function of the heart",
+        "Diffusion and transport"
+      ],
+      "sections": [
+        {
+          "heading": "1. Blood components",
+          "body": "Blood consists of plasma, red blood cells, white blood cells and platelets. Plasma transports dissolved substances. Red blood cells carry oxygen using haemoglobin. White blood cells help defend the body, while platelets assist blood clotting.",
+          "keyPoints": [
+            "Plasma transports nutrients, hormones, wastes and heat.",
+            "Red blood cells transport oxygen.",
+            "White blood cells contribute to defence.",
+            "Platelets help form clots."
+          ]
+        },
+        {
+          "heading": "2. Heart and circulation",
+          "body": "The right side of the heart pumps blood to the lungs for gas exchange. The left side pumps oxygenated blood to the rest of the body. Valves help keep blood flowing in one direction. Pulmonary circulation runs between heart and lungs; systemic circulation runs between heart and body tissues.",
+          "keyPoints": [
+            "Right ventricle → pulmonary artery → lungs.",
+            "Lungs → pulmonary veins → left atrium.",
+            "Left ventricle → aorta → body.",
+            "Venae cavae return blood to the right atrium."
+          ]
+        },
+        {
+          "heading": "3. Blood vessels and double circulation",
+          "body": "Arteries carry blood away from the heart and have thick, elastic walls. Veins carry blood towards the heart and often contain valves. Capillaries have very thin walls that allow exchange of substances. In a double circulatory system, blood passes through the heart twice during one complete circuit.",
+          "keyPoints": [
+            "Arteries carry blood away from the heart, not always oxygen-rich blood.",
+            "Veins carry blood towards the heart.",
+            "Capillaries are exchange surfaces.",
+            "Double circulation separates pulmonary and systemic circuits."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Which blood component transports most oxygen?",
+          "steps": "Oxygen binds to haemoglobin in red blood cells.",
+          "answer": "Red blood cells."
+        },
+        {
+          "question": "Trace blood leaving the right ventricle.",
+          "steps": "It travels to the lungs for gas exchange.",
+          "answer": "Right ventricle → pulmonary artery → lungs."
+        },
+        {
+          "question": "Why are capillary walls thin?",
+          "steps": "Substances must diffuse between blood and tissues.",
+          "answer": "Thin walls provide a short diffusion distance."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Attempt each task in your notebook. Show calculations or explain the biological/scientific reasoning, then compare your work with the lesson.",
+        "tasks": [
+          "Make a labelled flow diagram of blood through the heart, lungs and body.",
+          "Compare the structure and function of arteries and veins.",
+          "State the function of platelets and white blood cells.",
+          "Explain why the human circulatory system is described as double and closed."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. This is an original formative checkpoint, not a formal examination or official memo.",
+        "questions": [
+          {
+            "id": "blood-q1",
+            "prompt": "Which blood component contains haemoglobin and transports oxygen?",
+            "options": [
+              "Platelets",
+              "Red blood cells",
+              "White blood cells",
+              "Plasma proteins only"
+            ]
+          },
+          {
+            "id": "blood-q2",
+            "prompt": "Which chamber pumps blood to the lungs?",
+            "options": [
+              "Left atrium",
+              "Left ventricle",
+              "Right ventricle",
+              "Right atrium"
+            ]
+          },
+          {
+            "id": "blood-q3",
+            "prompt": "Pulmonary circulation occurs between the …",
+            "options": [
+              "heart and lungs",
+              "heart and all body tissues",
+              "kidneys and liver",
+              "brain and spinal cord"
+            ]
+          },
+          {
+            "id": "blood-q4",
+            "prompt": "Which blood vessels have very thin walls for exchange?",
+            "options": [
+              "Arteries",
+              "Veins",
+              "Capillaries",
+              "Aorta"
+            ]
+          },
+          {
+            "id": "blood-q5",
+            "prompt": "Arteries are defined as vessels that …",
+            "options": [
+              "always carry oxygenated blood",
+              "carry blood away from the heart",
+              "carry blood towards the heart",
+              "contain valves along their entire length"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS Grade 10 Life Sciences Term 2 scope includes animal support systems and transport systems, including blood, heart, cardiac cycle, pulmonary/systemic circulation and blood vessels.",
+        "IEB": "The supplied IEB Grade 10 Life Sciences term plan places the mammalian circulatory system, heart, blood vessels and blood components in Grade 10. The suggested sequence places these topics in Term 3, so this module is available as a Grade 10 extension and should be assigned according to the learner's school plan."
       }
     }
   ]
