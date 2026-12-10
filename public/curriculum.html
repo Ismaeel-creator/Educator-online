@@ -64,19 +64,19 @@ footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-
   if(!response.ok)throw new Error(data.message||data.error||'Request failed ('+response.status+').');
   return data;
  };
+ content.innerHTML='<div class="empty" role="status" aria-live="polite">Loading curriculum catalogue…</div>';
+ library.innerHTML='<div class="empty" role="status" aria-live="polite">Preparing lesson studio…</div>';
+ const loadJson=async(path,label)=>{
+  const response=await fetch(path,{cache:'default'});
+  if(!response.ok)throw new Error(label+' could not be loaded ('+response.status+').');
+  return response.json();
+ };
  const [curriculum,lessons]=await Promise.all([
-  fetch('/curriculum.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Curriculum data could not be loaded.');return r.json()}),
-  fetch('/curriculum-lessons.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Lesson content could not be loaded.');return r.json()})
+  loadJson('/curriculum.json','Curriculum catalogue'),
+  loadJson('/curriculum-lessons.json','Lesson content')
  ]);
  const labels=curriculum.subjects;
  let attempts=[],canSubmit=false;
- if(token){
-  try{const me=await api('/v1/auth/me');canSubmit=me.user?.role==='LEARNER'}catch{}
-  if(canSubmit){
-   try{attempts=(await api('/v1/learner/assessment-attempts')).items||[]}catch(error){console.warn(error)}
-   try{const profile=await api('/v1/learner/profile');if(profile.profile?.curriculum)$('curriculum').value=profile.profile.curriculum;if(profile.profile?.grade)$('grade').value=String(profile.profile.grade)}catch{}
-  }
- }
  function renderLessons(path,grade,subject){
   const matching=lessons.modules.filter(m=>m.grade===Number(grade)&&m.subject===subject&&m.curricula.includes(path));
   if(!matching.length){
@@ -119,6 +119,31 @@ footer{max-width:1180px;margin:auto;padding:0 24px 35px;color:var(--muted);font-
  }
  ['curriculum','grade','subject'].forEach(id=>$(id).addEventListener('change',render));
  render();
+ // Authentication and learner records load after the visible curriculum has rendered.
+ // These independent requests run together so neither delays the lesson studio.
+ async function loadLearnerData(){
+  if(!token)return;
+  try{
+   const me=await api('/v1/auth/me');
+   canSubmit=me.user?.role==='LEARNER';
+   if(!canSubmit)return;
+   const [history,profile]=await Promise.allSettled([
+    api('/v1/learner/assessment-attempts'),
+    api('/v1/learner/profile')
+   ]);
+   if(history.status==='fulfilled')attempts=history.value.items||[];
+   else console.warn('Assessment history could not be loaded:',history.reason);
+   if(profile.status==='fulfilled'){
+    const learner=profile.value.profile||{};
+    let changed=false;
+    if(learner.curriculum&&$('curriculum').value!==learner.curriculum){$('curriculum').value=learner.curriculum;changed=true}
+    if(learner.grade&&$('grade').value!==String(learner.grade)){$('grade').value=String(learner.grade);changed=true}
+    if(changed){render();return}
+   }else console.warn('Learner profile could not be loaded:',profile.reason);
+   renderLessons($('curriculum').value,$('grade').value,$('subject').value);
+  }catch(error){console.warn('Learner session could not be loaded:',error)}
+ }
+ void loadLearnerData();
 })().catch(error=>{document.getElementById('content').innerHTML='<div class="empty">'+String(error.message).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</div>'});
 </script>
 </body>
