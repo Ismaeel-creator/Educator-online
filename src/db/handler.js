@@ -131,15 +131,23 @@ export async function handleDatabaseRequest({ pool, req, res, url, send, body, a
     try {
       await client.query('BEGIN');
       const updated=await client.query('UPDATE tutor_profiles SET biography=COALESCE($2,biography),updated_at=now() WHERE user_id=$1 RETURNING biography,qualifications_submitted,updated_at',[authUser.id,input.biography?.trim()??null]);
-      let applicationId=null;
+      let applicationId=null,pendingScopes=0;
       if(scopes!==undefined) {
-        const application=await client.query("INSERT INTO tutor_applications(tutor_id) VALUES($1) RETURNING id",[authUser.id]);
-        applicationId=application.rows[0].id;
-        for(const scope of scopes) await client.query("INSERT INTO tutor_scope_approvals(tutor_id,application_id,curriculum,grade,subject,status) VALUES($1,$2,$3,$4,$5,'PENDING') ON CONFLICT(tutor_id,curriculum,grade,subject) DO NOTHING",[authUser.id,applicationId,scope.curriculum,Number(scope.grade),scope.subject]);
+        const existing=await client.query("SELECT curriculum,grade,subject FROM tutor_scope_approvals WHERE tutor_id=$1",[authUser.id]);
+        const known=new Set(existing.rows.map(x=>x.curriculum+':'+x.grade+':'+x.subject));
+        const newScopes=scopes.filter(scope=>!known.has(scope.curriculum+':'+Number(scope.grade)+':'+scope.subject));
+        if(newScopes.length) {
+          const application=await client.query("INSERT INTO tutor_applications(tutor_id) VALUES($1) RETURNING id",[authUser.id]);
+          applicationId=application.rows[0].id;
+          for(const scope of newScopes) {
+            const inserted=await client.query("INSERT INTO tutor_scope_approvals(tutor_id,application_id,curriculum,grade,subject,status) VALUES($1,$2,$3,$4,$5,'PENDING') ON CONFLICT(tutor_id,curriculum,grade,subject) DO NOTHING RETURNING id",[authUser.id,applicationId,scope.curriculum,Number(scope.grade),scope.subject]);
+            pendingScopes+=inserted.rowCount;
+          }
+        }
       }
-      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_PROFILE_UPDATED','TUTOR_PROFILE',authUser.id,JSON.stringify({biographyUpdated:input.biography!==undefined,teachingScopesUpdated:scopes!==undefined,teachingScopes:scopes?.length||0,applicationId})]);
+      await client.query('INSERT INTO audit_events(actor_id,action,entity_type,entity_id,details) VALUES($1,$2,$3,$4,$5)',[authUser.id,'TUTOR_PROFILE_UPDATED','TUTOR_PROFILE',authUser.id,JSON.stringify({biographyUpdated:input.biography!==undefined,teachingScopesUpdated:scopes!==undefined,teachingScopes:scopes?.length||0,pendingScopes,applicationId})]);
       await client.query('COMMIT');
-      return send(res,200,{profile:updated.rows[0],teachingScopes:scopes||undefined,applicationId});
+      return send(res,200,{profile:updated.rows[0],teachingScopes:scopes||undefined,applicationId,pendingScopes});
     } catch(error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   }
   if (path === '/v1/guardian/learners' && (req.method==='GET'||req.method==='POST')) {
