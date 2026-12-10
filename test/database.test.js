@@ -19,7 +19,7 @@ test('migration runner applies once and records migration transactionally', asyn
   const client={query:async(sql,params)=>{calls.push({sql,params}); if(sql.startsWith('SELECT name')) return {rowCount:appliedMigrations.has(params[0])?1:0,rows:[]}; if(sql.startsWith('INSERT INTO schema_migrations')) appliedMigrations.add(params[0]); return {rowCount:0,rows:[]};},release:()=>calls.push({sql:'RELEASE'})};
   const pool={connect:async()=>client};
   const first=await migrate(pool); const second=await migrate(pool);
-  assert.deepEqual(first.applied,['202612050001_initial','202612060001_booking_requests','202612070001_auth_approval_password_resets','202612070002_tutor_dashboard','202612070003_tutor_credentials_guardian_contacts']);
+  assert.deepEqual(first.applied,['202612050001_initial','202612060001_booking_requests','202612070001_auth_approval_password_resets','202612070002_tutor_dashboard','202612070003_tutor_credentials_guardian_contacts','202612100001_interactive_learning_assessments']);
   assert.deepEqual(second.applied,[]);
   assert.equal(calls.filter(c=>c.sql==='BEGIN').length,2);
   assert.equal(calls.filter(c=>c.sql==='COMMIT').length,2);
@@ -110,4 +110,44 @@ test('approving a tutor account also approves the tutor application and selected
   assert.equal(response.status,200);
   assert.ok(calls.some(c=>c.sql.includes('UPDATE tutor_applications SET status=$1')&&c.params[0]==='APPROVED'));
   assert.ok(calls.some(c=>c.sql.includes('UPDATE tutor_scope_approvals SET status=$1')&&c.params[0]==='APPROVED'));
+});
+
+test('learner checkpoint is scored on the server and saved against the learner pathway', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const pool={query:async(sql,params)=>{calls.push({sql,params});
+    if(sql.includes('SELECT u.* FROM sessions')) return {rows:[{id:'learner-1',role:'LEARNER',status:'ACTIVE'}],rowCount:1};
+    if(sql.startsWith('SELECT grade,curriculum FROM learner_profiles')) return {rows:[{grade:10,curriculum:'CAPS'}],rowCount:1};
+    if(sql.includes('INSERT INTO assessment_attempts')) return {rows:[{id:'attempt-1',curriculum:'CAPS',grade:10,subject:'MATHEMATICS',topic_slug:'number-patterns',score:5,max_score:5}],rowCount:1};
+    return {rows:[],rowCount:1};
+  }};
+  const answers={'math-q1':1,'math-q2':1,'math-q3':0,'math-q4':1,'math-q5':0};
+  await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer '+ 'x'.repeat(43)}},res:{},url:new URL('http://local/v1/learner/assessment-attempts'),send:(_r,status,payload)=>response={status,payload},body:async()=>({moduleId:'g10-maths-number-patterns',answers}),adminToken:'admin'});
+  assert.equal(response.status,201);
+  assert.equal(response.payload.attempt.score,5);
+  const insert=calls.find(c=>c.sql.includes('INSERT INTO assessment_attempts'));
+  assert.equal(insert.params[1],'CAPS');
+  assert.equal(insert.params[6],5);
+});
+test('learner checkpoint rejects incomplete or altered question sets', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  let response;
+  const pool={query:async(sql)=>sql.includes('SELECT u.* FROM sessions')?{rows:[{id:'learner-1',role:'LEARNER',status:'ACTIVE'}],rowCount:1}:{rows:[],rowCount:1}};
+  await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer '+ 'x'.repeat(43)}},res:{},url:new URL('http://local/v1/learner/assessment-attempts'),send:(_r,status,payload)=>response={status,payload},body:async()=>({moduleId:'g10-maths-number-patterns',answers:{'math-q1':1}}),adminToken:'admin'});
+  assert.equal(response.status,400);
+  assert.equal(response.payload.error,'INCOMPLETE_ASSESSMENT');
+});
+test('tutor can only view assessment progress for an actively assigned learner', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  const calls=[]; let response;
+  const pool={query:async(sql)=>{calls.push(sql);
+    if(sql.includes('SELECT u.* FROM sessions')) return {rows:[{id:'tutor-1',role:'TUTOR',status:'ACTIVE'}],rowCount:1};
+    if(sql.startsWith('SELECT 1 FROM tutor_learner_assignments')) return {rows:[{one:1}],rowCount:1};
+    if(sql.includes('FROM assessment_attempts')) return {rows:[{id:'attempt-1',score:4,max_score:5}],rowCount:1};
+    return {rows:[],rowCount:1};
+  }};
+  await handleDatabaseRequest({pool,req:{method:'GET',headers:{authorization:'Bearer '+ 'x'.repeat(43)}},res:{},url:new URL('http://local/v1/tutor/learners/learner-1/progress'),send:(_r,status,payload)=>response={status,payload},body:async()=>({}),adminToken:'admin'});
+  assert.equal(response.status,200);
+  assert.equal(response.payload.items[0].score,4);
+  assert.ok(calls.some(sql=>sql.startsWith('SELECT 1 FROM tutor_learner_assignments')));
 });

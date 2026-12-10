@@ -7,7 +7,8 @@ const migrations = [
   { name: '202612060001_booking_requests', path: 'prisma/migrations/202612060001_booking_requests/migration.sql' },
   { name: '202612070001_auth_approval_password_resets', path: 'prisma/migrations/202612070001_auth_approval_password_resets/migration.sql' },
   { name: '202612070002_tutor_dashboard', path: 'prisma/migrations/202612070002_tutor_dashboard/migration.sql' },
-  { name: '202612070003_tutor_credentials_guardian_contacts', path: 'prisma/migrations/202612070003_tutor_credentials_guardian_contacts/migration.sql' }
+  { name: '202612070003_tutor_credentials_guardian_contacts', path: 'prisma/migrations/202612070003_tutor_credentials_guardian_contacts/migration.sql' },
+  { name: '202612100001_interactive_learning_assessments', path: 'prisma/migrations/202612100001_interactive_learning_assessments/migration.sql' }
 ];
 export async function migrate(pool) {
   const client = await pool.connect();

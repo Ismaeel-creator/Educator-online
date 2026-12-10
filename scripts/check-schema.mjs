@@ -5,7 +5,7 @@ const sql = await readFile(new URL('../prisma/migrations/202612050001_initial/mi
 const bookingSql = await readFile(new URL('../prisma/migrations/202612060001_booking_requests/migration.sql', import.meta.url), 'utf8');
 const credentialsSql = await readFile(new URL('../prisma/migrations/202612070003_tutor_credentials_guardian_contacts/migration.sql', import.meta.url), 'utf8');
 const tutorSql = await readFile(new URL('../prisma/migrations/202612070002_tutor_dashboard/migration.sql', import.meta.url), 'utf8');
-for (const model of ['User','Session','LearnerProfile','GuardianProfile','GuardianLearnerLink','TutorProfile','TutorApplication','TutorScopeApproval','AuditEvent','Booking','TutorLearnerAssignment','TutoringSession','TutorSessionLearner','LearnerGuardianContact']) assert.match(schema, new RegExp(`model ${model}\\s*\\{`), `Missing Prisma model ${model}`);
+for (const model of ['User','Session','LearnerProfile','GuardianProfile','GuardianLearnerLink','TutorProfile','TutorApplication','TutorScopeApproval','AuditEvent','Booking','TutorLearnerAssignment','TutoringSession','TutorSessionLearner','LearnerGuardianContact','AssessmentAttempt']) assert.match(schema, new RegExp(`model ${model}\\s*\\{`), `Missing Prisma model ${model}`);
 for (const table of ['users','sessions','learner_profiles','guardian_profiles','guardian_learner_links','tutor_profiles','tutor_applications','tutor_scope_approvals','audit_events']) assert.match(sql, new RegExp(`CREATE TABLE ${table}\\s*\\(`), `Missing SQL table ${table}`);
 assert.match(sql, /UNIQUE\(tutor_id, curriculum, grade, subject\)/, 'Tutor approval must be unique per exact academic scope');
 assert.match(sql, /guardian_learner_not_self/, 'Guardian cannot link to self');
@@ -34,3 +34,11 @@ assert.match(credentialsSql,/ALTER TABLE learner_guardian_contacts ENABLE ROW LE
 assert.match(credentialsSql,/cv_data BYTEA/, 'Tutor CV must be stored as binary data');
 assert.ok(schema.includes('cvData Bytes?'), 'Prisma tutor profile must map CV bytes');
 console.log('Tutor CV and guardian contact checks passed.');
+
+const learningSql = await readFile(new URL('../prisma/migrations/202612100001_interactive_learning_assessments/migration.sql', import.meta.url), 'utf8');
+assert.match(learningSql, /CREATE TABLE assessment_attempts/, 'Missing learner assessment attempts table');
+assert.match(learningSql, /ALTER TABLE assessment_attempts ENABLE ROW LEVEL SECURITY/, 'Assessment attempts must have RLS enabled');
+assert.match(learningSql, /TO anon, authenticated USING \(false\)/, 'Browser roles must not access assessment attempts directly');
+assert.match(learningSql, /GRANT ALL ON assessment_attempts TO service_role/, 'Backend service role must manage assessment attempts');
+assert.match(schema, /model AssessmentAttempt\s*\{/, 'Missing Prisma assessment attempt model');
+console.log('Interactive learning and assessment schema checks passed.');

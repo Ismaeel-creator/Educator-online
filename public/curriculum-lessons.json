@@ -1,0 +1,453 @@
+{
+  "version": "2026.1",
+  "description": "Original Grade 10 Term 1 starter lessons aligned to the supplied CAPS and IEB topic summaries. Shared scientific and mathematical foundations are taught once; pathway-specific assessment guidance is kept separate.",
+  "modules": [
+    {
+      "id": "g10-maths-number-patterns",
+      "grade": 10,
+      "term": 1,
+      "subject": "MATHEMATICS",
+      "topicSlug": "number-patterns",
+      "topicTitle": "Number patterns: linear patterns and constant differences",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 35,
+      "objectives": [
+        "Identify the rule in a sequence of numbers.",
+        "Calculate first differences and decide whether a sequence is linear.",
+        "Write a general term for a linear sequence using the position n.",
+        "Use a general term to calculate a specific term."
+      ],
+      "prerequisites": [
+        "Substitution into algebraic expressions",
+        "Positive and negative integer operations",
+        "Basic algebraic simplification"
+      ],
+      "sections": [
+        {
+          "heading": "1. What is a number pattern?",
+          "body": "A number pattern is an ordered list of numbers that follows a rule. The position of a number matters: the first term is at position 1, the second term is at position 2, and so on. We use the symbol Tₙ for the term in position n.",
+          "keyPoints": [
+            "A sequence has a fixed order.",
+            "The term number n describes a position, not the value of the term.",
+            "A rule must work for every term in the sequence."
+          ]
+        },
+        {
+          "heading": "2. First differences",
+          "body": "Subtract each term from the term immediately after it. These results are called first differences. If the first differences are constant, the sequence is linear (arithmetic).",
+          "keyPoints": [
+            "For 4, 7, 10, 13, the differences are 3, 3, 3.",
+            "The common difference is d = 3.",
+            "A constant first difference is the test for a linear number pattern."
+          ]
+        },
+        {
+          "heading": "3. Finding the general term",
+          "body": "A linear sequence has the form Tₙ = a + (n − 1)d, where a is the first term and d is the common difference. It can also be written Tₙ = dn + c. Substitute the known values and simplify.",
+          "keyPoints": [
+            "a is the first term.",
+            "d is the common difference.",
+            "n is the position of the term."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the general term of 5, 9, 13, 17, …",
+          "steps": [
+            "The first term is a = 5.",
+            "The first differences are 4, so d = 4.",
+            "Tₙ = a + (n − 1)d.",
+            "Tₙ = 5 + 4(n − 1) = 4n + 1."
+          ],
+          "answer": "Tₙ = 4n + 1"
+        },
+        {
+          "question": "Find the 20th term of 5, 9, 13, 17, …",
+          "steps": [
+            "Use Tₙ = 4n + 1.",
+            "Substitute n = 20.",
+            "T₂₀ = 4(20) + 1 = 81."
+          ],
+          "answer": "The 20th term is 81."
+        }
+      ],
+      "activity": {
+        "title": "Guided practice",
+        "instructions": "Work through these before attempting the checkpoint. Write down the differences and show each substitution.",
+        "tasks": [
+          "For 2, 6, 10, 14, … calculate the first three differences.",
+          "State the common difference in 11, 8, 5, 2, …",
+          "Find the general term of 3, 8, 13, 18, …",
+          "Use your rule to calculate the 25th term of 3, 8, 13, 18, …"
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "math-q1",
+            "prompt": "What are the first differences of 6, 10, 14, 18, …?",
+            "options": [
+              "2, 2, 2",
+              "4, 4, 4",
+              "6, 6, 6",
+              "10, 14, 18"
+            ]
+          },
+          {
+            "id": "math-q2",
+            "prompt": "Which statement identifies a linear number pattern?",
+            "options": [
+              "The terms are all even.",
+              "The first differences are constant.",
+              "The terms always increase.",
+              "The second differences are constant."
+            ]
+          },
+          {
+            "id": "math-q3",
+            "prompt": "A sequence has first term 7 and common difference 3. Which is its general term?",
+            "options": [
+              "Tₙ = 3n + 4",
+              "Tₙ = 7n + 3",
+              "Tₙ = 3n + 7",
+              "Tₙ = 4n + 3"
+            ]
+          },
+          {
+            "id": "math-q4",
+            "prompt": "For Tₙ = 5n − 2, what is the 6th term?",
+            "options": [
+              "23",
+              "28",
+              "30",
+              "32"
+            ]
+          },
+          {
+            "id": "math-q5",
+            "prompt": "A linear sequence has T₁ = 12 and d = −2. What is T₅?",
+            "options": [
+              "4",
+              "6",
+              "8",
+              "20"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS summary places linear patterns and constant differences in Grade 10 Term 1. This checkpoint is a formative topic exercise, not a formal CAPS examination.",
+        "IEB": "The supplied IEB summary includes arithmetic patterns, linear patterns and general terms in Grade 10 Term 1. This checkpoint is formative and does not claim to reproduce an IEB examination paper."
+      }
+    },
+    {
+      "id": "g10-physics-wave-properties",
+      "grade": 10,
+      "term": 1,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "waves-sound-light",
+      "topicTitle": "Waves: pulses and wave properties",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 40,
+      "objectives": [
+        "Distinguish between transverse and longitudinal waves.",
+        "Define wavelength, frequency, amplitude and period.",
+        "Use the relationship v = fλ to calculate wave speed.",
+        "Explain how frequency and wavelength relate when wave speed is constant."
+      ],
+      "prerequisites": [
+        "Basic measurement and SI units",
+        "Rearranging simple equations",
+        "Reading a graph"
+      ],
+      "sections": [
+        {
+          "heading": "1. Pulses and waves",
+          "body": "A pulse is a single disturbance that travels through a medium. A wave is a continuous disturbance that transfers energy from one place to another without the overall transfer of the medium. The particles of the medium oscillate about equilibrium positions.",
+          "keyPoints": [
+            "A wave transfers energy.",
+            "The medium does not travel with the wave overall.",
+            "A pulse is one disturbance; a wave can be a repeating disturbance."
+          ]
+        },
+        {
+          "heading": "2. Transverse and longitudinal waves",
+          "body": "In a transverse wave, the particles of the medium move perpendicular to the direction in which the wave travels. In a longitudinal wave, particles move parallel to the direction of travel, producing compressions and rarefactions.",
+          "keyPoints": [
+            "Transverse: oscillation at right angles to wave travel.",
+            "Longitudinal: oscillation parallel to wave travel.",
+            "Sound in air is a longitudinal wave."
+          ]
+        },
+        {
+          "heading": "3. Measuring a wave",
+          "body": "Wavelength (λ) is the distance between two successive points in phase, such as crest to crest. Frequency (f) is the number of complete cycles passing a point each second, measured in hertz (Hz). Period (T) is the time for one complete cycle. Amplitude is the maximum displacement from equilibrium.",
+          "keyPoints": [
+            "Frequency and period are related by f = 1/T.",
+            "Wavelength is measured in metres (m).",
+            "Amplitude is measured from the equilibrium line to a crest or trough."
+          ]
+        },
+        {
+          "heading": "4. Wave speed",
+          "body": "Wave speed is the distance travelled by the wave per unit time. For a repeating wave, v = fλ. Use SI units: v in metres per second, f in hertz and λ in metres.",
+          "keyPoints": [
+            "v = fλ",
+            "If frequency increases while speed stays constant, wavelength decreases.",
+            "Check units before substituting values."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A wave has frequency 5 Hz and wavelength 2 m. Calculate its speed.",
+          "steps": [
+            "Write the relationship: v = fλ.",
+            "Substitute f = 5 Hz and λ = 2 m.",
+            "v = 5 × 2 = 10 m·s⁻¹."
+          ],
+          "answer": "The wave speed is 10 m·s⁻¹."
+        },
+        {
+          "question": "A wave completes 20 cycles in 4 seconds. Calculate its frequency and period.",
+          "steps": [
+            "f = number of cycles ÷ time = 20 ÷ 4 = 5 Hz.",
+            "T = 1 ÷ f = 1 ÷ 5 = 0.2 s."
+          ],
+          "answer": "Frequency = 5 Hz; period = 0.2 s."
+        }
+      ],
+      "activity": {
+        "title": "Wave investigation",
+        "instructions": "Use a rope or a spring if available. Keep the investigation safe and do not attach the rope to people or fragile objects.",
+        "tasks": [
+          "Create one pulse and describe the direction in which the pulse travels.",
+          "Move one end up and down repeatedly. Describe the particle motion relative to wave travel.",
+          "Sketch a transverse wave and label amplitude and wavelength.",
+          "If f = 8 Hz and λ = 0.75 m, calculate v and show the unit."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "phys-q1",
+            "prompt": "What does a wave transfer from one place to another?",
+            "options": [
+              "Matter only",
+              "Energy",
+              "The medium as a whole",
+              "Mass only"
+            ]
+          },
+          {
+            "id": "phys-q2",
+            "prompt": "In a transverse wave, particles oscillate …",
+            "options": [
+              "parallel to wave travel",
+              "perpendicular to wave travel",
+              "in circles only",
+              "without moving"
+            ]
+          },
+          {
+            "id": "phys-q3",
+            "prompt": "Which quantity is measured in hertz (Hz)?",
+            "options": [
+              "Wavelength",
+              "Amplitude",
+              "Frequency",
+              "Wave speed"
+            ]
+          },
+          {
+            "id": "phys-q4",
+            "prompt": "A wave has f = 4 Hz and λ = 3 m. What is its speed?",
+            "options": [
+              "7 m·s⁻¹",
+              "12 m·s⁻¹",
+              "1.33 m·s⁻¹",
+              "0.75 m·s⁻¹"
+            ]
+          },
+          {
+            "id": "phys-q5",
+            "prompt": "If wave speed remains constant and frequency doubles, wavelength …",
+            "options": [
+              "doubles",
+              "halves",
+              "stays the same",
+              "becomes zero"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS summary places transverse and longitudinal pulses, wave properties and wave speed in Grade 10 Term 1. This is a formative topic checkpoint.",
+        "IEB": "The supplied IEB summary includes waves, sound and light in Grade 10 Term 1. This original formative checkpoint is not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g10-life-chemistry-of-life",
+      "grade": 10,
+      "term": 1,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "chemistry-of-life",
+      "topicTitle": "Chemistry of Life: biological molecules and enzymes",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 40,
+      "objectives": [
+        "Distinguish between inorganic and organic compounds in living organisms.",
+        "Identify the main roles of carbohydrates, lipids, proteins and nucleic acids.",
+        "Explain why water is important for life.",
+        "Describe how enzymes affect the rate of biological reactions and how temperature and pH can affect enzyme activity."
+      ],
+      "prerequisites": [
+        "Atoms and molecules",
+        "Basic cell structure",
+        "Reading simple tables and graphs"
+      ],
+      "sections": [
+        {
+          "heading": "1. The chemistry of living organisms",
+          "body": "Living organisms contain inorganic substances, such as water and mineral salts, and organic compounds, which are carbon-based molecules associated with living systems. The structure of a molecule is related to its function.",
+          "keyPoints": [
+            "Water is an essential inorganic compound.",
+            "Carbohydrates, lipids, proteins and nucleic acids are major organic groups.",
+            "A balanced explanation links molecular structure to biological function."
+          ]
+        },
+        {
+          "heading": "2. Carbohydrates and lipids",
+          "body": "Carbohydrates are important energy sources. Simple sugars can be used in cellular processes, while larger carbohydrates such as starch and glycogen store energy. Lipids include fats and oils; they store energy, provide insulation and form an important part of cell membranes.",
+          "keyPoints": [
+            "Glucose is a simple sugar used in cellular respiration.",
+            "Starch is an energy-storage carbohydrate in plants.",
+            "Lipids are energy-rich and are important in membranes."
+          ]
+        },
+        {
+          "heading": "3. Proteins and nucleic acids",
+          "body": "Proteins are made from amino acids and have many roles, including structural support, transport and catalysis. Enzymes are biological catalysts, usually proteins. Nucleic acids such as DNA and RNA store and help use genetic information.",
+          "keyPoints": [
+            "Proteins are built from amino acids.",
+            "Enzymes speed up reactions without being used up in the reaction.",
+            "DNA stores hereditary information; RNA is involved in using that information."
+          ]
+        },
+        {
+          "heading": "4. Water and enzymes",
+          "body": "Water acts as a solvent, participates in chemical reactions and helps regulate temperature. Enzymes have active sites that bind specific substrates. Temperature and pH can change enzyme activity; conditions far from an enzyme's optimum can alter its shape and reduce activity.",
+          "keyPoints": [
+            "A substrate binds to an enzyme's active site.",
+            "Enzymes are specific to particular substrates or reactions.",
+            "Extreme temperature or pH can denature an enzyme."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A learner tests two samples. Sample A contains starch; Sample B contains oil. Which broad biological molecule groups do they represent?",
+          "steps": [
+            "Starch is a complex carbohydrate used for energy storage in plants.",
+            "Oil is a lipid, which stores energy and can provide insulation."
+          ],
+          "answer": "Sample A is a carbohydrate; Sample B is a lipid."
+        },
+        {
+          "question": "An enzyme works fastest at 37 °C. Its activity falls sharply at 70 °C. Explain why.",
+          "steps": [
+            "Increasing temperature initially increases particle movement and collision frequency.",
+            "At a very high temperature, the enzyme's structure can change.",
+            "The active site may no longer fit the substrate, so fewer enzyme-substrate complexes form."
+          ],
+          "answer": "The enzyme is likely denatured at the higher temperature, changing the shape of its active site."
+        }
+      ],
+      "activity": {
+        "title": "Biomolecule classification",
+        "instructions": "Classify each example and give one biological role. Use your own words.",
+        "tasks": [
+          "Glucose in a respiring cell.",
+          "Starch stored in a potato tuber.",
+          "A phospholipid in a cell membrane.",
+          "An enzyme involved in digestion.",
+          "DNA in the nucleus."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "life-q1",
+            "prompt": "Which of the following is an inorganic compound found in living organisms?",
+            "options": [
+              "Protein",
+              "Water",
+              "Starch",
+              "DNA"
+            ]
+          },
+          {
+            "id": "life-q2",
+            "prompt": "Which molecule is a major energy-storage carbohydrate in plants?",
+            "options": [
+              "Starch",
+              "DNA",
+              "Enzyme",
+              "Phospholipid"
+            ]
+          },
+          {
+            "id": "life-q3",
+            "prompt": "Proteins are built from …",
+            "options": [
+              "fatty acids only",
+              "nucleotides",
+              "amino acids",
+              "glucose molecules only"
+            ]
+          },
+          {
+            "id": "life-q4",
+            "prompt": "What is the main role of an enzyme in a biological reaction?",
+            "options": [
+              "It is used up to form the product.",
+              "It increases the reaction rate.",
+              "It permanently raises the temperature.",
+              "It changes the products into atoms."
+            ]
+          },
+          {
+            "id": "life-q5",
+            "prompt": "Why can a very high temperature reduce enzyme activity?",
+            "options": [
+              "The substrate becomes DNA.",
+              "The enzyme may denature and its active site changes shape.",
+              "The enzyme turns into water.",
+              "The reaction has no particles."
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "The supplied CAPS summary places Chemistry of Life in Grade 10 Term 1 and includes organic and inorganic compounds, carbohydrates, proteins, lipids, nucleic acids, water and enzymes. This is a formative checkpoint.",
+        "IEB": "The supplied IEB summary places Chemistry of Life in Grade 10 Term 1 and includes inorganic and organic compounds, carbohydrates, lipids, proteins and nucleic acids. This is a formative checkpoint, not an IEB examination paper."
+      }
+    }
+  ]
+}

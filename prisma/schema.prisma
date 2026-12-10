@@ -33,6 +33,7 @@ model User {
   auditEvents     AuditEvent[]  @relation("AuditActor")
   assignedByTutorLearners TutorLearnerAssignment[] @relation("AssignmentAdmin")
   markedAttendance TutorSessionLearner[] @relation("AttendanceMarker")
+  markedAssessments AssessmentAttempt[] @relation("AssessmentMarker")
   @@map("users")
 }
 
@@ -59,6 +60,7 @@ model LearnerProfile {
   guardianContacts LearnerGuardianContact[]
   tutorAssignments TutorLearnerAssignment[]
   sessionEntries TutorSessionLearner[]
+  assessmentAttempts AssessmentAttempt[]
   @@map("learner_profiles")
 }
 
@@ -170,6 +172,28 @@ model AuditEvent {
   @@map("audit_events")
 }
 
+
+model AssessmentAttempt {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  learnerId String @map("learner_id") @db.Uuid
+  curriculum Curriculum
+  grade Int @db.SmallInt
+  subject Subject
+  topicSlug String @map("topic_slug") @db.VarChar(120)
+  assessmentLevel String @default("KNOWLEDGE_CHECKPOINT") @map("assessment_level") @db.VarChar(24)
+  answers Json @default("{}") @db.JsonB
+  score Int @db.SmallInt
+  maxScore Int @map("max_score") @db.SmallInt
+  submittedAt DateTime @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  tutorFeedback String? @map("tutor_feedback") @db.VarChar(2000)
+  markedBy String? @map("marked_by") @db.Uuid
+  markedAt DateTime? @map("marked_at") @db.Timestamptz(6)
+  learner LearnerProfile @relation(fields: [learnerId], references: [userId], onDelete: Cascade)
+  marker User? @relation("AssessmentMarker", fields: [markedBy], references: [id], onDelete: SetNull)
+  @@index([learnerId, submittedAt])
+  @@index([curriculum, grade, subject, topicSlug])
+  @@map("assessment_attempts")
+}
 
 model Booking {
   id                 String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
