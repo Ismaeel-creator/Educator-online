@@ -174,3 +174,12 @@ test('published lesson modules have complete private answer keys', async () => {
   }
   assert.equal(ids.size, 8);
 });
+
+test('unknown assessment module IDs are rejected without exposing prototype properties', async () => {
+  const { handleDatabaseRequest } = await import('../src/db/handler.js');
+  let response;
+  const pool={query:async(sql)=>sql.includes('SELECT u.* FROM sessions')?{rows:[{id:'learner-1',role:'LEARNER',status:'ACTIVE'}],rowCount:1}:{rows:[],rowCount:1}};
+  await handleDatabaseRequest({pool,req:{method:'POST',headers:{authorization:'Bearer '+ 'x'.repeat(43)}},res:{},url:new URL('http://local/v1/learner/assessment-attempts'),send:(_r,status,payload)=>response={status,payload},body:async()=>({moduleId:'__proto__',answers:{}}),adminToken:'admin'});
+  assert.equal(response.status,400);
+  assert.equal(response.payload.error,'INVALID_ASSESSMENT');
+});
