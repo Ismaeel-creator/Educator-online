@@ -1,6 +1,6 @@
 {
-  "version": "2026.2",
-  "description": "Original learning modules aligned to supplied 2026 CAPS and IEB topic summaries. Includes Grade 10 Term 1–4 selected content and the first Grade 11 Term 1 modules; further Grade 11–12 lesson modules are being developed in sequence.",
+  "version": "2026.3",
+  "description": "Original lessons aligned to supplied 2026 CAPS and IEB summaries. Grade 10 Term 1–4 selected modules, Grade 11 Terms 1–2 and Grade 12 Term 1 modules are included; remaining topic modules continue in subsequent releases.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -5399,6 +5399,864 @@
               "They are not made of cells",
               "They are large cells",
               "They contain chloroplasts"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-maths-functions-trigonometry",
+      "grade": 11,
+      "term": 2,
+      "subject": "MATHEMATICS",
+      "topicSlug": "functions-trigonometry-grade11",
+      "topicTitle": "Grade 11 functions and trigonometry",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Describe transformations of quadratic, hyperbolic and exponential graphs.",
+        "Determine domain and range from a graph or rule.",
+        "Apply reduction formulae and basic trigonometric identities.",
+        "Solve prescribed trigonometric equations over a stated interval."
+      ],
+      "prerequisites": [
+        "Grade 10 function graphs",
+        "Trigonometric ratios and special angles",
+        "Algebraic manipulation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Function transformations",
+          "body": "A transformation changes the position, shape or orientation of a graph. For y = f(x) + q the graph moves vertically; y = f(x − p) moves horizontally. Multiplying f(x) changes vertical scale or reflection, while changing x inside the function affects horizontal scale or reflection.",
+          "keyPoints": [
+            "Outside the function: vertical changes.",
+            "Inside the input: horizontal changes, with the sign interpreted carefully.",
+            "State domain and range after applying a transformation."
+          ]
+        },
+        {
+          "heading": "2. Domain, range and gradient",
+          "body": "The domain is the set of allowed input values and the range is the set of output values. The average gradient between two points is the change in y divided by the change in x. A gradient at a point describes the local steepness of a curve.",
+          "keyPoints": [
+            "Average gradient = (y₂ − y₁)/(x₂ − x₁).",
+            "A horizontal line has gradient zero.",
+            "For a curve, average gradient depends on the chosen interval."
+          ]
+        },
+        {
+          "heading": "3. Trigonometric identities and equations",
+          "body": "Reduction formulae relate trigonometric ratios of related angles. Identities are statements true for all values where both sides are defined. When solving an equation, use the given interval and check all solutions.",
+          "keyPoints": [
+            "sin(180° − θ) = sin θ.",
+            "cos(180° − θ) = −cos θ.",
+            "Do not divide by a trigonometric expression without considering whether it could be zero."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Describe the transformation from y = x² to y = (x − 3)² + 2.",
+          "steps": [
+            "The input is x − 3, so the graph shifts 3 units right.",
+            "The +2 is outside the square, so the graph shifts 2 units up.",
+            "The turning point moves from (0,0) to (3,2)."
+          ],
+          "answer": "The parabola shifts 3 units right and 2 units up."
+        },
+        {
+          "question": "Solve sin θ = 1/2 for 0° ≤ θ ≤ 360°.",
+          "steps": [
+            "The reference angle is 30° because sin 30° = 1/2.",
+            "Sine is positive in quadrants I and II.",
+            "The solutions are 30° and 150°."
+          ],
+          "answer": "θ = 30° or 150°."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show each step of your reasoning. Use the correct scientific or mathematical terms and units.",
+        "tasks": [
+          "Sketch y = (x + 2)² − 1 and state its turning point.",
+          "Calculate the average gradient between (2,5) and (6,13).",
+          "Solve cos θ = −1/2 for 0° ≤ θ ≤ 360°.",
+          "Explain the difference between domain and range."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-functions-trigonometry-q1",
+            "prompt": "The graph y = f(x) + 4 is shifted…",
+            "options": [
+              "4 units left",
+              "4 units right",
+              "4 units up",
+              "4 units down"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-trigonometry-q2",
+            "prompt": "What is the turning point of y = (x − 2)² + 5?",
+            "options": [
+              "(−2,5)",
+              "(2,5)",
+              "(2,−5)",
+              "(−2,−5)"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-trigonometry-q3",
+            "prompt": "What is the average gradient between (1,2) and (3,8)?",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "6"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-trigonometry-q4",
+            "prompt": "In which quadrants is sine positive?",
+            "options": [
+              "I and II",
+              "II and III",
+              "III and IV",
+              "I and IV"
+            ]
+          },
+          {
+            "id": "g11-maths-functions-trigonometry-q5",
+            "prompt": "Solve sin θ = 0 for 0° ≤ θ ≤ 360°.",
+            "options": [
+              "0° only",
+              "180° only",
+              "0°, 180° and 360°",
+              "90° and 270°"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-physics-forces-optics-stoichiometry",
+      "grade": 11,
+      "term": 2,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "newtons-optics-stoichiometry-grade11",
+      "topicTitle": "Grade 11 forces, optics and quantitative chemistry",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Apply Newton's laws to objects on horizontal and inclined surfaces.",
+        "Use Snell's law to analyse refraction at a boundary.",
+        "Explain total internal reflection and its conditions.",
+        "Use balanced equations and mole ratios in introductory stoichiometric calculations."
+      ],
+      "prerequisites": [
+        "Grade 11 vectors and Newton's laws",
+        "Wave behaviour and basic light concepts",
+        "Chemical formulae and balancing equations"
+      ],
+      "sections": [
+        {
+          "heading": "1. Applying Newton's laws",
+          "body": "Forces such as weight, normal force, friction, tension and applied force act on objects. Resolve forces into suitable directions and apply ΣF = ma to each axis. A free-body diagram helps identify the forces before calculation.",
+          "keyPoints": [
+            "Weight acts vertically downwards: Fg = mg.",
+            "Normal force acts perpendicular to a contact surface.",
+            "Friction opposes relative motion or its tendency."
+          ]
+        },
+        {
+          "heading": "2. Refraction and total internal reflection",
+          "body": "Refraction occurs when light changes speed as it enters a different medium, causing its direction to change unless it enters along the normal. Snell's law relates the angles and refractive indices.",
+          "keyPoints": [
+            "n₁ sin θ₁ = n₂ sin θ₂.",
+            "Angles are measured from the normal, not from the surface.",
+            "Total internal reflection requires light to travel from higher to lower refractive index and the incidence angle to exceed the critical angle."
+          ]
+        },
+        {
+          "heading": "3. Mole ratios and stoichiometry",
+          "body": "A balanced chemical equation gives the relative amounts of reactants and products in moles. Convert a known mass to moles, use the coefficient ratio, then convert to the required quantity if needed.",
+          "keyPoints": [
+            "Balance the equation before using mole ratios.",
+            "n = m/M.",
+            "Use coefficients as mole ratios, not as mass ratios."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 5 kg trolley has a net horizontal force of 15 N. Find its acceleration.",
+          "steps": [
+            "Use ΣF = ma.",
+            "Rearrange a = ΣF/m.",
+            "a = 15/5 = 3 m·s⁻²."
+          ],
+          "answer": "The acceleration is 3 m·s⁻²."
+        },
+        {
+          "question": "For 2H₂ + O₂ → 2H₂O, how many moles of water form from 4 mol H₂ when oxygen is in excess?",
+          "steps": [
+            "The balanced equation gives a 2:2 ratio between H₂ and H₂O.",
+            "The ratio simplifies to 1:1.",
+            "Therefore 4 mol H₂ forms 4 mol H₂O."
+          ],
+          "answer": "4 mol H₂O forms."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show each step of your reasoning. Use the correct scientific or mathematical terms and units.",
+        "tasks": [
+          "Draw a free-body diagram for a box being pulled across a rough horizontal floor.",
+          "Light travels from glass into air. State the direction in which it bends relative to the normal.",
+          "Balance: Mg + O₂ → MgO.",
+          "Use 2Mg + O₂ → 2MgO to identify the mole ratio of Mg to MgO."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-forces-optics-stoichiometry-q1",
+            "prompt": "Newton's second law relates net force to…",
+            "options": [
+              "mass × acceleration",
+              "mass ÷ acceleration",
+              "velocity × time",
+              "weight ÷ distance"
+            ]
+          },
+          {
+            "id": "g11-physics-forces-optics-stoichiometry-q2",
+            "prompt": "In Snell's law, angles are measured from the…",
+            "options": [
+              "surface",
+              "normal",
+              "incident ray",
+              "boundary line"
+            ]
+          },
+          {
+            "id": "g11-physics-forces-optics-stoichiometry-q3",
+            "prompt": "Total internal reflection can occur when light travels…",
+            "options": [
+              "air to glass at any angle",
+              "glass to air above the critical angle",
+              "from vacuum to air only",
+              "along the normal"
+            ]
+          },
+          {
+            "id": "g11-physics-forces-optics-stoichiometry-q4",
+            "prompt": "In a balanced equation, coefficients represent…",
+            "options": [
+              "mass ratios",
+              "mole ratios",
+              "density ratios",
+              "volume only"
+            ]
+          },
+          {
+            "id": "g11-physics-forces-optics-stoichiometry-q5",
+            "prompt": "For N₂ + 3H₂ → 2NH₃, how many moles of NH₃ form from 3 mol H₂ with excess N₂?",
+            "options": [
+              "1 mol",
+              "2 mol",
+              "3 mol",
+              "6 mol"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-life-energy-nutrition",
+      "grade": 11,
+      "term": 2,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "photosynthesis-respiration-animal-nutrition",
+      "topicTitle": "Photosynthesis, cellular respiration and animal nutrition",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 45,
+      "objectives": [
+        "Describe the role of chloroplasts in photosynthesis.",
+        "Explain how light intensity, carbon dioxide and temperature affect photosynthesis.",
+        "Compare aerobic and anaerobic respiration.",
+        "Describe digestion, absorption and assimilation in humans."
+      ],
+      "prerequisites": [
+        "Grade 10 cell structure and organelles",
+        "Enzymes and biological molecules",
+        "Basic understanding of energy transfer"
+      ],
+      "sections": [
+        {
+          "heading": "1. Photosynthesis",
+          "body": "Photosynthesis is the process by which plants and some other organisms use light energy to make organic molecules from carbon dioxide and water. In plants, it occurs in chloroplasts containing chlorophyll.",
+          "keyPoints": [
+            "Word equation: carbon dioxide + water → glucose + oxygen (light and chlorophyll).",
+            "Light energy is converted into chemical energy stored in organic molecules.",
+            "The rate may be affected by light intensity, carbon dioxide concentration and temperature."
+          ]
+        },
+        {
+          "heading": "2. Cellular respiration",
+          "body": "Cellular respiration releases energy from organic molecules for cell activities. Aerobic respiration uses oxygen and releases more energy per glucose molecule than anaerobic pathways.",
+          "keyPoints": [
+            "Aerobic respiration: glucose + oxygen → carbon dioxide + water + energy.",
+            "Anaerobic pathways occur without oxygen and release less energy.",
+            "ATP is an immediate energy carrier used by cells."
+          ]
+        },
+        {
+          "heading": "3. Human nutrition and digestion",
+          "body": "Digestion breaks large insoluble food molecules into smaller soluble molecules that can be absorbed. Mechanical digestion increases surface area; chemical digestion uses enzymes to break chemical bonds.",
+          "keyPoints": [
+            "The small intestine is the main site of nutrient absorption.",
+            "Villi and microvilli increase the surface area for absorption.",
+            "Assimilation is the use of absorbed nutrients by body cells."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why the rate of photosynthesis may stop increasing when light intensity is raised further.",
+          "steps": [
+            "Light may initially be the limiting factor.",
+            "At higher light intensity, another factor such as carbon dioxide or temperature may limit the rate.",
+            "The rate therefore levels off until the limiting factor changes."
+          ],
+          "answer": "A different limiting factor prevents a further increase in the rate."
+        },
+        {
+          "question": "Distinguish digestion from absorption.",
+          "steps": [
+            "Digestion breaks large food molecules into smaller soluble molecules.",
+            "Absorption is the movement of digested nutrients through the gut wall into blood or lymph."
+          ],
+          "answer": "Digestion breaks down food; absorption moves the products into transport systems."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show each step of your reasoning. Use the correct scientific or mathematical terms and units.",
+        "tasks": [
+          "Write the word equation for photosynthesis.",
+          "Name two variables that should be controlled when investigating light intensity and photosynthesis.",
+          "Explain why aerobic respiration releases more energy than anaerobic respiration.",
+          "Describe two adaptations of villi for absorption."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-energy-nutrition-q1",
+            "prompt": "Where does photosynthesis occur in plant cells?",
+            "options": [
+              "Mitochondria",
+              "Chloroplasts",
+              "Ribosomes",
+              "Nucleus"
+            ]
+          },
+          {
+            "id": "g11-life-energy-nutrition-q2",
+            "prompt": "Which is a raw material for photosynthesis?",
+            "options": [
+              "Oxygen",
+              "Carbon dioxide",
+              "Protein",
+              "Urea"
+            ]
+          },
+          {
+            "id": "g11-life-energy-nutrition-q3",
+            "prompt": "Which process releases energy from glucose in cells?",
+            "options": [
+              "Osmosis",
+              "Respiration",
+              "Transpiration",
+              "Diffusion"
+            ]
+          },
+          {
+            "id": "g11-life-energy-nutrition-q4",
+            "prompt": "Where does most nutrient absorption occur?",
+            "options": [
+              "Stomach",
+              "Oesophagus",
+              "Small intestine",
+              "Large intestine"
+            ]
+          },
+          {
+            "id": "g11-life-energy-nutrition-q5",
+            "prompt": "What is assimilation?",
+            "options": [
+              "Breaking food into pieces",
+              "Using absorbed nutrients in cells",
+              "Moving air into lungs",
+              "Removing undigested food"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g12-maths-sequences-functions-finance",
+      "grade": 12,
+      "term": 1,
+      "subject": "MATHEMATICS",
+      "topicSlug": "sequences-functions-finance-grade12",
+      "topicTitle": "Grade 12 sequences, functions and financial mathematics",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Distinguish arithmetic and geometric sequences and calculate general terms.",
+        "Calculate finite series sums and identify when an infinite geometric series converges.",
+        "Interpret inverse functions and restricted domains.",
+        "Apply compound interest and present/future value relationships in financial contexts."
+      ],
+      "prerequisites": [
+        "Grade 11 number patterns",
+        "Function notation and graph transformations",
+        "Percentages, exponents and interest calculations"
+      ],
+      "sections": [
+        {
+          "heading": "1. Arithmetic and geometric sequences",
+          "body": "An arithmetic sequence has a constant difference between consecutive terms. A geometric sequence has a constant ratio between consecutive terms. The general term allows a term at any position to be calculated.",
+          "keyPoints": [
+            "Arithmetic: Tₙ = a + (n−1)d.",
+            "Geometric: Tₙ = arⁿ⁻¹.",
+            "Identify whether the difference or ratio is constant before selecting a formula."
+          ]
+        },
+        {
+          "heading": "2. Series and sigma notation",
+          "body": "A series is the sum of terms in a sequence. Sigma notation provides a compact way to represent a sum. For a geometric series with |r| < 1, the infinite sum approaches a finite value.",
+          "keyPoints": [
+            "Arithmetic finite sum: Sₙ = n/2[2a + (n−1)d].",
+            "Geometric finite sum: Sₙ = a(1−rⁿ)/(1−r), r ≠ 1.",
+            "Geometric infinite sum: S∞ = a/(1−r), only when |r| < 1."
+          ]
+        },
+        {
+          "heading": "3. Functions, inverses and finance",
+          "body": "An inverse function reverses the input-output relationship. A function must be one-to-one on its domain to have an inverse function. Financial models use repeated percentage change and time periods to compare values.",
+          "keyPoints": [
+            "Find an inverse by writing y = f(x), swapping x and y, then solving for y.",
+            "Restrict a domain when needed to make a function one-to-one.",
+            "Compound growth: A = P(1+i)ⁿ when interest is compounded once per period."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the 10th term of the geometric sequence 3, 6, 12, …",
+          "steps": [
+            "The first term is a = 3 and common ratio r = 2.",
+            "Use Tₙ = arⁿ⁻¹.",
+            "T₁₀ = 3 × 2⁹ = 1536."
+          ],
+          "answer": "The 10th term is 1536."
+        },
+        {
+          "question": "An amount of R2 000 is invested at 5% compound interest per year for 2 years. Find the final amount.",
+          "steps": [
+            "Use A = P(1+i)ⁿ.",
+            "Substitute P = 2000, i = 0.05 and n = 2.",
+            "A = 2000(1.05)² = 2205."
+          ],
+          "answer": "The final amount is R2 205."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show each step of your reasoning. Use the correct scientific or mathematical terms and units.",
+        "tasks": [
+          "Find the general term of 7, 11, 15, 19, …",
+          "Calculate the sum of the first 8 terms of 2, 6, 18, …",
+          "Explain why an infinite geometric series with r = 1.2 does not have a finite sum.",
+          "Find the inverse of f(x) = 2x + 5."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-maths-sequences-functions-finance-q1",
+            "prompt": "What is the common difference of 4, 9, 14, 19, …?",
+            "options": [
+              "4",
+              "5",
+              "9",
+              "14"
+            ]
+          },
+          {
+            "id": "g12-maths-sequences-functions-finance-q2",
+            "prompt": "What is the common ratio of 2, 6, 18, 54, …?",
+            "options": [
+              "2",
+              "3",
+              "6",
+              "12"
+            ]
+          },
+          {
+            "id": "g12-maths-sequences-functions-finance-q3",
+            "prompt": "When does an infinite geometric series converge?",
+            "options": [
+              "r > 1",
+              "r = 1",
+              "|r| < 1",
+              "r < −1"
+            ]
+          },
+          {
+            "id": "g12-maths-sequences-functions-finance-q4",
+            "prompt": "What is the inverse of f(x) = 3x − 6?",
+            "options": [
+              "(x−6)/3",
+              "(x+6)/3",
+              "3x+6",
+              "x/3−6"
+            ]
+          },
+          {
+            "id": "g12-maths-sequences-functions-finance-q5",
+            "prompt": "Which formula models compound growth once per period?",
+            "options": [
+              "A=P(1+i)ⁿ",
+              "A=P−in",
+              "A=P(1−i)n",
+              "A=P+iⁿ"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g12-physics-momentum-organic",
+      "grade": 12,
+      "term": 1,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "momentum-work-energy-organic-chemistry",
+      "topicTitle": "Grade 12 momentum, energy and organic chemistry",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Calculate momentum and impulse in one dimension.",
+        "Apply conservation of momentum to simple collision situations.",
+        "Use work-energy relationships and calculate power.",
+        "Identify common organic functional groups and distinguish addition, substitution and elimination reactions."
+      ],
+      "prerequisites": [
+        "Grade 11 Newton's laws and motion",
+        "Kinetic and potential energy",
+        "Grade 10 chemical bonding and formulae"
+      ],
+      "sections": [
+        {
+          "heading": "1. Momentum and impulse",
+          "body": "Momentum is the product of mass and velocity. It is a vector quantity. Impulse is the change in momentum and is equal to the net force multiplied by the time interval when the force is constant.",
+          "keyPoints": [
+            "p = mv.",
+            "Impulse = FΔt = Δp.",
+            "Choose a positive direction and keep signs consistent."
+          ]
+        },
+        {
+          "heading": "2. Conservation of momentum",
+          "body": "For an isolated system, total momentum before an interaction equals total momentum after it. This principle applies to collisions and explosions when the net external impulse is negligible.",
+          "keyPoints": [
+            "m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ in one dimension.",
+            "Momentum is conserved for the system, not necessarily for each object.",
+            "In an inelastic collision, kinetic energy is not conserved as kinetic energy."
+          ]
+        },
+        {
+          "heading": "3. Work, energy and organic chemistry",
+          "body": "Work is done when a force causes displacement in its direction. The work-energy theorem links net work to change in kinetic energy. Organic chemistry studies carbon compounds and their characteristic functional groups and reactions.",
+          "keyPoints": [
+            "W = FΔx cos θ.",
+            "Kinetic energy: Ek = ½mv².",
+            "Alkanes are saturated hydrocarbons; alkenes contain a carbon-carbon double bond.",
+            "Addition reactions commonly occur at a carbon-carbon double bond."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 0.2 kg ball moves at 10 m·s⁻¹. Calculate its momentum.",
+          "steps": [
+            "Use p = mv.",
+            "Substitute p = 0.2 × 10.",
+            "Include the direction of motion if one is specified."
+          ],
+          "answer": "p = 2 kg·m·s⁻¹ in the direction of motion."
+        },
+        {
+          "question": "A 2 kg trolley moving at 4 m·s⁻¹ collides and sticks to a stationary 2 kg trolley. Find their common velocity.",
+          "steps": [
+            "Initial momentum = (2 × 4) + (2 × 0) = 8 kg·m·s⁻¹.",
+            "Combined mass after collision = 4 kg.",
+            "Use conservation: 8 = 4v, so v = 2 m·s⁻¹."
+          ],
+          "answer": "The combined trolleys move at 2 m·s⁻¹ in the original direction."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show each step of your reasoning. Use the correct scientific or mathematical terms and units.",
+        "tasks": [
+          "Calculate the momentum of a 1 200 kg car travelling at 15 m·s⁻¹.",
+          "Explain why impulse is equal to change in momentum.",
+          "Calculate the work done by a 20 N force acting through 3 m in the same direction.",
+          "Identify the functional group in an alcohol and in a carboxylic acid."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-physics-momentum-organic-q1",
+            "prompt": "Momentum is calculated using…",
+            "options": [
+              "p=mv",
+              "p=m/v",
+              "p=F/m",
+              "p=ma"
+            ]
+          },
+          {
+            "id": "g12-physics-momentum-organic-q2",
+            "prompt": "The SI unit of momentum is…",
+            "options": [
+              "kg·m·s⁻²",
+              "kg·m·s⁻¹",
+              "N·m⁻¹",
+              "J·s"
+            ]
+          },
+          {
+            "id": "g12-physics-momentum-organic-q3",
+            "prompt": "In an isolated system, total momentum…",
+            "options": [
+              "always increases",
+              "is conserved",
+              "always becomes zero",
+              "is converted entirely to heat"
+            ]
+          },
+          {
+            "id": "g12-physics-momentum-organic-q4",
+            "prompt": "The work-energy theorem states that net work equals the change in…",
+            "options": [
+              "mass",
+              "momentum",
+              "kinetic energy",
+              "power"
+            ]
+          },
+          {
+            "id": "g12-physics-momentum-organic-q5",
+            "prompt": "Which functional group identifies an alcohol?",
+            "options": [
+              "–COOH",
+              "–OH",
+              "–CHO",
+              "–CO–"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS topic sequence for this grade and term. This original checkpoint is formative practice, not a formal DBE assessment.",
+        "IEB": "The supplied IEB 2026 summary uses the CAPS curriculum foundation with IEB-specific assessment expectations. This is original formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g12-life-dna-meiosis-genetics",
+      "grade": 12,
+      "term": 1,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "dna-meiosis-reproduction-genetics",
+      "topicTitle": "Grade 12 DNA, meiosis and inheritance",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Describe the structure of DNA and explain complementary base pairing.",
+        "Outline DNA replication and the roles of RNA in protein synthesis.",
+        "Compare meiosis with mitosis and explain how meiosis creates variation.",
+        "Use genetic terminology to interpret simple monohybrid crosses."
+      ],
+      "prerequisites": [
+        "Grade 10 mitosis and chromosomes",
+        "Cell structure and biological molecules",
+        "Basic probability and ratios"
+      ],
+      "sections": [
+        {
+          "heading": "1. DNA and replication",
+          "body": "DNA is a double-stranded molecule made of nucleotides. Each nucleotide contains a sugar, phosphate and nitrogenous base. Complementary base pairing allows DNA information to be copied during replication.",
+          "keyPoints": [
+            "Adenine pairs with thymine; cytosine pairs with guanine.",
+            "The two DNA strands are complementary and antiparallel.",
+            "Replication produces two DNA molecules, each with one original strand and one newly synthesised strand."
+          ]
+        },
+        {
+          "heading": "2. RNA and protein synthesis",
+          "body": "RNA is involved in transferring and translating genetic information. During transcription, a complementary RNA copy is made from a DNA template. During translation, ribosomes read messenger RNA codons and assemble amino acids into a polypeptide.",
+          "keyPoints": [
+            "mRNA carries a codon sequence.",
+            "tRNA brings specific amino acids to the ribosome.",
+            "The order of bases influences the order of amino acids in a protein."
+          ]
+        },
+        {
+          "heading": "3. Meiosis and inheritance",
+          "body": "Meiosis reduces chromosome number to form haploid cells. Crossing-over and independent assortment contribute to genetic variation. Inheritance questions use alleles, genotypes and phenotypes to predict possible outcomes.",
+          "keyPoints": [
+            "Meiosis involves two nuclear divisions after one DNA replication.",
+            "Homologous chromosomes pair and may exchange segments during crossing-over.",
+            "A dominant allele can be expressed in a heterozygote; a recessive phenotype generally requires two recessive alleles."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A DNA template strand contains the sequence TAC. Write the complementary mRNA codon.",
+          "steps": [
+            "Use RNA base pairing: DNA T pairs with RNA A.",
+            "DNA A pairs with RNA U.",
+            "DNA C pairs with RNA G."
+          ],
+          "answer": "The complementary mRNA codon is AUG."
+        },
+        {
+          "question": "Two heterozygous tall pea plants (Tt × Tt) are crossed. What proportion of offspring are expected to be short (tt)?",
+          "steps": [
+            "Each parent can contribute T or t.",
+            "The possible genotypes are TT, Tt, Tt and tt.",
+            "One of four outcomes is tt."
+          ],
+          "answer": "The expected proportion is 1/4 or 25%."
+        }
+      ],
+      "activity": {
+        "title": "Try it yourself",
+        "instructions": "Show each step of your reasoning. Use the correct scientific or mathematical terms and units.",
+        "tasks": [
+          "Draw and label a nucleotide, including its three components.",
+          "Explain why complementary base pairing is important during DNA replication.",
+          "Give two differences between mitosis and meiosis.",
+          "Complete a genetic cross for two heterozygous parents and state genotype and phenotype ratios."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is saved to your learner record.",
+        "questions": [
+          {
+            "id": "g12-life-dna-meiosis-genetics-q1",
+            "prompt": "Which base pairs with adenine in DNA?",
+            "options": [
+              "Uracil",
+              "Thymine",
+              "Cytosine",
+              "Guanine"
+            ]
+          },
+          {
+            "id": "g12-life-dna-meiosis-genetics-q2",
+            "prompt": "Which RNA carries the codon message from DNA to a ribosome?",
+            "options": [
+              "tRNA",
+              "rRNA",
+              "mRNA",
+              "DNA"
+            ]
+          },
+          {
+            "id": "g12-life-dna-meiosis-genetics-q3",
+            "prompt": "How many divisions occur in meiosis?",
+            "options": [
+              "One",
+              "Two",
+              "Three",
+              "Four"
+            ]
+          },
+          {
+            "id": "g12-life-dna-meiosis-genetics-q4",
+            "prompt": "Crossing-over occurs between…",
+            "options": [
+              "sister chromatids of one chromosome only",
+              "non-sister chromatids of homologous chromosomes",
+              "unrelated cells",
+              "ribosomes"
+            ]
+          },
+          {
+            "id": "g12-life-dna-meiosis-genetics-q5",
+            "prompt": "In Tt × Tt, what is the probability of tt?",
+            "options": [
+              "0%",
+              "25%",
+              "50%",
+              "75%"
             ]
           }
         ]

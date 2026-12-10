@@ -455,4 +455,76 @@ export const assessmentKeys = {
       "g11-life-biodiversity-classification-q5": 1
     }
   }
+  "g11-maths-functions-trigonometry": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "functions-trigonometry-grade11",
+    "answers": {
+      "g11-maths-functions-trigonometry-q1": 2,
+      "g11-maths-functions-trigonometry-q2": 1,
+      "g11-maths-functions-trigonometry-q3": 1,
+      "g11-maths-functions-trigonometry-q4": 0,
+      "g11-maths-functions-trigonometry-q5": 2
+    }
+  },
+  "g11-physics-forces-optics-stoichiometry": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "newtons-optics-stoichiometry-grade11",
+    "answers": {
+      "g11-physics-forces-optics-stoichiometry-q1": 0,
+      "g11-physics-forces-optics-stoichiometry-q2": 1,
+      "g11-physics-forces-optics-stoichiometry-q3": 1,
+      "g11-physics-forces-optics-stoichiometry-q4": 1,
+      "g11-physics-forces-optics-stoichiometry-q5": 1
+    }
+  },
+  "g11-life-energy-nutrition": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "photosynthesis-respiration-animal-nutrition",
+    "answers": {
+      "g11-life-energy-nutrition-q1": 1,
+      "g11-life-energy-nutrition-q2": 1,
+      "g11-life-energy-nutrition-q3": 1,
+      "g11-life-energy-nutrition-q4": 2,
+      "g11-life-energy-nutrition-q5": 1
+    }
+  },
+  "g12-maths-sequences-functions-finance": {
+    "grade": 12,
+    "subject": "MATHEMATICS",
+    "topicSlug": "sequences-functions-finance-grade12",
+    "answers": {
+      "g12-maths-sequences-functions-finance-q1": 1,
+      "g12-maths-sequences-functions-finance-q2": 1,
+      "g12-maths-sequences-functions-finance-q3": 2,
+      "g12-maths-sequences-functions-finance-q4": 1,
+      "g12-maths-sequences-functions-finance-q5": 0
+    }
+  },
+  "g12-physics-momentum-organic": {
+    "grade": 12,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "momentum-work-energy-organic-chemistry",
+    "answers": {
+      "g12-physics-momentum-organic-q1": 0,
+      "g12-physics-momentum-organic-q2": 1,
+      "g12-physics-momentum-organic-q3": 1,
+      "g12-physics-momentum-organic-q4": 2,
+      "g12-physics-momentum-organic-q5": 1
+    }
+  },
+  "g12-life-dna-meiosis-genetics": {
+    "grade": 12,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "dna-meiosis-reproduction-genetics",
+    "answers": {
+      "g12-life-dna-meiosis-genetics-q1": 1,
+      "g12-life-dna-meiosis-genetics-q2": 2,
+      "g12-life-dna-meiosis-genetics-q3": 1,
+      "g12-life-dna-meiosis-genetics-q4": 1,
+      "g12-life-dna-meiosis-genetics-q5": 1
+    }
+  }
 };
