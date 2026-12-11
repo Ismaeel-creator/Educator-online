@@ -10824,12 +10824,12 @@
         "questions": [
           {
             "id": "g11-maths-statistics-graphs-dispersion-q1",
-            "prompt": "Which statement correctly describes the angle-at-centre theorem?",
+            "prompt": "Which feature is characteristic of a histogram representing continuous grouped data?",
             "options": [
-              "The angle at the centre is twice the angle at the circumference on the same arc",
-              "All angles in a circle are equal",
-              "A tangent is parallel to a chord",
-              "A chord always equals the radius"
+              "Adjacent bars represent class intervals with no gaps between them",
+              "Bars are always separated to show categories",
+              "Each bar represents a single individual",
+              "The vertical axis must always show percentages"
             ]
           },
           {
@@ -11001,10 +11001,10 @@
             "id": "g11-maths-number-patterns-exam-reasoning-q3",
             "prompt": "A quadratic sequence has a constant second difference of 2. What is the coefficient of n²?",
             "options": [
+              "1",
               "2",
-              "a",
-              "b",
-              "c"
+              "0",
+              "4"
             ]
           },
           {
