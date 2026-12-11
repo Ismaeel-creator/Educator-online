@@ -1,6 +1,6 @@
 {
-  "version": "2026.10",
-  "description": "Expanded Grade 10–12 curriculum library. Grade 11 Term 3 now includes focused lessons on circle geometry proofs, financial mathematics and probability, electromagnetic induction and circuits, gas laws and stoichiometry, respiratory gas exchange, and kidney function and population investigations. All checkpoints are original and marked server-side.",
+  "version": "2026.11",
+  "description": "Expanded Grades 10–12 curriculum library. Grade 11 Term 4 now includes focused statistics, number patterns, physics and chemistry examination reasoning, and environmental studies lessons on climate, water, food security, biodiversity and waste. All checkpoints are original and marked server-side.",
   "modules": [
     {
       "id": "g10-maths-number-patterns",
@@ -10723,6 +10723,926 @@
       "pathwayNotes": {
         "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 Term 3 topic sequence. This original lesson and checkpoint are formative learning material, not an official DBE assessment or past paper.",
         "IEB": "The supplied IEB planning summary maps these topics to Grade 11 Term 3 but notes that school pacing may differ. The underlying subject content follows CAPS with IEB-specific assessment expectations. This original checkpoint is formative practice, not an IEB examination paper."
+      }
+    },
+    {
+      "id": "g11-maths-statistics-graphs-dispersion",
+      "grade": 11,
+      "term": 4,
+      "subject": "MATHEMATICS",
+      "topicSlug": "histograms-ogives-variance-standard-deviation",
+      "topicTitle": "Statistics deep dive: grouped data, ogives and standard deviation",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Construct and interpret histograms and frequency polygons using grouped data.",
+        "Use cumulative frequency to interpret ogives and estimate medians and quartiles.",
+        "Calculate variance and standard deviation for ungrouped data.",
+        "Compare data sets using measures of centre and spread.",
+        "Identify skewness and outliers and explain their influence."
+      ],
+      "prerequisites": [
+        "Frequency tables and class intervals",
+        "Mean, median, mode and quartiles",
+        "Coordinate plotting and square roots"
+      ],
+      "sections": [
+        {
+          "heading": "1. Histograms and frequency polygons",
+          "body": "A histogram represents grouped continuous data with adjacent bars. When class widths are unequal, frequency density is used so that bar area, rather than bar height alone, represents frequency. A frequency polygon joins points plotted at class midpoints and is useful for comparing distributions.",
+          "keyPoints": [
+            "Use class boundaries for continuous intervals.",
+            "For unequal class widths, frequency density = frequency ÷ class width.",
+            "Plot frequency against each class midpoint for a frequency polygon."
+          ]
+        },
+        {
+          "heading": "2. Cumulative frequency and ogives",
+          "body": "Cumulative frequency is the running total of frequencies. An ogive plots cumulative frequency against the upper class boundaries. The median can be estimated at N/2, while the lower and upper quartiles can be estimated at N/4 and 3N/4. These are estimates when data are grouped.",
+          "keyPoints": [
+            "Cumulative frequency never decreases.",
+            "Use upper class boundaries consistently.",
+            "Read quartiles from the cumulative-frequency axis and interpolate carefully."
+          ]
+        },
+        {
+          "heading": "3. Variance and standard deviation",
+          "body": "The mean describes the centre of a data set, while variance and standard deviation describe spread. For a population, variance is the mean of squared deviations from the mean. Standard deviation is the square root of variance and is expressed in the original data units. A larger standard deviation indicates greater spread, not necessarily a larger mean.",
+          "keyPoints": [
+            "Calculate the mean before deviations.",
+            "Square each deviation so positive and negative differences do not cancel.",
+            "Standard deviation uses the same units as the original observations."
+          ]
+        },
+        {
+          "heading": "4. Distribution shape and outliers",
+          "body": "A symmetric distribution has broadly balanced tails. A positively skewed distribution has a longer right tail; a negatively skewed distribution has a longer left tail. An outlier is an observation unusually far from the rest. The mean and standard deviation are sensitive to extreme values, whereas the median and interquartile range are more resistant.",
+          "keyPoints": [
+            "Describe the direction of the longer tail.",
+            "Investigate possible causes before removing an outlier.",
+            "Choose statistics that suit the shape and purpose of the data."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "For the data 2, 4, 4, 6, calculate the mean and population standard deviation.",
+          "steps": [
+            "Mean = (2+4+4+6)/4 = 4.",
+            "Squared deviations are 4, 0, 0 and 4.",
+            "Variance = 8/4 = 2.",
+            "Standard deviation = √2."
+          ],
+          "answer": "Mean = 4; population standard deviation ≈ 1.41."
+        },
+        {
+          "question": "A data set has 80 observations. At what cumulative frequency would the median be estimated on an ogive?",
+          "steps": [
+            "The median divides the ordered data into two equal halves.",
+            "Calculate N/2 = 80/2."
+          ],
+          "answer": "Cumulative frequency 40."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and exam preparation",
+        "instructions": "Show calculations and reasoning clearly. Label diagrams, include units and use evidence from data when answering evaluation questions.",
+        "tasks": [
+          "Create a grouped frequency table from a small set of continuous measurements.",
+          "Draw a histogram and frequency polygon and explain how they differ.",
+          "Construct a cumulative-frequency table and sketch an ogive.",
+          "Compare two data sets with similar means but different standard deviations.",
+          "Describe how one extreme value may affect the mean and standard deviation."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is assessed on the server and saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-statistics-graphs-dispersion-q1",
+            "prompt": "Which feature is characteristic of a histogram representing continuous grouped data?",
+            "options": [
+              "Adjacent bars represent class intervals with no gaps between them",
+              "Bars are always separated to show categories",
+              "Each bar represents a single individual",
+              "The vertical axis must always show percentages"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-graphs-dispersion-q2",
+            "prompt": "What does an ogive display?",
+            "options": [
+              "The sum of frequencies",
+              "The running total of frequencies",
+              "The class width",
+              "The midpoint of the final class"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-graphs-dispersion-q3",
+            "prompt": "How is population standard deviation obtained from population variance?",
+            "options": [
+              "The square root of the variance",
+              "The square of the mean",
+              "The range divided by the sample size",
+              "The median divided by two"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-graphs-dispersion-q4",
+            "prompt": "A distribution has a long tail towards larger values. How is it described?",
+            "options": [
+              "The longer left tail",
+              "The longer right tail",
+              "Equal tails",
+              "No variation"
+            ]
+          },
+          {
+            "id": "g11-maths-statistics-graphs-dispersion-q5",
+            "prompt": "Which measures are generally more resistant to outliers?",
+            "options": [
+              "The median and interquartile range",
+              "The mean and range only",
+              "The largest value and mean",
+              "The mode and maximum"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 subject content and end-of-year consolidation sequence. These original notes and questions are formative learning material, not official DBE examination papers or memoranda.",
+        "IEB": "The supplied 2026 IEB planning summary places these topics in the Grade 11 Term 4 consolidation sequence. IEB schools may adjust pacing; use the current official IEB Subject Assessment Guidelines for formal assessment requirements. These are original formative resources, not copied IEB examination material."
+      }
+    },
+    {
+      "id": "g11-maths-number-patterns-exam-reasoning",
+      "grade": 11,
+      "term": 4,
+      "subject": "MATHEMATICS",
+      "topicSlug": "arithmetic-geometric-quadratic-sequences-exam-reasoning",
+      "topicTitle": "Number patterns: arithmetic, geometric and quadratic sequences",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Distinguish arithmetic, geometric and quadratic sequences using differences and ratios.",
+        "Determine general terms for arithmetic and geometric sequences.",
+        "Use constant second differences to model quadratic patterns.",
+        "Solve contextual sequence problems and justify the chosen model.",
+        "Check a general term against known terms and interpret its limitations."
+      ],
+      "prerequisites": [
+        "Integer operations and algebraic substitution",
+        "Simplifying expressions",
+        "Linear and quadratic equations"
+      ],
+      "sections": [
+        {
+          "heading": "1. Recognising sequence structure",
+          "body": "An arithmetic sequence has a constant first difference. A geometric sequence has a constant ratio between consecutive non-zero terms. A quadratic sequence has constant second differences when terms are equally spaced. Calculate differences systematically before selecting a formula.",
+          "keyPoints": [
+            "Arithmetic: constant difference d.",
+            "Geometric: constant ratio r.",
+            "Quadratic: constant second difference."
+          ]
+        },
+        {
+          "heading": "2. Arithmetic and geometric general terms",
+          "body": "The nth term of an arithmetic sequence is Tₙ=a+(n−1)d. For a geometric sequence it is Tₙ=arⁿ⁻¹. The first term is a, while d or r describes how the sequence changes. Substitute the term number carefully and verify the expression with at least two known terms.",
+          "keyPoints": [
+            "Use n−1 because the first term has zero steps from itself.",
+            "A negative common difference gives a decreasing arithmetic sequence.",
+            "A geometric ratio between 0 and 1 gives decreasing positive terms."
+          ]
+        },
+        {
+          "heading": "3. Quadratic patterns",
+          "body": "A quadratic sequence can be represented by Tₙ=an²+bn+c. If the constant second difference is Δ², then a=Δ²/2 for equally spaced integer term numbers. Substitute known terms to solve for b and c. Always verify the resulting rule against the original sequence.",
+          "keyPoints": [
+            "The second difference of an²+bn+c is 2a.",
+            "Use the first term to find a relation between b and c.",
+            "Use another term to solve for the remaining unknown."
+          ]
+        },
+        {
+          "heading": "4. Applying and checking models",
+          "body": "Sequence models can describe repeated savings, seating arrangements, tile patterns or other structured situations. A mathematical rule may fit the observed terms but should only be extrapolated when the context supports the same pattern continuing.",
+          "keyPoints": [
+            "Define what n represents.",
+            "State the units and meaning of the term.",
+            "Check whether the model is reasonable outside the observed values."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the 20th term of 7, 11, 15, 19, …",
+          "steps": [
+            "The first term is 7 and the common difference is 4.",
+            "T₂₀=7+(20−1)4.",
+            "T₂₀=7+76."
+          ],
+          "answer": "83."
+        },
+        {
+          "question": "A sequence is 3, 8, 15, 24, … Find its quadratic general term.",
+          "steps": [
+            "First differences: 5, 7, 9; second difference is 2, so a=1.",
+            "Let Tₙ=n²+bn+c.",
+            "Using n=1: b+c=2. Using n=2: 2b+c=4.",
+            "Subtract to get b=2, then c=0."
+          ],
+          "answer": "Tₙ=n²+2n."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and exam preparation",
+        "instructions": "Show calculations and reasoning clearly. Label diagrams, include units and use evidence from data when answering evaluation questions.",
+        "tasks": [
+          "Classify five sequences by examining their first differences, second differences or ratios.",
+          "Derive the nth term of an arithmetic sequence from two given terms.",
+          "Find a quadratic rule from a sequence with constant second differences.",
+          "Create a real-world pattern and explain why its model is arithmetic, geometric or quadratic.",
+          "Check a proposed nth-term rule against the first four terms."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is assessed on the server and saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-maths-number-patterns-exam-reasoning-q1",
+            "prompt": "Which feature identifies an arithmetic sequence?",
+            "options": [
+              "A constant first difference",
+              "A constant second difference",
+              "A constant ratio",
+              "A constant sum of terms"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-exam-reasoning-q2",
+            "prompt": "Which formula gives the nth term of an arithmetic sequence?",
+            "options": [
+              "a+(n−1)d",
+              "arⁿ",
+              "a+nd²",
+              "a×dⁿ"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-exam-reasoning-q3",
+            "prompt": "A quadratic sequence has a constant second difference of 2. What is the coefficient of n²?",
+            "options": [
+              "1",
+              "2",
+              "0",
+              "4"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-exam-reasoning-q4",
+            "prompt": "In a sequence model, what does n usually represent?",
+            "options": [
+              "A term's position in the sequence",
+              "The common ratio",
+              "The first difference",
+              "The final term"
+            ]
+          },
+          {
+            "id": "g11-maths-number-patterns-exam-reasoning-q5",
+            "prompt": "When should a sequence model be extrapolated?",
+            "options": [
+              "The rule fits observed terms and is reasonable in context",
+              "Every pattern continues forever",
+              "Only the first term matters",
+              "The rule must be linear"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 subject content and end-of-year consolidation sequence. These original notes and questions are formative learning material, not official DBE examination papers or memoranda.",
+        "IEB": "The supplied 2026 IEB planning summary places these topics in the Grade 11 Term 4 consolidation sequence. IEB schools may adjust pacing; use the current official IEB Subject Assessment Guidelines for formal assessment requirements. These are original formative resources, not copied IEB examination material."
+      }
+    },
+    {
+      "id": "g11-physics-mechanics-optics-exam-practice",
+      "grade": 11,
+      "term": 4,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "mechanics-refraction-practical-exam-reasoning",
+      "topicTitle": "Physics revision: mechanics, refraction and practical reasoning",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Select and apply Newton's laws to unfamiliar force situations.",
+        "Resolve forces and interpret free-body diagrams.",
+        "Apply refraction concepts and Snell's law to boundary problems.",
+        "Interpret experimental tables and graphs with correct units.",
+        "Evaluate uncertainty, reliability and validity in practical investigations."
+      ],
+      "prerequisites": [
+        "Vectors and Newton's laws",
+        "Wave behaviour and refraction",
+        "Graph gradients and scientific notation"
+      ],
+      "sections": [
+        {
+          "heading": "1. Force diagrams and Newton's laws",
+          "body": "A free-body diagram shows every external force acting on one selected object. Newton's second law states that the resultant force equals mass multiplied by acceleration. Choose axes that simplify the motion, resolve angled forces into components and apply the law separately along each axis.",
+          "keyPoints": [
+            "Draw forces acting on the object, not forces the object exerts on others.",
+            "The normal force is not automatically equal to weight.",
+            "Use ΣFₓ=maₓ and ΣFᵧ=maᵧ with a consistent sign convention."
+          ]
+        },
+        {
+          "heading": "2. Friction and connected situations",
+          "body": "Friction acts parallel to a contact surface and opposes relative motion or its tendency. For a simple kinetic-friction model, fₖ=μₖN. In connected-object problems, draw a separate force diagram for each object and use the same magnitude of acceleration when the connecting string is taut and inextensible.",
+          "keyPoints": [
+            "Friction direction depends on the relative motion or impending motion.",
+            "Tension acts along the string.",
+            "Do not treat action-reaction forces as cancelling on one object's diagram."
+          ]
+        },
+        {
+          "heading": "3. Refraction and refractive index",
+          "body": "Refraction occurs when light changes speed as it crosses a boundary. Snell's law is n₁sinθ₁=n₂sinθ₂, with angles measured from the normal. Light bends towards the normal when it enters a medium with a higher refractive index and away from the normal when it enters a lower-index medium.",
+          "keyPoints": [
+            "Draw the normal at the point of incidence.",
+            "Measure angles from the normal, not the surface.",
+            "A ray entering a higher-index medium slows down and bends towards the normal."
+          ]
+        },
+        {
+          "heading": "4. Practical data and evaluation",
+          "body": "A sound investigation identifies the independent, dependent and controlled variables. Repeated measurements can reveal random variation. A graph should have labelled axes, units and an appropriate scale. A conclusion must be supported by the observed data and should distinguish correlation from a proven cause.",
+          "keyPoints": [
+            "Repeat measurements and calculate a suitable average.",
+            "Use a best-fit line where the relationship is expected to be linear.",
+            "State a limitation and a specific improvement."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A 4 kg object experiences a resultant horizontal force of 12 N. Calculate its acceleration.",
+          "steps": [
+            "Use ΣF=ma.",
+            "a=F/m=12/4."
+          ],
+          "answer": "3 m·s⁻²."
+        },
+        {
+          "question": "Light travels from air into glass. The refractive index of glass is greater than that of air. Which way does the ray bend?",
+          "steps": [
+            "The ray enters a medium with a higher refractive index.",
+            "Its speed decreases and the refracted angle is smaller than the incident angle."
+          ],
+          "answer": "Towards the normal."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and exam preparation",
+        "instructions": "Show calculations and reasoning clearly. Label diagrams, include units and use evidence from data when answering evaluation questions.",
+        "tasks": [
+          "Draw free-body diagrams for a block on a rough horizontal surface and a block on an incline.",
+          "Solve a two-object connected-system problem by writing a separate equation for each object.",
+          "Sketch a ray diagram for light entering glass from air.",
+          "Interpret a force-versus-acceleration graph and identify its gradient.",
+          "Write a short evaluation of a practical investigation, including one limitation and one improvement."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is assessed on the server and saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-mechanics-optics-exam-practice-q1",
+            "prompt": "In Newton's second law, which force is used?",
+            "options": [
+              "The resultant force on the object",
+              "The force the object exerts on the floor",
+              "Only the weight",
+              "Only the normal force"
+            ]
+          },
+          {
+            "id": "g11-physics-mechanics-optics-exam-practice-q2",
+            "prompt": "What does Newton's second law state for constant mass?",
+            "options": [
+              "Mass multiplied by acceleration",
+              "Mass divided by acceleration",
+              "Acceleration divided by mass",
+              "Mass multiplied by velocity"
+            ]
+          },
+          {
+            "id": "g11-physics-mechanics-optics-exam-practice-q3",
+            "prompt": "From which line are angles measured in Snell's law?",
+            "options": [
+              "From the surface",
+              "From the normal",
+              "Along the boundary",
+              "From the mirror"
+            ]
+          },
+          {
+            "id": "g11-physics-mechanics-optics-exam-practice-q4",
+            "prompt": "Light enters a medium with a higher refractive index. Which statement is correct?",
+            "options": [
+              "The refracted angle is smaller than the incident angle",
+              "The refracted angle is always 90°",
+              "The ray travels faster",
+              "The ray bends away from the normal"
+            ]
+          },
+          {
+            "id": "g11-physics-mechanics-optics-exam-practice-q5",
+            "prompt": "What should a scientific conclusion be based on?",
+            "options": [
+              "A conclusion supported by measured evidence",
+              "A guess without measurements",
+              "A list of apparatus",
+              "A statement unrelated to the hypothesis"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 subject content and end-of-year consolidation sequence. These original notes and questions are formative learning material, not official DBE examination papers or memoranda.",
+        "IEB": "The supplied 2026 IEB planning summary places these topics in the Grade 11 Term 4 consolidation sequence. IEB schools may adjust pacing; use the current official IEB Subject Assessment Guidelines for formal assessment requirements. These are original formative resources, not copied IEB examination material."
+      }
+    },
+    {
+      "id": "g11-physics-chemistry-quantitative-practical-revision",
+      "grade": 11,
+      "term": 4,
+      "subject": "PHYSICAL_SCIENCES",
+      "topicSlug": "stoichiometry-gas-laws-acids-practical-data",
+      "topicTitle": "Chemistry revision: quantitative relationships and practical investigations",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Use balanced equations and mole ratios to solve multi-step stoichiometry problems.",
+        "Apply gas relationships using absolute temperature and consistent units.",
+        "Interpret concentration and titration data at the prescribed level.",
+        "Explain how experimental technique affects the reliability of quantitative results.",
+        "Present calculations with units, significant figures and clear reasoning."
+      ],
+      "prerequisites": [
+        "Mole calculations and molar mass",
+        "Balanced chemical equations",
+        "Gas laws and concentration units"
+      ],
+      "sections": [
+        {
+          "heading": "1. A reliable stoichiometry method",
+          "body": "Start by balancing the equation. Convert the known quantity to moles, use the coefficient ratio to determine the unknown moles, then convert to the requested unit. If two reactants are given, compare their mole quantities with the balanced ratio to identify the limiting reactant.",
+          "keyPoints": [
+            "Balanced equations conserve atoms.",
+            "Mole ratios come from equation coefficients.",
+            "The limiting reactant determines the theoretical amount of product."
+          ]
+        },
+        {
+          "heading": "2. Gas calculations",
+          "body": "For a fixed quantity of gas, use the relationship appropriate to the conditions. At constant temperature, P₁V₁=P₂V₂. At constant pressure, V₁/T₁=V₂/T₂. For changing pressure, volume and temperature, use P₁V₁/T₁=P₂V₂/T₂. Convert Celsius to kelvin before substituting.",
+          "keyPoints": [
+            "Use kelvin in gas-law calculations.",
+            "Write initial and final states clearly.",
+            "Check whether a variable is constant before choosing a simplified law."
+          ]
+        },
+        {
+          "heading": "3. Concentration and titration reasoning",
+          "body": "Concentration in mol·dm⁻³ is amount of solute in moles divided by solution volume in dm³. In a titration, the balanced equation gives the mole relationship at the equivalence point. Record burette readings carefully and use concordant titres rather than selecting an arbitrary single result.",
+          "keyPoints": [
+            "Convert cm³ to dm³ by dividing by 1 000.",
+            "Use the balanced equation for the mole ratio.",
+            "Concordant titres are close results that support a reliable mean."
+          ]
+        },
+        {
+          "heading": "4. Quality of practical measurements",
+          "body": "Read scales at eye level to reduce parallax error, rinse apparatus appropriately and record measurements with sensible precision. A systematic error shifts readings consistently, while random error causes scatter. Repeating trials can reduce the influence of random variation but does not automatically remove systematic error.",
+          "keyPoints": [
+            "Record raw readings before calculations.",
+            "Keep units throughout the working.",
+            "Explain how a proposed improvement addresses the named source of error."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "How many moles of CO₂ form when 0.50 mol of CaCO₃ decomposes according to CaCO₃ → CaO + CO₂?",
+          "steps": [
+            "The equation is balanced.",
+            "The CaCO₃:CO₂ mole ratio is 1:1.",
+            "0.50 mol CaCO₃ produces 0.50 mol CO₂."
+          ],
+          "answer": "0.50 mol CO₂."
+        },
+        {
+          "question": "A solution contains 0.20 mol solute in 0.50 dm³. Calculate its concentration.",
+          "steps": [
+            "Use c=n/V.",
+            "c=0.20/0.50."
+          ],
+          "answer": "0.40 mol·dm⁻³."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and exam preparation",
+        "instructions": "Show calculations and reasoning clearly. Label diagrams, include units and use evidence from data when answering evaluation questions.",
+        "tasks": [
+          "Solve a multi-step stoichiometry problem from a balanced equation and show each conversion.",
+          "Compare two gas states and explain which gas variable remains constant.",
+          "Calculate concentration from a measured amount and volume.",
+          "Explain why concordant titration results are preferred.",
+          "Identify one systematic and one random error in a practical procedure."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is assessed on the server and saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-physics-chemistry-quantitative-practical-revision-q1",
+            "prompt": "What determines the mole ratio in a stoichiometric calculation?",
+            "options": [
+              "The balanced equation's coefficients",
+              "The colour of the product",
+              "The mass of the largest reactant",
+              "The temperature only"
+            ]
+          },
+          {
+            "id": "g11-physics-chemistry-quantitative-practical-revision-q2",
+            "prompt": "Which temperature unit is used in gas-law calculations?",
+            "options": [
+              "Celsius",
+              "Kelvin",
+              "Fahrenheit",
+              "Any scale"
+            ]
+          },
+          {
+            "id": "g11-physics-chemistry-quantitative-practical-revision-q3",
+            "prompt": "Which formula gives concentration in mol·dm⁻³?",
+            "options": [
+              "n/V",
+              "V/n",
+              "n×V",
+              "M/n"
+            ]
+          },
+          {
+            "id": "g11-physics-chemistry-quantitative-practical-revision-q4",
+            "prompt": "Which results should be used to calculate a mean titre?",
+            "options": [
+              "A titre close to other repeated titres",
+              "The largest reading only",
+              "The first reading only",
+              "A reading taken without rinsing"
+            ]
+          },
+          {
+            "id": "g11-physics-chemistry-quantitative-practical-revision-q5",
+            "prompt": "What is a systematic error?",
+            "options": [
+              "A consistent shift in readings",
+              "Random scatter between repeats",
+              "A calculation mistake only",
+              "A change in the independent variable"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 subject content and end-of-year consolidation sequence. These original notes and questions are formative learning material, not official DBE examination papers or memoranda.",
+        "IEB": "The supplied 2026 IEB planning summary places these topics in the Grade 11 Term 4 consolidation sequence. IEB schools may adjust pacing; use the current official IEB Subject Assessment Guidelines for formal assessment requirements. These are original formative resources, not copied IEB examination material."
+      }
+    },
+    {
+      "id": "g11-life-climate-atmosphere-environment",
+      "grade": 11,
+      "term": 4,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "greenhouse-effect-carbon-footprint-ozone-climate",
+      "topicTitle": "Environmental studies: greenhouse effect, climate change and atmospheric impacts",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Distinguish the natural greenhouse effect from the enhanced greenhouse effect.",
+        "Explain how human activities change greenhouse-gas concentrations.",
+        "Differentiate climate change, global warming and ozone depletion.",
+        "Analyse links between deforestation, drought, desertification and ecosystem health.",
+        "Evaluate mitigation and adaptation strategies using evidence."
+      ],
+      "prerequisites": [
+        "Food chains and energy flow",
+        "Carbon cycle basics",
+        "Reading graphs and interpreting trends"
+      ],
+      "sections": [
+        {
+          "heading": "1. The greenhouse effect",
+          "body": "Incoming short-wave solar radiation passes through the atmosphere and warms Earth's surface. The surface emits long-wave infrared radiation. Greenhouse gases absorb and re-emit some of this energy, helping keep the planet warm. The natural greenhouse effect supports life; an enhanced greenhouse effect results when human activities increase greenhouse-gas concentrations.",
+          "keyPoints": [
+            "Carbon dioxide, methane and water vapour are greenhouse gases.",
+            "Burning fossil fuels increases carbon dioxide emissions.",
+            "Agriculture, waste and fossil-fuel extraction can release methane."
+          ]
+        },
+        {
+          "heading": "2. Climate change and ozone depletion",
+          "body": "Global warming refers to the long-term rise in average global temperature; climate change includes broader shifts in rainfall, extremes and seasonal patterns. Ozone depletion is a different atmospheric problem involving loss of stratospheric ozone, which increases ultraviolet exposure. Avoid treating these as the same process.",
+          "keyPoints": [
+            "Climate patterns vary naturally, but recent warming is strongly linked to human greenhouse-gas emissions.",
+            "Stratospheric ozone absorbs much harmful ultraviolet radiation.",
+            "Use evidence and time scales when interpreting climate graphs."
+          ]
+        },
+        {
+          "heading": "3. Land use and ecosystem consequences",
+          "body": "Deforestation removes carbon stores and habitats, alters water cycling and can increase soil erosion. Prolonged drought and poor land management can contribute to desertification. These changes may reduce biodiversity, disrupt food webs and affect ecosystem services on which people depend.",
+          "keyPoints": [
+            "Habitat loss is a major pressure on biodiversity.",
+            "Vegetation cover helps protect soil and regulate water movement.",
+            "Impacts can interact and reinforce one another."
+          ]
+        },
+        {
+          "heading": "4. Mitigation and adaptation",
+          "body": "Mitigation reduces the causes of climate change, for example by improving energy efficiency, using lower-carbon energy and protecting carbon-rich ecosystems. Adaptation reduces harm from impacts, for example through water conservation, heat planning and climate-resilient agriculture. Evaluate proposals by considering evidence, feasibility, equity and unintended consequences.",
+          "keyPoints": [
+            "Mitigation addresses causes; adaptation addresses consequences.",
+            "Protecting ecosystems can support biodiversity and carbon storage.",
+            "A strong evaluation weighs benefits, limitations and affected communities."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why increasing atmospheric carbon dioxide can raise average global temperature.",
+          "steps": [
+            "Carbon dioxide absorbs some outgoing infrared radiation.",
+            "Higher concentration increases the amount of energy absorbed and re-emitted within the climate system.",
+            "This strengthens the enhanced greenhouse effect."
+          ],
+          "answer": "More outgoing infrared energy is retained in the climate system, contributing to global warming."
+        },
+        {
+          "question": "Give one mitigation strategy and one adaptation strategy for drought risk.",
+          "steps": [
+            "Mitigation reduces greenhouse-gas emissions or increases carbon storage.",
+            "Adaptation reduces vulnerability to drought impacts."
+          ],
+          "answer": "Mitigation: replace fossil-fuel electricity with lower-carbon sources. Adaptation: improve water storage and efficient irrigation."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and exam preparation",
+        "instructions": "Show calculations and reasoning clearly. Label diagrams, include units and use evidence from data when answering evaluation questions.",
+        "tasks": [
+          "Draw a flow diagram showing the natural and enhanced greenhouse effects.",
+          "Compare global warming, climate change and ozone depletion in a three-column table.",
+          "Analyse a climate graph and distinguish a long-term trend from short-term variation.",
+          "Evaluate a local land-restoration or tree-protection strategy using ecological evidence.",
+          "Classify proposed actions as mitigation or adaptation and justify each choice."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is assessed on the server and saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-climate-atmosphere-environment-q1",
+            "prompt": "Which process is strengthened by increasing greenhouse-gas concentrations?",
+            "options": [
+              "The enhanced greenhouse effect",
+              "Ozone depletion",
+              "Eutrophication",
+              "Natural selection"
+            ]
+          },
+          {
+            "id": "g11-life-climate-atmosphere-environment-q2",
+            "prompt": "What does global warming refer to?",
+            "options": [
+              "The long-term rise in average global temperature",
+              "Any daily temperature change",
+              "Loss of stratospheric ozone",
+              "A single heatwave"
+            ]
+          },
+          {
+            "id": "g11-life-climate-atmosphere-environment-q3",
+            "prompt": "What is ozone depletion?",
+            "options": [
+              "The depletion of stratospheric ozone",
+              "An increase in ocean salinity",
+              "The greenhouse effect",
+              "Soil erosion"
+            ]
+          },
+          {
+            "id": "g11-life-climate-atmosphere-environment-q4",
+            "prompt": "Which category describes reducing vulnerability to climate impacts?",
+            "options": [
+              "Mitigation",
+              "Adaptation",
+              "Population sampling",
+              "Eutrophication"
+            ]
+          },
+          {
+            "id": "g11-life-climate-atmosphere-environment-q5",
+            "prompt": "Which statement describes adaptation?",
+            "options": [
+              "Removing the cause of climate change",
+              "Reducing vulnerability to climate impacts",
+              "Increasing greenhouse-gas emissions",
+              "Removing all atmospheric water vapour"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 subject content and end-of-year consolidation sequence. These original notes and questions are formative learning material, not official DBE examination papers or memoranda.",
+        "IEB": "The supplied 2026 IEB planning summary places these topics in the Grade 11 Term 4 consolidation sequence. IEB schools may adjust pacing; use the current official IEB Subject Assessment Guidelines for formal assessment requirements. These are original formative resources, not copied IEB examination material."
+      }
+    },
+    {
+      "id": "g11-life-water-food-biodiversity-waste",
+      "grade": 11,
+      "term": 4,
+      "subject": "LIFE_SCIENCES",
+      "topicSlug": "eutrophication-food-security-invasive-species-waste",
+      "topicTitle": "Environmental studies: water quality, food security, biodiversity and waste",
+      "curricula": [
+        "CAPS",
+        "IEB"
+      ],
+      "durationMinutes": 50,
+      "objectives": [
+        "Explain eutrophication and its effects on aquatic ecosystems.",
+        "Describe how human activities affect water availability and quality.",
+        "Evaluate food-security challenges linked to land use and agricultural practices.",
+        "Explain how habitat destruction and invasive alien species threaten biodiversity.",
+        "Compare waste-management strategies and assess sustainability."
+      ],
+      "prerequisites": [
+        "Ecosystem interactions and food webs",
+        "Nutrient cycles",
+        "Population ecology and biodiversity"
+      ],
+      "sections": [
+        {
+          "heading": "1. Water resources and eutrophication",
+          "body": "Water availability depends on climate, catchment condition, infrastructure and demand. Fertiliser runoff and untreated sewage can add excess nutrients to water. These nutrients may stimulate algal growth; when algae die, decomposers use dissolved oxygen, potentially causing oxygen depletion and harming aquatic organisms. This process is eutrophication.",
+          "keyPoints": [
+            "Nitrates and phosphates can act as limiting nutrients in water.",
+            "Algal blooms reduce light penetration.",
+            "Decomposition of dead biomass can lower dissolved oxygen."
+          ]
+        },
+        {
+          "heading": "2. Food security and agricultural choices",
+          "body": "Food security includes availability, access, utilisation and stability of food supplies. Soil degradation, water scarcity, climate variability, pests and food wastage can undermine it. Fertilisers and pest-control methods may improve yields but can also create environmental risks if poorly managed. Evaluate practices in terms of productivity, ecological effects and long-term soil health.",
+          "keyPoints": [
+            "Soil erosion removes fertile topsoil.",
+            "Overuse of fertilisers can contribute to nutrient pollution.",
+            "Integrated pest management combines methods and can reduce reliance on one control approach."
+          ]
+        },
+        {
+          "heading": "3. Biodiversity and invasive species",
+          "body": "Habitat destruction fragments populations and reduces resources. Poaching can reduce populations faster than they recover. Invasive alien species may compete with indigenous organisms, prey on them, spread disease or alter habitats. Conservation can include protected areas, habitat restoration, responsible resource use and community participation.",
+          "keyPoints": [
+            "Indigenous species are naturally present in a region.",
+            "An invasive alien species spreads and causes ecological, economic or social harm.",
+            "Conservation decisions should consider ecosystem relationships and local communities."
+          ]
+        },
+        {
+          "heading": "4. Solid waste and sustainable management",
+          "body": "Waste management follows a hierarchy: prevent unnecessary waste, reduce consumption, reuse materials, recycle suitable materials and dispose of residual waste safely. Landfills require management to reduce leachate and methane impacts. Rehabilitation aims to stabilise a closed site and reduce ongoing environmental risks.",
+          "keyPoints": [
+            "Waste prevention is preferable to disposal.",
+            "Poorly managed landfills can contaminate water and release methane.",
+            "Nuclear waste requires specialised containment and long-term management."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why an algal bloom can lead to fish deaths even though algae photosynthesise.",
+          "steps": [
+            "A bloom may initially increase photosynthesis in daylight.",
+            "When algae die, decomposers break down the organic matter.",
+            "Decomposition consumes dissolved oxygen, which can become too low for fish."
+          ],
+          "answer": "Decomposition can deplete dissolved oxygen and cause fish to suffocate."
+        },
+        {
+          "question": "A conservation project protects a wetland and removes an invasive plant. Give two ecological benefits.",
+          "steps": [
+            "Wetland protection preserves habitat and water-regulation functions.",
+            "Removing an invasive plant can reduce competition with indigenous species."
+          ],
+          "answer": "It can protect native habitat and improve conditions for indigenous biodiversity."
+        }
+      ],
+      "activity": {
+        "title": "Guided application and exam preparation",
+        "instructions": "Show calculations and reasoning clearly. Label diagrams, include units and use evidence from data when answering evaluation questions.",
+        "tasks": [
+          "Create a cause-and-effect diagram for eutrophication from nutrient input to oxygen depletion.",
+          "Evaluate one agricultural practice for both food production and environmental impact.",
+          "Compare habitat restoration with captive breeding as conservation approaches.",
+          "Develop a waste hierarchy plan for a school and justify the order of actions.",
+          "Interpret a simple biodiversity data set before and after an invasive-species control programme."
+        ]
+      },
+      "assessment": {
+        "title": "Knowledge checkpoint",
+        "instructions": "Choose one answer for each question. Your result is assessed on the server and saved to your learner record.",
+        "questions": [
+          {
+            "id": "g11-life-water-food-biodiversity-waste-q1",
+            "prompt": "Which sequence best describes eutrophication?",
+            "options": [
+              "Nutrient enrichment followed by oxygen depletion",
+              "A decrease in all nutrients",
+              "An increase in dissolved oxygen at all times",
+              "The formation of groundwater"
+            ]
+          },
+          {
+            "id": "g11-life-water-food-biodiversity-waste-q2",
+            "prompt": "Why can decomposition after an algal bloom harm fish?",
+            "options": [
+              "Decomposers use dissolved oxygen",
+              "Fish stop respiring",
+              "Water becomes sterile",
+              "All algae immediately die"
+            ]
+          },
+          {
+            "id": "g11-life-water-food-biodiversity-waste-q3",
+            "prompt": "Which elements are included in the concept of food security?",
+            "options": [
+              "Food availability, access, utilisation and stability",
+              "Only the amount of food exported",
+              "Only the number of farms",
+              "Only the cost of fertiliser"
+            ]
+          },
+          {
+            "id": "g11-life-water-food-biodiversity-waste-q4",
+            "prompt": "What is an invasive alien species?",
+            "options": [
+              "A naturally occurring indigenous species",
+              "A non-native species that spreads and causes harm",
+              "Any endangered indigenous species",
+              "A domesticated crop"
+            ]
+          },
+          {
+            "id": "g11-life-water-food-biodiversity-waste-q5",
+            "prompt": "Which action is highest in the waste-management hierarchy?",
+            "options": [
+              "Preventing waste at source",
+              "Sending all materials to landfill",
+              "Burning all reusable materials",
+              "Increasing packaging"
+            ]
+          }
+        ]
+      },
+      "pathwayNotes": {
+        "CAPS": "Aligned to the supplied 2026 CAPS Grade 11 subject content and end-of-year consolidation sequence. These original notes and questions are formative learning material, not official DBE examination papers or memoranda.",
+        "IEB": "The supplied 2026 IEB planning summary places these topics in the Grade 11 Term 4 consolidation sequence. IEB schools may adjust pacing; use the current official IEB Subject Assessment Guidelines for formal assessment requirements. These are original formative resources, not copied IEB examination material."
       }
     }
   ]

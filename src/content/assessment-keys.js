@@ -886,5 +886,77 @@ export const assessmentKeys = {
       "g11-life-kidney-population-data-q4": 1,
       "g11-life-kidney-population-data-q5": 2
     }
+  },
+  "g11-maths-statistics-graphs-dispersion": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "histograms-ogives-variance-standard-deviation",
+    "answers": {
+      "g11-maths-statistics-graphs-dispersion-q1": 0,
+      "g11-maths-statistics-graphs-dispersion-q2": 1,
+      "g11-maths-statistics-graphs-dispersion-q3": 0,
+      "g11-maths-statistics-graphs-dispersion-q4": 1,
+      "g11-maths-statistics-graphs-dispersion-q5": 0
+    }
+  },
+  "g11-maths-number-patterns-exam-reasoning": {
+    "grade": 11,
+    "subject": "MATHEMATICS",
+    "topicSlug": "arithmetic-geometric-quadratic-sequences-exam-reasoning",
+    "answers": {
+      "g11-maths-number-patterns-exam-reasoning-q1": 0,
+      "g11-maths-number-patterns-exam-reasoning-q2": 0,
+      "g11-maths-number-patterns-exam-reasoning-q3": 0,
+      "g11-maths-number-patterns-exam-reasoning-q4": 1,
+      "g11-maths-number-patterns-exam-reasoning-q5": 0
+    }
+  },
+  "g11-physics-mechanics-optics-exam-practice": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "mechanics-refraction-practical-exam-reasoning",
+    "answers": {
+      "g11-physics-mechanics-optics-exam-practice-q1": 0,
+      "g11-physics-mechanics-optics-exam-practice-q2": 0,
+      "g11-physics-mechanics-optics-exam-practice-q3": 1,
+      "g11-physics-mechanics-optics-exam-practice-q4": 0,
+      "g11-physics-mechanics-optics-exam-practice-q5": 0
+    }
+  },
+  "g11-physics-chemistry-quantitative-practical-revision": {
+    "grade": 11,
+    "subject": "PHYSICAL_SCIENCES",
+    "topicSlug": "stoichiometry-gas-laws-acids-practical-data",
+    "answers": {
+      "g11-physics-chemistry-quantitative-practical-revision-q1": 0,
+      "g11-physics-chemistry-quantitative-practical-revision-q2": 1,
+      "g11-physics-chemistry-quantitative-practical-revision-q3": 0,
+      "g11-physics-chemistry-quantitative-practical-revision-q4": 0,
+      "g11-physics-chemistry-quantitative-practical-revision-q5": 0
+    }
+  },
+  "g11-life-climate-atmosphere-environment": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "greenhouse-effect-carbon-footprint-ozone-climate",
+    "answers": {
+      "g11-life-climate-atmosphere-environment-q1": 0,
+      "g11-life-climate-atmosphere-environment-q2": 0,
+      "g11-life-climate-atmosphere-environment-q3": 0,
+      "g11-life-climate-atmosphere-environment-q4": 1,
+      "g11-life-climate-atmosphere-environment-q5": 1
+    }
+  },
+  "g11-life-water-food-biodiversity-waste": {
+    "grade": 11,
+    "subject": "LIFE_SCIENCES",
+    "topicSlug": "eutrophication-food-security-invasive-species-waste",
+    "answers": {
+      "g11-life-water-food-biodiversity-waste-q1": 0,
+      "g11-life-water-food-biodiversity-waste-q2": 0,
+      "g11-life-water-food-biodiversity-waste-q3": 0,
+      "g11-life-water-food-biodiversity-waste-q4": 1,
+      "g11-life-water-food-biodiversity-waste-q5": 0
+    }
   }
 };
